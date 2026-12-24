@@ -1,0 +1,27 @@
+name: Suna CI
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '24.24.0'
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm spec:verify
+      - run: pnpm test:spec
+      - run: pnpm build
+      - run: pnpm suna:architecture
+      - run: pnpm lint
+      - run: pnpm typecheck
+      - run: pnpm test:unit
+      - run: pnpm test:docs
+      - run: pnpm test:pack
+      - run: pnpm suna:pack --output artifacts/ci-pack

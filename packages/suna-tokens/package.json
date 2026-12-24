@@ -1,0 +1,105 @@
+{
+  "name": "@huzstudio/suna-tokens",
+  "version": "0.1.0",
+  "private": false,
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./color": {
+      "types": "./dist/generated/categories/color.d.ts",
+      "default": "./dist/generated/categories/color.js"
+    },
+    "./typography": {
+      "types": "./dist/generated/categories/typography.d.ts",
+      "default": "./dist/generated/categories/typography.js"
+    },
+    "./spacing": {
+      "types": "./dist/generated/categories/spacing.d.ts",
+      "default": "./dist/generated/categories/spacing.js"
+    },
+    "./radius": {
+      "types": "./dist/generated/categories/radius.d.ts",
+      "default": "./dist/generated/categories/radius.js"
+    },
+    "./shadow": {
+      "types": "./dist/generated/categories/shadow.d.ts",
+      "default": "./dist/generated/categories/shadow.js"
+    },
+    "./border": {
+      "types": "./dist/generated/categories/border.d.ts",
+      "default": "./dist/generated/categories/border.js"
+    },
+    "./motion": {
+      "types": "./dist/generated/categories/motion.d.ts",
+      "default": "./dist/generated/categories/motion.js"
+    },
+    "./responsive": {
+      "types": "./dist/generated/categories/responsive.d.ts",
+      "default": "./dist/generated/categories/responsive.js"
+    },
+    "./z-index": {
+      "types": "./dist/generated/categories/z-index.d.ts",
+      "default": "./dist/generated/categories/z-index.js"
+    },
+    "./sizing": {
+      "types": "./dist/generated/categories/sizing.d.ts",
+      "default": "./dist/generated/categories/sizing.js"
+    },
+    "./opacity": {
+      "types": "./dist/generated/categories/opacity.d.ts",
+      "default": "./dist/generated/categories/opacity.js"
+    },
+    "./tokens.css": "./dist/tokens.css",
+    "./tokens.light.css": "./dist/tokens.light.css",
+    "./tokens.dark.css": "./dist/tokens.dark.css",
+    "./tokens.responsive.css": "./dist/tokens.responsive.css",
+    "./tokens.reduced-motion.css": "./dist/tokens.reduced-motion.css",
+    "./tokens.dtcg.json": "./dist/tokens.dtcg.json",
+    "./tokens.resolved.json": "./dist/tokens.resolved.json",
+    "./tokens.figma.json": "./dist/tokens.figma.json",
+    "./coverage.json": "./dist/coverage.json",
+    "./accessibility-report.json": "./dist/accessibility-report.json"
+  },
+  "scripts": {
+    "tokens:validate": "node scripts/tokens.mjs validate",
+    "tokens:generate": "node scripts/tokens.mjs generate && tsc --project tsconfig.json",
+    "tokens:verify": "node scripts/tokens.mjs verify",
+    "build": "pnpm tokens:validate && pnpm tokens:generate && pnpm tokens:verify",
+    "typecheck": "pnpm tokens:validate && pnpm tokens:generate && tsc --project tsconfig.json --noEmit && tsc --project test/tsconfig.json --noEmit",
+    "lint": "eslint . && pnpm tokens:validate",
+    "typecheck:built": "tsc --project tsconfig.json --noEmit && tsc --project test/tsconfig.json --noEmit",
+    "test:built": "node --test test/*.test.mjs",
+    "test:unit": "pnpm build && pnpm test:built"
+  },
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "files": [
+    "dist",
+    "tokens",
+    "specifications",
+    "README.md",
+    "LICENSE"
+  ],
+  "devDependencies": {
+    "@huzstudio/eslint-config": "workspace:*",
+    "@huzstudio/typescript-config": "workspace:*",
+    "esbuild": "0.28.2",
+    "eslint": "10.17.0",
+    "typescript": "7.1.2"
+  },
+  "license": "Apache-2.0",
+  "author": "Huz Studio",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Huzstudio/suna.git",
+    "directory": "packages/suna-tokens"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  }
+}

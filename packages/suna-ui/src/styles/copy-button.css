@@ -1,0 +1,59 @@
+@layer suna.components {
+  :where([data-suna-component="copy-button"]) {
+    display: inline-flex;
+    align-items: center;
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    gap: var(--suna-semantic-spacing-space-2xs-px);
+  }
+
+  :where(
+    [data-suna-component="copy-button"]
+      > [data-suna-component="button"]
+      > [data-slot="leading-icon"]
+  ) {
+    display: inline-grid;
+    flex: none;
+    place-items: center;
+    inline-size: var(--suna-primitive-sizing-icon-md-size);
+    block-size: var(--suna-primitive-sizing-icon-md-size);
+  }
+
+  :where([data-suna-component="copy-button"] [data-slot="leading-icon"] > svg) {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+  }
+
+  :where([data-suna-component="copy-button"] > [data-slot="status"]) {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    clip-path: inset(50%);
+  }
+
+  :where([data-suna-component="copy-button"] > [data-slot="status"][data-visible]) {
+    position: static;
+    inline-size: auto;
+    block-size: auto;
+    overflow: visible;
+    clip: auto;
+    clip-path: none;
+    white-space: normal;
+    color: var(--suna-color-foreground-secondary);
+    font: var(--suna-semantic-typography-body-sm);
+    letter-spacing: var(--suna-theme-typography-body-sm-letter-spacing);
+    overflow-wrap: anywhere;
+  }
+
+  :where(
+    [data-suna-component="copy-button"][data-copy-state="failed"]
+      > [data-slot="status"][data-visible]
+  ) {
+    color: var(--suna-color-status-error-foreground);
+  }
+}

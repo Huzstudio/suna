@@ -1,0 +1,188 @@
+@layer suna.components {
+  :where([data-suna-component="timeline"]) {
+    --_timeline-gap: var(--suna-semantic-spacing-space-sm-px);
+    min-inline-size: 0;
+    color: light-dark(
+      var(--suna-semantic-color-light-foreground-primary),
+      var(--suna-semantic-color-dark-foreground-primary)
+    );
+  }
+
+  :where([data-suna-component="timeline"] > [data-slot="heading"]) {
+    margin-block-end: var(--suna-semantic-spacing-space-sm-px);
+    font: var(--suna-semantic-typography-label-md);
+    letter-spacing: var(--suna-theme-typography-label-md-letter-spacing);
+  }
+
+  [data-suna-component="timeline"] > [data-suna-component="list"] {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font: var(--suna-semantic-typography-body-sm);
+    letter-spacing: var(--suna-theme-typography-body-sm-letter-spacing);
+  }
+
+  [data-suna-component="timeline"] > [data-suna-component="list"] > [data-slot="item"] {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  [data-suna-component="timeline"]
+    > [data-suna-component="list"]
+    > [data-slot="item"]
+    + [data-slot="item"] {
+    margin-block-start: var(--_timeline-gap);
+  }
+
+  [data-suna-component="timeline"] [data-slot="row"] {
+    display: grid;
+    grid-template-columns: var(--suna-semantic-spacing-space-md-px) minmax(0, 1fr);
+    align-items: stretch;
+    gap: var(--suna-semantic-spacing-space-xs-px);
+    inline-size: 100%;
+    max-inline-size: 100%;
+  }
+
+  [data-suna-component="timeline"] [data-slot="marker"] {
+    position: relative;
+    display: flex;
+    flex: none;
+    align-self: stretch;
+    justify-content: center;
+    inline-size: var(--suna-semantic-spacing-space-md-px);
+    min-block-size: var(--suna-semantic-spacing-space-xs-px);
+  }
+
+  [data-suna-component="timeline"] [data-slot="item"]:not(:last-child) [data-slot="marker"]::after {
+    position: absolute;
+    inset-block-start: var(--suna-semantic-spacing-space-xs-px);
+    inset-block-end: calc(-1 * var(--_timeline-gap) - var(--suna-semantic-spacing-space-2xs-px));
+    inline-size: 0;
+    border-inline-start: var(--suna-primitive-border-divider-default-width-px) solid
+      light-dark(
+        var(--suna-semantic-color-light-border-subtle),
+        var(--suna-semantic-color-dark-border-subtle)
+      );
+    content: "";
+  }
+
+  :where([data-suna-component="timeline"] [data-slot="dot"]) {
+    position: relative;
+    z-index: 1;
+    display: block;
+    flex: none;
+    inline-size: var(--suna-semantic-spacing-space-xs-px);
+    block-size: var(--suna-semantic-spacing-space-xs-px);
+    margin-block-start: 0;
+    border-radius: var(--suna-component-radius-radius-component-avatar-px);
+    background-color: light-dark(
+      var(--suna-semantic-color-light-status-neutral-foreground),
+      var(--suna-semantic-color-dark-status-neutral-foreground)
+    );
+  }
+
+  :where(
+    [data-suna-component="timeline"] [data-slot="item"][data-status="current"] [data-slot="dot"]
+  ) {
+    background-color: light-dark(
+      var(--suna-semantic-color-light-status-info-foreground),
+      var(--suna-semantic-color-dark-status-info-foreground)
+    );
+  }
+
+  :where(
+    [data-suna-component="timeline"] [data-slot="item"][data-status="success"] [data-slot="dot"]
+  ) {
+    background-color: light-dark(
+      var(--suna-semantic-color-light-status-success-foreground),
+      var(--suna-semantic-color-dark-status-success-foreground)
+    );
+  }
+
+  :where(
+    [data-suna-component="timeline"] [data-slot="item"][data-status="warning"] [data-slot="dot"]
+  ) {
+    background-color: light-dark(
+      var(--suna-semantic-color-light-status-warning-foreground),
+      var(--suna-semantic-color-dark-status-warning-foreground)
+    );
+  }
+
+  :where(
+    [data-suna-component="timeline"] [data-slot="item"][data-status="error"] [data-slot="dot"]
+  ) {
+    background-color: light-dark(
+      var(--suna-semantic-color-light-status-error-foreground),
+      var(--suna-semantic-color-dark-status-error-foreground)
+    );
+  }
+
+  [data-suna-component="timeline"] [data-slot="content"] {
+    display: grid;
+    min-inline-size: 0;
+    gap: var(--suna-semantic-spacing-space-2xs-px);
+    overflow-wrap: anywhere;
+  }
+
+  :where([data-suna-component="timeline"] [data-slot="timestamp"]) {
+    color: light-dark(
+      var(--suna-semantic-color-light-foreground-secondary),
+      var(--suna-semantic-color-dark-foreground-secondary)
+    );
+    font: var(--suna-semantic-typography-caption-sm);
+    letter-spacing: var(--suna-theme-typography-caption-sm-letter-spacing);
+  }
+
+  :where([data-suna-component="timeline"] [data-slot="title"]) {
+    color: light-dark(
+      var(--suna-semantic-color-light-foreground-primary),
+      var(--suna-semantic-color-dark-foreground-primary)
+    );
+  }
+
+  :where([data-suna-component="timeline"] [data-slot="status"]) {
+    color: light-dark(
+      var(--suna-semantic-color-light-foreground-secondary),
+      var(--suna-semantic-color-dark-foreground-secondary)
+    );
+    font: var(--suna-semantic-typography-label-sm);
+    letter-spacing: var(--suna-theme-typography-label-sm-letter-spacing);
+  }
+
+  :where(
+    [data-suna-component="timeline"] [data-slot="item"][data-status="current"] [data-slot="status"]
+  ) {
+    color: light-dark(
+      var(--suna-semantic-color-light-status-info-foreground),
+      var(--suna-semantic-color-dark-status-info-foreground)
+    );
+  }
+
+  :where(
+    [data-suna-component="timeline"] [data-slot="item"][data-status="success"] [data-slot="status"]
+  ) {
+    color: light-dark(
+      var(--suna-semantic-color-light-status-success-foreground),
+      var(--suna-semantic-color-dark-status-success-foreground)
+    );
+  }
+
+  :where(
+    [data-suna-component="timeline"] [data-slot="item"][data-status="warning"] [data-slot="status"]
+  ) {
+    color: light-dark(
+      var(--suna-semantic-color-light-status-warning-foreground),
+      var(--suna-semantic-color-dark-status-warning-foreground)
+    );
+  }
+
+  :where(
+    [data-suna-component="timeline"] [data-slot="item"][data-status="error"] [data-slot="status"]
+  ) {
+    color: light-dark(
+      var(--suna-semantic-color-light-status-error-foreground),
+      var(--suna-semantic-color-dark-status-error-foreground)
+    );
+  }
+}

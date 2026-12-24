@@ -1,0 +1,198 @@
+@layer suna.components {
+  :where([data-suna-component="switch"]) {
+    --_suna-switch-width: var(--suna-primitive-sizing-switch-width-md);
+    --_suna-switch-height: var(--suna-primitive-sizing-switch-height-md);
+    --_suna-switch-mark: var(--suna-primitive-sizing-switch-thumb-size-md);
+    --_suna-switch-inset: var(--suna-primitive-sizing-switch-inset-md);
+    box-sizing: border-box;
+    display: inline-grid;
+    grid-template-columns:
+      max(var(--suna-primitive-sizing-size-6-px), var(--_suna-switch-width))
+      minmax(0, auto);
+    align-items: center;
+    gap: var(--suna-semantic-spacing-space-xs-px);
+    min-block-size: var(--suna-primitive-sizing-size-11-px);
+    max-inline-size: 100%;
+    font: var(--suna-semantic-typography-label-md);
+    letter-spacing: var(--suna-theme-typography-label-md-letter-spacing);
+    color: light-dark(
+      var(--suna-semantic-color-light-foreground-primary),
+      var(--suna-semantic-color-dark-foreground-primary)
+    );
+    overflow-wrap: anywhere;
+  }
+
+  :where([data-suna-component="switch"]):where([data-size="sm"]) {
+    --_suna-switch-width: var(--suna-primitive-sizing-switch-width-sm);
+    --_suna-switch-height: var(--suna-primitive-sizing-switch-height-sm);
+    --_suna-switch-mark: var(--suna-primitive-sizing-switch-thumb-size-sm);
+    --_suna-switch-inset: var(--suna-primitive-sizing-switch-inset-sm);
+  }
+
+  :where([data-suna-component="switch"]):where([data-size="lg"]) {
+    --_suna-switch-width: var(--suna-primitive-sizing-switch-width-lg);
+    --_suna-switch-height: var(--suna-primitive-sizing-switch-height-lg);
+    --_suna-switch-mark: var(--suna-primitive-sizing-switch-thumb-size-lg);
+    --_suna-switch-inset: var(--suna-primitive-sizing-switch-inset-lg);
+  }
+
+  :where([data-suna-component="switch"]) > :where(input),
+  :where([data-suna-component="switch"]) > :where([data-suna-part="track"]) {
+    grid-area: 1 / 1;
+  }
+
+  :where([data-suna-component="switch"]) > :where(input) {
+    z-index: 1;
+    inline-size: 100%;
+    block-size: 100%;
+    min-block-size: var(--suna-primitive-sizing-size-11-px);
+    margin: 0;
+    opacity: 0;
+  }
+
+  :where([data-suna-component="switch"]) > :where([data-suna-part="track"]) {
+    display: grid;
+    place-items: center;
+    box-sizing: border-box;
+    justify-self: center;
+    inline-size: var(--_suna-switch-width);
+    block-size: var(--_suna-switch-height);
+    border: var(--suna-semantic-border-border-semantic-interactive-width-px) solid
+      light-dark(
+        var(--suna-semantic-color-light-border-interactive),
+        var(--suna-semantic-color-dark-border-interactive)
+      );
+    border-radius: var(--suna-component-radius-radius-component-switch-track-px);
+    background: light-dark(
+      var(--suna-semantic-color-light-surface-default),
+      var(--suna-semantic-color-dark-surface-default)
+    );
+    color: var(--suna-semantic-color-brand-foreground);
+    position: relative;
+  }
+
+  :where([data-suna-component="switch"]):where(:hover):where(:not(:has(> input:disabled)))
+    > :where([data-suna-part="track"]) {
+    background: light-dark(
+      var(--suna-semantic-color-light-surface-hover),
+      var(--suna-semantic-color-dark-surface-hover)
+    );
+  }
+
+  :where([data-suna-component="switch"])
+    > :where(input:is(:checked))
+    + :where([data-suna-part="track"]) {
+    border-color: var(--suna-semantic-color-brand-primary);
+    background: var(--suna-semantic-color-brand-primary);
+  }
+
+  :where([data-suna-component="switch"])
+    > :where(input[aria-invalid]:not([aria-invalid="false"]))
+    + :where([data-suna-part="track"]) {
+    border-color: light-dark(
+      var(--suna-semantic-color-light-status-error-foreground),
+      var(--suna-semantic-color-dark-status-error-foreground)
+    );
+  }
+
+  :where([data-suna-component="switch"]):where(:has(> input:disabled)) {
+    color: light-dark(
+      var(--suna-semantic-color-light-foreground-disabled),
+      var(--suna-semantic-color-dark-foreground-disabled)
+    );
+  }
+  :where([data-suna-component="switch"])
+    > :where(input:disabled)
+    + :where([data-suna-part="track"]) {
+    border-color: light-dark(
+      var(--suna-semantic-color-light-border-disabled),
+      var(--suna-semantic-color-dark-border-disabled)
+    );
+    background: light-dark(
+      var(--suna-semantic-color-light-surface-disabled),
+      var(--suna-semantic-color-dark-surface-disabled)
+    );
+    color: inherit;
+  }
+
+  :where([data-suna-component="switch"])
+    > :where(input:focus-visible)
+    + :where([data-suna-part="track"]) {
+    outline: var(--suna-primitive-shadow-shadow-focus-width-de-er) solid
+      light-dark(
+        var(--suna-semantic-color-light-border-focus),
+        var(--suna-semantic-color-dark-border-focus)
+      );
+    outline-offset: var(--suna-primitive-shadow-shadow-focus-offset-de-er);
+  }
+
+  :where([data-suna-component="switch"]) > :where([data-suna-part="track"])::before {
+    content: "";
+    position: absolute;
+    inset-inline-start: calc(
+      var(--_suna-switch-inset) - var(--suna-semantic-border-border-semantic-interactive-width-px)
+    );
+    inline-size: var(--_suna-switch-mark);
+    block-size: var(--_suna-switch-mark);
+    border-radius: var(--suna-component-radius-radius-component-switch-thumb-px);
+    background: light-dark(
+      var(--suna-semantic-color-light-border-interactive),
+      var(--suna-semantic-color-dark-border-interactive)
+    );
+  }
+  :where([data-suna-component="switch"])
+    > :where(input:checked)
+    + :where([data-suna-part="track"])::before {
+    inset-inline-start: calc(
+      var(--_suna-switch-width) - var(--_suna-switch-mark) - var(--_suna-switch-inset) -
+        var(--suna-semantic-border-border-semantic-interactive-width-px)
+    );
+    background: currentColor;
+  }
+  :where([data-suna-component="switch"])
+    > :where(input:disabled)
+    + :where([data-suna-part="track"])::before {
+    background: currentColor;
+  }
+
+  @media (forced-colors: active) {
+    /* Keep decorative marks visible with the user's system palette. */
+    :where([data-suna-component="switch"]) > :where([data-suna-part="track"]) {
+      forced-color-adjust: none;
+      background: Canvas;
+      border-color: CanvasText;
+      color: CanvasText;
+    }
+    :where([data-suna-component="switch"]):where(:hover):where(:not(:has(> input:disabled)))
+      > :where([data-suna-part="track"]) {
+      background: Canvas;
+    }
+    :where([data-suna-component="switch"])
+      > :where(input:is(:checked))
+      + :where([data-suna-part="track"]) {
+      background: Highlight;
+      border-color: Highlight;
+      color: HighlightText;
+    }
+    :where([data-suna-component="switch"])
+      > :where(input[aria-invalid]:not([aria-invalid="false"]))
+      + :where([data-suna-part="track"]) {
+      border-color: CanvasText;
+    }
+    :where([data-suna-component="switch"])
+      > :where(input:disabled)
+      + :where([data-suna-part="track"]) {
+      background: Canvas;
+      border-color: GrayText;
+      color: GrayText;
+    }
+    :where([data-suna-component="switch"])
+      > :where(input:focus-visible)
+      + :where([data-suna-part="track"]) {
+      outline-color: Highlight;
+    }
+    :where([data-suna-component="switch"]) > :where([data-suna-part="track"])::before {
+      background: currentColor;
+    }
+  }
+}

@@ -1,0 +1,28 @@
+@layer suna.components {
+  :where([data-suna-component="date-range-picker"]) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--suna-semantic-spacing-space-sm-px);
+    align-items: center;
+  }
+  :where([data-suna-component="date-range-picker"]) button {
+    min-block-size: var(--suna-component-sizing-date-picker-day-size-value);
+    font: var(--suna-semantic-typography-body-md);
+    color: inherit;
+    background: transparent;
+    border: thin solid currentColor;
+  }
+}
+@layer suna.components {
+  [data-suna-component="popover"]:has([data-suna-range-months]) {
+    inline-size: calc(
+      2 * var(--suna-component-sizing-date-picker-width-value) + 2 *
+        var(--suna-semantic-spacing-space-md-px) + 2 *
+        var(--suna-primitive-border-di-er-bile-enler-popover-width-px)
+    );
+  }
+  [data-suna-range-months] {
+    display: flex;
+    justify-content: center;
+  }
+}

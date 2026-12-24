@@ -1,0 +1,16 @@
+@layer suna.components {
+  :where([data-suna-component="spacer"]) {
+    flex: 1 1 0;
+    align-self: start;
+  }
+
+  :where([data-suna-component="spacer"][data-axis="inline"]) {
+    block-size: 0;
+    min-inline-size: 0;
+  }
+
+  :where([data-suna-component="spacer"][data-axis="block"]) {
+    inline-size: 0;
+    min-block-size: 0;
+  }
+}

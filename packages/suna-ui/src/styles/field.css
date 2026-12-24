@@ -1,0 +1,13 @@
+@layer suna.components {
+  :where([data-suna-component="field"]) {
+    display: grid;
+    min-inline-size: 0;
+    gap: var(--suna-semantic-spacing-space-xs-px);
+  }
+
+  :where([data-suna-component="field"] > [data-slot="supporting"]) {
+    display: grid;
+    min-inline-size: 0;
+    gap: var(--suna-semantic-spacing-space-2xs-px);
+  }
+}

@@ -1,0 +1,28 @@
+@layer suna.components {
+  :where([data-suna-component="currency-input"]) {
+    display: inline-flex;
+    align-items: center;
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    gap: var(--suna-semantic-spacing-space-2xs-px);
+    color: light-dark(
+      var(--suna-semantic-color-light-foreground-primary),
+      var(--suna-semantic-color-dark-foreground-primary)
+    );
+  }
+
+  :where([data-suna-component="currency-input"] > [data-slot="currency"]) {
+    flex: none;
+    color: light-dark(
+      var(--suna-semantic-color-light-foreground-secondary),
+      var(--suna-semantic-color-dark-foreground-secondary)
+    );
+    font: var(--suna-semantic-typography-label-sm);
+    letter-spacing: var(--suna-theme-typography-label-sm-letter-spacing);
+  }
+
+  :where([data-suna-component="currency-input"] > [data-suna-component="input"]) {
+    min-inline-size: 0;
+    flex: 1 1 auto;
+  }
+}

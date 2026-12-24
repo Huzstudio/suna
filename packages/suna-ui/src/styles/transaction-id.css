@@ -1,0 +1,29 @@
+@layer suna.components {
+  :where([data-suna-component="transaction-id"]) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    gap: var(--suna-semantic-spacing-space-2xs-px);
+  }
+
+  :where([data-suna-component="transaction-id"] > [data-slot="label"]) {
+    color: light-dark(
+      var(--suna-semantic-color-light-foreground-secondary),
+      var(--suna-semantic-color-dark-foreground-secondary)
+    );
+    font: var(--suna-semantic-typography-label-md);
+    letter-spacing: var(--suna-theme-typography-label-md-letter-spacing);
+  }
+
+  :where([data-suna-component="transaction-id"] > [data-slot="value"]) {
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    overflow-wrap: anywhere;
+  }
+
+  :where([data-suna-component="transaction-id"] > [data-suna-component="copy-button"]) {
+    flex: none;
+  }
+}

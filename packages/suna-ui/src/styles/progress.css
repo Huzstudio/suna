@@ -1,0 +1,103 @@
+@layer suna.components {
+  :where([data-suna-component="progress"]) {
+    --_progress-height: var(--suna-component-sizing-progress-height-md);
+    --_progress-fill: light-dark(
+      var(--suna-semantic-color-light-status-info-foreground),
+      var(--suna-semantic-color-dark-status-info-foreground)
+    );
+    position: relative;
+    display: grid;
+    gap: var(--suna-semantic-spacing-space-2xs-px);
+    min-inline-size: 0;
+    color: light-dark(
+      var(--suna-semantic-color-light-foreground-primary),
+      var(--suna-semantic-color-dark-foreground-primary)
+    );
+    font: var(--suna-semantic-typography-label-md);
+    letter-spacing: var(--suna-theme-typography-label-md-letter-spacing);
+  }
+
+  :where([data-suna-component="progress"][data-size="2xs"]) {
+    --_progress-height: var(--suna-component-sizing-progress-height-2xs);
+  }
+  :where([data-suna-component="progress"][data-size="xs"]) {
+    --_progress-height: var(--suna-component-sizing-progress-height-xs);
+  }
+  :where([data-suna-component="progress"][data-size="sm"]) {
+    --_progress-height: var(--suna-component-sizing-progress-height-sm);
+  }
+  :where([data-suna-component="progress"][data-size="lg"]) {
+    --_progress-height: var(--suna-component-sizing-progress-height-lg);
+  }
+  :where([data-suna-component="progress"][data-size="xl"]) {
+    --_progress-height: var(--suna-component-sizing-progress-height-xl);
+  }
+
+  :where([data-suna-component="progress"] > [data-slot="labels"]) {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--suna-semantic-spacing-space-2xs-px);
+    overflow-wrap: anywhere;
+  }
+
+  :where([data-suna-component="progress"] > [data-slot="labels"] > [data-slot="value"]) {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Native progress supplies the accessible value; the visual rail is styleable across engines. */
+  :where([data-suna-component="progress"] > [data-slot="native"]) {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    clip-path: inset(50%);
+  }
+
+  :where([data-suna-component="progress"] > [data-slot="track"]) {
+    display: flex;
+    block-size: var(--_progress-height);
+    border-radius: var(--suna-component-radius-radius-component-progress-px);
+    background: light-dark(
+      var(--suna-semantic-color-light-surface-pressed),
+      var(--suna-semantic-color-dark-surface-pressed)
+    );
+  }
+
+  :where([data-suna-component="progress"] > [data-slot="track"] > [data-slot="fill"]) {
+    box-sizing: border-box;
+    border-radius: inherit;
+    background: var(--_progress-fill);
+  }
+
+  :where(
+    [data-suna-component="progress"] > [data-slot="track"][data-indeterminate] > [data-slot="fill"]
+  ) {
+    align-self: center;
+    inline-size: 100%;
+    border-block-start: var(--suna-semantic-spacing-space-3xs-px) dashed var(--_progress-fill);
+    border-radius: 0;
+    background: transparent;
+  }
+
+  @media (forced-colors: active) {
+    :where([data-suna-component="progress"] > [data-slot="track"]) {
+      outline: 1px solid CanvasText;
+      background: Canvas;
+    }
+
+    /* Retain the distinction between the system track and the system fill. */
+    :where([data-suna-component="progress"] > [data-slot="track"] > [data-slot="fill"]) {
+      forced-color-adjust: none;
+      background: Highlight;
+    }
+
+    :where(
+      [data-suna-component="progress"]
+        > [data-slot="track"][data-indeterminate]
+        > [data-slot="fill"]
+    ) {
+      border-block-start-color: CanvasText;
+      background: transparent;
+    }
+  }
+}

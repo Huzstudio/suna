@@ -1,0 +1,327 @@
+@layer suna.components {
+  :where([data-suna-component="button"]):where([data-size="sm"]) {
+    min-block-size: var(--suna-component-sizing-button-height-sm);
+    --_spinner-size: var(--suna-component-sizing-spinner-size-xs);
+    --_spinner-stroke: var(--suna-component-sizing-spinner-stroke-xs);
+    min-inline-size: var(--suna-component-sizing-button-min-width-sm);
+    padding-inline: var(--suna-component-sizing-button-padding-x-sm);
+    padding-block: var(--suna-component-sizing-button-padding-y-sm);
+    gap: var(--suna-component-sizing-button-gap-sm);
+    font: var(--suna-semantic-typography-label-sm);
+    --_icon-size: var(--suna-primitive-sizing-icon-md-size);
+  }
+  :where([data-suna-component="button"]):where([data-size="md"]) {
+    min-block-size: var(--suna-component-sizing-button-height-md);
+    --_spinner-size: var(--suna-component-sizing-spinner-size-xs);
+    --_spinner-stroke: var(--suna-component-sizing-spinner-stroke-xs);
+    min-inline-size: var(--suna-component-sizing-button-min-width-md);
+    padding-inline: var(--suna-component-sizing-button-padding-x-md);
+    padding-block: var(--suna-component-sizing-button-padding-y-md);
+    gap: var(--suna-component-sizing-button-gap-md);
+    font: var(--suna-semantic-typography-label-md);
+    --_icon-size: var(--suna-primitive-sizing-icon-lg-size);
+  }
+  :where([data-suna-component="button"]):where([data-size="lg"]) {
+    min-block-size: var(--suna-component-sizing-button-height-lg);
+    --_spinner-size: var(--suna-component-sizing-spinner-size-sm);
+    --_spinner-stroke: var(--suna-component-sizing-spinner-stroke-sm);
+    min-inline-size: var(--suna-component-sizing-button-min-width-lg);
+    padding-inline: var(--suna-component-sizing-button-padding-x-lg);
+    padding-block: var(--suna-component-sizing-button-padding-y-lg);
+    gap: var(--suna-component-sizing-button-gap-lg);
+    font: var(--suna-semantic-typography-label-lg);
+    --_icon-size: var(--suna-primitive-sizing-icon-xl-size);
+  }
+  :where([data-suna-component="button"]):where([data-size="xl"]) {
+    min-block-size: var(--suna-component-sizing-button-height-xl);
+    --_spinner-size: var(--suna-component-sizing-spinner-size-sm);
+    --_spinner-stroke: var(--suna-component-sizing-spinner-stroke-sm);
+    min-inline-size: var(--suna-component-sizing-button-min-width-xl);
+    padding-inline: var(--suna-component-sizing-button-padding-x-xl);
+    padding-block: var(--suna-component-sizing-button-padding-y-xl);
+    gap: var(--suna-component-sizing-button-gap-xl);
+    font: var(--suna-semantic-typography-label-lg);
+    --_icon-size: var(--suna-primitive-sizing-icon-2xl-size);
+  }
+  :where([data-suna-component="button"]):where([data-variant="primary"]) {
+    background-color: var(--suna-semantic-color-brand-primary);
+    color: var(--suna-semantic-color-brand-foreground);
+    --_action-shadow: var(--_action-shadow-xs);
+    --_action-border-width: 0px;
+    --_action-border-color: transparent;
+  }
+  @media (hover: hover) {
+    :where([data-suna-component="button"]):where([data-variant="primary"]):where(
+        :hover:not(:disabled, [data-loading])
+      ) {
+      background-color: var(--suna-semantic-color-brand-hover);
+      color: var(--suna-semantic-color-brand-foreground);
+      --_action-shadow: var(--_action-shadow-xs);
+      --_action-border-width: 0px;
+      --_action-border-color: transparent;
+    }
+  }
+  :where([data-suna-component="button"]):where([data-variant="primary"]):where(
+      :active:not(:disabled, [data-loading])
+    ) {
+    background-color: var(--suna-semantic-color-brand-pressed);
+    color: var(--suna-semantic-color-brand-foreground);
+    --_action-shadow: 0 0 transparent;
+    --_action-border-width: 0px;
+    --_action-border-color: transparent;
+  }
+  :where([data-suna-component="button"]):where([data-variant="primary"]):where(:disabled) {
+    background-color: light-dark(
+      var(--suna-semantic-color-light-surface-disabled),
+      var(--suna-semantic-color-dark-surface-disabled)
+    );
+    color: light-dark(
+      var(--suna-semantic-color-light-foreground-disabled),
+      var(--suna-semantic-color-dark-foreground-disabled)
+    );
+    --_action-shadow: 0 0 transparent;
+    --_action-border-width: var(--suna-component-border-button-disabled-border-width-px);
+    --_action-border-color: light-dark(
+      var(--suna-semantic-color-light-border-disabled),
+      var(--suna-semantic-color-dark-border-disabled)
+    );
+  }
+  :where([data-suna-component="button"]):where([data-variant="secondary"]) {
+    background-color: light-dark(
+      var(--suna-semantic-color-light-surface-default),
+      var(--suna-semantic-color-dark-surface-default)
+    );
+    color: light-dark(
+      var(--suna-semantic-color-light-foreground-primary),
+      var(--suna-semantic-color-dark-foreground-primary)
+    );
+    --_action-shadow: var(--_action-shadow-2xs);
+    --_action-border-width: var(--suna-component-border-button-secondary-border-width-px);
+    --_action-border-color: light-dark(
+      var(--suna-semantic-color-light-border-default),
+      var(--suna-semantic-color-dark-border-default)
+    );
+  }
+  @media (hover: hover) {
+    :where([data-suna-component="button"]):where([data-variant="secondary"]):where(
+        :hover:not(:disabled, [data-loading])
+      ) {
+      background-color: light-dark(
+        var(--suna-semantic-color-light-surface-hover),
+        var(--suna-semantic-color-dark-surface-hover)
+      );
+      color: light-dark(
+        var(--suna-semantic-color-light-foreground-primary),
+        var(--suna-semantic-color-dark-foreground-primary)
+      );
+      --_action-shadow: var(--_action-shadow-2xs);
+      --_action-border-width: var(--suna-component-border-button-secondary-border-width-px);
+      --_action-border-color: light-dark(
+        var(--suna-semantic-color-light-border-default),
+        var(--suna-semantic-color-dark-border-default)
+      );
+    }
+  }
+  :where([data-suna-component="button"]):where([data-variant="secondary"]):where(
+      :active:not(:disabled, [data-loading])
+    ) {
+    background-color: light-dark(
+      var(--suna-semantic-color-light-surface-pressed),
+      var(--suna-semantic-color-dark-surface-pressed)
+    );
+    color: light-dark(
+      var(--suna-semantic-color-light-foreground-primary),
+      var(--suna-semantic-color-dark-foreground-primary)
+    );
+    --_action-shadow: 0 0 transparent;
+    --_action-border-width: var(--suna-component-border-button-secondary-border-width-px);
+    --_action-border-color: light-dark(
+      var(--suna-semantic-color-light-border-default),
+      var(--suna-semantic-color-dark-border-default)
+    );
+  }
+  :where([data-suna-component="button"]):where([data-variant="secondary"]):where(:disabled) {
+    background-color: light-dark(
+      var(--suna-semantic-color-light-surface-disabled),
+      var(--suna-semantic-color-dark-surface-disabled)
+    );
+    color: light-dark(
+      var(--suna-semantic-color-light-foreground-disabled),
+      var(--suna-semantic-color-dark-foreground-disabled)
+    );
+    --_action-shadow: 0 0 transparent;
+    --_action-border-width: var(--suna-component-border-button-disabled-border-width-px);
+    --_action-border-color: light-dark(
+      var(--suna-semantic-color-light-border-disabled),
+      var(--suna-semantic-color-dark-border-disabled)
+    );
+  }
+  :where([data-suna-component="button"]):where([data-variant="outline"]) {
+    background-color: transparent;
+    color: light-dark(
+      var(--suna-semantic-color-light-foreground-primary),
+      var(--suna-semantic-color-dark-foreground-primary)
+    );
+    --_action-shadow: 0 0 transparent;
+    --_action-border-width: var(--suna-component-border-button-outline-border-width-px);
+    --_action-border-color: light-dark(
+      var(--suna-semantic-color-light-border-strong),
+      var(--suna-semantic-color-dark-border-strong)
+    );
+  }
+  @media (hover: hover) {
+    :where([data-suna-component="button"]):where([data-variant="outline"]):where(
+        :hover:not(:disabled, [data-loading])
+      ) {
+      background-color: light-dark(
+        var(--suna-semantic-color-light-surface-hover),
+        var(--suna-semantic-color-dark-surface-hover)
+      );
+      color: light-dark(
+        var(--suna-semantic-color-light-foreground-primary),
+        var(--suna-semantic-color-dark-foreground-primary)
+      );
+      --_action-shadow: 0 0 transparent;
+      --_action-border-width: var(--suna-component-border-button-outline-border-width-px);
+      --_action-border-color: light-dark(
+        var(--suna-semantic-color-light-border-strong),
+        var(--suna-semantic-color-dark-border-strong)
+      );
+    }
+  }
+  :where([data-suna-component="button"]):where([data-variant="outline"]):where(
+      :active:not(:disabled, [data-loading])
+    ) {
+    background-color: light-dark(
+      var(--suna-semantic-color-light-surface-pressed),
+      var(--suna-semantic-color-dark-surface-pressed)
+    );
+    color: light-dark(
+      var(--suna-semantic-color-light-foreground-primary),
+      var(--suna-semantic-color-dark-foreground-primary)
+    );
+    --_action-shadow: 0 0 transparent;
+    --_action-border-width: var(--suna-component-border-button-outline-border-width-px);
+    --_action-border-color: light-dark(
+      var(--suna-semantic-color-light-border-strong),
+      var(--suna-semantic-color-dark-border-strong)
+    );
+  }
+  :where([data-suna-component="button"]):where([data-variant="outline"]):where(:disabled) {
+    background-color: light-dark(
+      var(--suna-semantic-color-light-surface-disabled),
+      var(--suna-semantic-color-dark-surface-disabled)
+    );
+    color: light-dark(
+      var(--suna-semantic-color-light-foreground-disabled),
+      var(--suna-semantic-color-dark-foreground-disabled)
+    );
+    --_action-shadow: 0 0 transparent;
+    --_action-border-width: var(--suna-component-border-button-disabled-border-width-px);
+    --_action-border-color: light-dark(
+      var(--suna-semantic-color-light-border-disabled),
+      var(--suna-semantic-color-dark-border-disabled)
+    );
+  }
+  :where([data-suna-component="button"]):where([data-variant="ghost"]) {
+    background-color: transparent;
+    color: light-dark(
+      var(--suna-semantic-color-light-foreground-primary),
+      var(--suna-semantic-color-dark-foreground-primary)
+    );
+    --_action-shadow: 0 0 transparent;
+    --_action-border-width: 0px;
+    --_action-border-color: transparent;
+  }
+  @media (hover: hover) {
+    :where([data-suna-component="button"]):where([data-variant="ghost"]):where(
+        :hover:not(:disabled, [data-loading])
+      ) {
+      background-color: light-dark(
+        var(--suna-semantic-color-light-surface-hover),
+        var(--suna-semantic-color-dark-surface-hover)
+      );
+      color: light-dark(
+        var(--suna-semantic-color-light-foreground-primary),
+        var(--suna-semantic-color-dark-foreground-primary)
+      );
+      --_action-shadow: 0 0 transparent;
+      --_action-border-width: 0px;
+      --_action-border-color: transparent;
+    }
+  }
+  :where([data-suna-component="button"]):where([data-variant="ghost"]):where(
+      :active:not(:disabled, [data-loading])
+    ) {
+    background-color: light-dark(
+      var(--suna-semantic-color-light-surface-pressed),
+      var(--suna-semantic-color-dark-surface-pressed)
+    );
+    color: light-dark(
+      var(--suna-semantic-color-light-foreground-primary),
+      var(--suna-semantic-color-dark-foreground-primary)
+    );
+    --_action-shadow: 0 0 transparent;
+    --_action-border-width: 0px;
+    --_action-border-color: transparent;
+  }
+  :where([data-suna-component="button"]):where([data-variant="ghost"]):where(:disabled) {
+    background-color: light-dark(
+      var(--suna-semantic-color-light-surface-disabled),
+      var(--suna-semantic-color-dark-surface-disabled)
+    );
+    color: light-dark(
+      var(--suna-semantic-color-light-foreground-disabled),
+      var(--suna-semantic-color-dark-foreground-disabled)
+    );
+    --_action-shadow: 0 0 transparent;
+    --_action-border-width: var(--suna-component-border-button-disabled-border-width-px);
+    --_action-border-color: light-dark(
+      var(--suna-semantic-color-light-border-disabled),
+      var(--suna-semantic-color-dark-border-disabled)
+    );
+  }
+  :where([data-suna-component="button"]):where([data-variant="destructive"]) {
+    background-color: var(--suna-primitive-color-red-600);
+    color: var(--suna-primitive-color-white);
+    --_action-shadow: var(--_action-shadow-xs);
+    --_action-border-width: 0px;
+    --_action-border-color: transparent;
+  }
+  @media (hover: hover) {
+    :where([data-suna-component="button"]):where([data-variant="destructive"]):where(
+        :hover:not(:disabled, [data-loading])
+      ) {
+      background-color: var(--suna-primitive-color-red-700);
+      color: var(--suna-primitive-color-white);
+      --_action-shadow: var(--_action-shadow-xs);
+      --_action-border-width: 0px;
+      --_action-border-color: transparent;
+    }
+  }
+  :where([data-suna-component="button"]):where([data-variant="destructive"]):where(
+      :active:not(:disabled, [data-loading])
+    ) {
+    background-color: var(--suna-primitive-color-red-800);
+    color: var(--suna-primitive-color-white);
+    --_action-shadow: 0 0 transparent;
+    --_action-border-width: 0px;
+    --_action-border-color: transparent;
+  }
+  :where([data-suna-component="button"]):where([data-variant="destructive"]):where(:disabled) {
+    background-color: light-dark(
+      var(--suna-semantic-color-light-surface-disabled),
+      var(--suna-semantic-color-dark-surface-disabled)
+    );
+    color: light-dark(
+      var(--suna-semantic-color-light-foreground-disabled),
+      var(--suna-semantic-color-dark-foreground-disabled)
+    );
+    --_action-shadow: 0 0 transparent;
+    --_action-border-width: var(--suna-component-border-button-disabled-border-width-px);
+    --_action-border-color: light-dark(
+      var(--suna-semantic-color-light-border-disabled),
+      var(--suna-semantic-color-dark-border-disabled)
+    );
+  }
+}

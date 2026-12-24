@@ -1,0 +1,199 @@
+@layer suna.components {
+  :where([data-suna-component="calendar"]) {
+    box-sizing: border-box;
+    inline-size: min(100%, var(--suna-component-sizing-date-picker-width-value));
+    min-inline-size: 0;
+    padding: var(--suna-semantic-spacing-space-sm-px);
+    border: var(--suna-primitive-border-di-er-bile-enler-calendar-width-px) solid
+      light-dark(
+        var(--suna-semantic-color-light-border-default),
+        var(--suna-semantic-color-dark-border-default)
+      );
+    border-radius: var(--suna-component-radius-radius-component-calendar-px);
+    background: light-dark(
+      var(--suna-semantic-color-light-surface-default),
+      var(--suna-semantic-color-dark-surface-default)
+    );
+    color: light-dark(
+      var(--suna-semantic-color-light-foreground-primary),
+      var(--suna-semantic-color-dark-foreground-primary)
+    );
+    font: var(--suna-semantic-typography-body-md);
+  }
+
+  :where([data-suna-component="calendar"] [data-suna-part="header"]) {
+    display: grid;
+    grid-template-columns:
+      var(--suna-component-sizing-date-picker-day-size-value)
+      minmax(0, 1fr)
+      var(--suna-component-sizing-date-picker-day-size-value);
+    align-items: center;
+    gap: var(--suna-semantic-spacing-space-xs-px);
+    margin-block-end: var(--suna-semantic-spacing-space-xs-px);
+    text-align: center;
+  }
+
+  :where(
+    [data-suna-component="calendar"] [data-suna-part="month-previous"],
+    [data-suna-component="calendar"] [data-suna-part="month-next"]
+  ) {
+    display: grid;
+    place-items: center;
+    inline-size: var(--suna-component-sizing-date-picker-day-size-value);
+    block-size: var(--suna-component-sizing-date-picker-day-size-value);
+    padding: 0;
+    border: 0;
+    border-radius: var(--suna-component-radius-radius-component-calendar-day-px);
+    background: transparent;
+    color: inherit;
+    font: inherit;
+  }
+
+  :where(
+    [data-suna-component="calendar"] [data-suna-part="month-previous"]:enabled,
+    [data-suna-component="calendar"] [data-suna-part="month-next"]:enabled
+  ) {
+    cursor: pointer;
+  }
+
+  @media (hover: hover) {
+    :where(
+      [data-suna-component="calendar"] [data-suna-part="month-previous"]:enabled:hover,
+      [data-suna-component="calendar"] [data-suna-part="month-next"]:enabled:hover
+    ) {
+      background: light-dark(
+        var(--suna-semantic-color-light-surface-hover),
+        var(--suna-semantic-color-dark-surface-hover)
+      );
+    }
+  }
+
+  :where([data-suna-component="calendar"] [data-suna-part="month-label"]) {
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+    font-weight: 600;
+  }
+
+  :where(
+    [data-suna-component="calendar"] [data-suna-part="weekdays"],
+    [data-suna-component="calendar"] [data-suna-part="week"]
+  ) {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    justify-items: center;
+  }
+
+  :where([data-suna-component="calendar"] [data-suna-part="weekdays"]) {
+    margin-block-end: var(--suna-semantic-spacing-space-2xs-px);
+    color: light-dark(
+      var(--suna-semantic-color-light-foreground-secondary),
+      var(--suna-semantic-color-dark-foreground-secondary)
+    );
+    font: var(--suna-semantic-typography-caption-md);
+  }
+
+  :where([data-suna-component="calendar"] [data-suna-part="weekday"]) {
+    display: grid;
+    place-items: center;
+    inline-size: var(--suna-component-sizing-date-picker-day-size-value);
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+  }
+
+  :where([data-suna-component="calendar"] [data-suna-part="empty-day"]) {
+    inline-size: var(--suna-component-sizing-date-picker-day-size-value);
+    block-size: var(--suna-component-sizing-date-picker-day-size-value);
+  }
+
+  :where([data-suna-component="calendar"] [data-suna-part="day"]) {
+    display: grid;
+    place-items: center;
+    box-sizing: border-box;
+    inline-size: var(--suna-component-sizing-date-picker-day-size-value);
+    block-size: var(--suna-component-sizing-date-picker-day-size-value);
+    padding: 0;
+    border: var(--suna-primitive-border-calendar-day-width-px) solid transparent;
+    border-radius: var(--suna-component-radius-radius-component-calendar-day-px);
+    background: transparent;
+    color: inherit;
+    font: inherit;
+  }
+
+  :where([data-suna-component="calendar"] [data-suna-part="day"]:enabled) {
+    cursor: pointer;
+  }
+
+  @media (hover: hover) {
+    :where([data-suna-component="calendar"] [data-suna-part="day"]:enabled:hover) {
+      background: light-dark(
+        var(--suna-semantic-color-light-surface-hover),
+        var(--suna-semantic-color-dark-surface-hover)
+      );
+    }
+  }
+
+  :where([data-suna-component="calendar"] [data-suna-part="day"][aria-selected="true"]) {
+    background: light-dark(
+      var(--suna-semantic-color-light-surface-selected),
+      var(--suna-semantic-color-dark-surface-selected)
+    );
+    font-weight: 600;
+  }
+
+  :where([data-suna-component="calendar"] [data-suna-part="day"][aria-current="date"]) {
+    text-decoration: underline;
+    text-decoration-color: light-dark(
+      var(--suna-semantic-color-light-border-focus),
+      var(--suna-semantic-color-dark-border-focus)
+    );
+  }
+
+  :where([data-suna-component="calendar"] [data-suna-part="day"][data-outside-month]) {
+    color: light-dark(
+      var(--suna-semantic-color-light-foreground-tertiary),
+      var(--suna-semantic-color-dark-foreground-tertiary)
+    );
+  }
+
+  :where([data-suna-component="calendar"] [data-suna-part="day"]:disabled) {
+    color: light-dark(
+      var(--suna-semantic-color-light-foreground-disabled),
+      var(--suna-semantic-color-dark-foreground-disabled)
+    );
+  }
+
+  :where(
+    [data-suna-component="calendar"] [data-suna-part="day"]:focus-visible,
+    [data-suna-component="calendar"] [data-suna-part="month-previous"]:focus-visible,
+    [data-suna-component="calendar"] [data-suna-part="month-next"]:focus-visible
+  ) {
+    position: relative;
+    z-index: 1;
+    outline: var(--suna-primitive-shadow-shadow-focus-width-de-er) solid
+      light-dark(
+        var(--suna-semantic-color-light-border-focus),
+        var(--suna-semantic-color-dark-border-focus)
+      );
+    outline-offset: var(--suna-primitive-shadow-shadow-focus-offset-de-er);
+  }
+
+  :where([data-suna-component="calendar"] [data-suna-part="announcement"]) {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    clip-path: inset(50%);
+    border: 0;
+  }
+}
+@layer suna.components {
+  :where([data-suna-component="calendar"] [data-range="preview"]) {
+    outline: thin dashed currentColor;
+  }
+  :where([data-suna-component="calendar"] :is([data-range="start"], [data-range="end"])) {
+    text-decoration: underline;
+  }
+}

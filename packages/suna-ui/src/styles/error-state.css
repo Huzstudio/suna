@@ -1,0 +1,76 @@
+@layer suna.components {
+  :where([data-suna-component="error-state"]) {
+    box-sizing: border-box;
+    display: grid;
+    justify-items: center;
+    align-content: center;
+    gap: var(--suna-semantic-spacing-space-sm-px);
+    padding: var(--suna-semantic-spacing-space-md-px);
+    border: var(--suna-primitive-border-di-er-bile-enler-empty-state-width-px) solid
+      light-dark(
+        var(--suna-semantic-color-light-status-error-border),
+        var(--suna-semantic-color-dark-status-error-border)
+      );
+    border-radius: var(--suna-component-radius-radius-component-empty-state-px);
+    background: light-dark(
+      var(--suna-semantic-color-light-status-error-background),
+      var(--suna-semantic-color-dark-status-error-background)
+    );
+    color: light-dark(
+      var(--suna-semantic-color-light-foreground-primary),
+      var(--suna-semantic-color-dark-foreground-primary)
+    );
+    text-align: center;
+    overflow-wrap: anywhere;
+  }
+
+  :where([data-suna-component="error-state"]) > :where([data-slot="icon"]) {
+    display: inline-flex;
+    max-inline-size: 100%;
+    inline-size: var(--suna-component-sizing-empty-state-icon-size-value);
+    block-size: var(--suna-component-sizing-empty-state-icon-size-value);
+    color: light-dark(
+      var(--suna-semantic-color-light-status-error-foreground),
+      var(--suna-semantic-color-dark-status-error-foreground)
+    );
+  }
+
+  :where([data-suna-component="error-state"]) > :where([data-slot="icon"]) > :where(svg, img) {
+    inline-size: 100%;
+    block-size: 100%;
+  }
+
+  :where([data-suna-component="error-state"]) > :where([data-slot="content"]),
+  :where([data-suna-component="error-state"]) > :where([data-slot="action"]) {
+    min-inline-size: 0;
+    max-inline-size: min(100%, var(--suna-component-sizing-empty-state-max-width-value));
+  }
+
+  :where([data-suna-component="error-state"]) > :where([data-slot="content"]) {
+    display: grid;
+    gap: var(--suna-semantic-spacing-space-2xs-px);
+  }
+
+  :where([data-suna-component="error-state"])
+    > :where([data-slot="content"])
+    > :where([data-slot="title"]) {
+    margin: 0;
+    font: var(--suna-semantic-typography-label-md);
+    letter-spacing: var(--suna-theme-typography-label-md-letter-spacing);
+  }
+
+  :where([data-suna-component="error-state"])
+    > :where([data-slot="content"])
+    > :where([data-slot="description"]),
+  :where([data-suna-component="error-state"])
+    > :where([data-slot="content"])
+    > :where([data-slot="recovery"]) {
+    margin: 0;
+    color: light-dark(
+      var(--suna-semantic-color-light-foreground-secondary),
+      var(--suna-semantic-color-dark-foreground-secondary)
+    );
+    font: var(--suna-semantic-typography-body-sm);
+    letter-spacing: var(--suna-theme-typography-body-sm-letter-spacing);
+  }
+}

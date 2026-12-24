@@ -1,0 +1,114 @@
+@layer suna.components {
+  :where([data-suna-component="number-input"]) {
+    --_number-input-height: var(--suna-component-sizing-input-height-md);
+    --_number-input-padding: var(--suna-component-sizing-input-padding-x-md);
+    --_number-input-radius: var(--suna-component-radius-radius-component-input-md-px);
+
+    box-sizing: border-box;
+    inline-size: auto;
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    min-block-size: max(
+      var(--_number-input-height),
+      calc(1lh + 2 * var(--suna-component-border-input-border-default-width-px))
+    );
+    padding-block: 0;
+    padding-inline: var(--_number-input-padding);
+    border: var(--suna-component-border-input-border-default-width-px) solid
+      var(--suna-color-border-interactive);
+    border-radius: var(--_number-input-radius);
+    background-color: var(--suna-color-surface-default);
+    color: var(--suna-color-foreground-primary);
+    font: var(--suna-theme-typography-body-sm);
+    letter-spacing: var(--suna-theme-typography-body-sm-letter-spacing);
+    vertical-align: middle;
+    transition:
+      background-color var(--suna-semantic-motion-hover),
+      border-color var(--suna-semantic-motion-hover);
+  }
+
+  :where([data-suna-component="number-input"][data-size="sm"]) {
+    --_number-input-height: var(--suna-component-sizing-input-height-sm);
+    --_number-input-padding: var(--suna-component-sizing-input-padding-x-sm);
+    --_number-input-radius: var(--suna-component-radius-radius-component-input-sm-px);
+    font: var(--suna-theme-typography-body-xs);
+    letter-spacing: var(--suna-theme-typography-body-xs-letter-spacing);
+  }
+
+  :where([data-suna-component="number-input"][data-size="lg"]) {
+    --_number-input-height: var(--suna-component-sizing-input-height-lg);
+    --_number-input-padding: var(--suna-component-sizing-input-padding-x-lg);
+    --_number-input-radius: var(--suna-component-radius-radius-component-input-lg-px);
+    font: var(--suna-theme-typography-body-md);
+    letter-spacing: var(--suna-theme-typography-body-md-letter-spacing);
+  }
+
+  :where([data-suna-component="number-input"][data-size="xl"]) {
+    --_number-input-height: var(--suna-component-sizing-input-height-xl);
+    --_number-input-padding: var(--suna-component-sizing-input-padding-x-xl);
+    --_number-input-radius: var(--suna-component-radius-radius-component-input-xl-px);
+    font: var(--suna-theme-typography-body-md);
+    letter-spacing: var(--suna-theme-typography-body-md-letter-spacing);
+  }
+
+  :where([data-suna-component="number-input"][data-full-width]) {
+    inline-size: 100%;
+  }
+
+  @media (hover: hover) {
+    :where([data-suna-component="number-input"]:not(:disabled, [readonly]):hover) {
+      border-color: var(--suna-color-border-hover);
+      background-color: var(--suna-color-surface-hover);
+    }
+  }
+
+  :where([data-suna-component="number-input"]:focus-visible) {
+    border-color: var(--suna-color-border-focus);
+    outline: var(--suna-primitive-shadow-shadow-focus-width-de-er) solid
+      var(--suna-color-border-focus);
+    outline-offset: var(--suna-primitive-shadow-shadow-focus-offset-de-er);
+  }
+
+  :where([data-suna-component="number-input"]):where(
+    :user-invalid,
+    [aria-invalid="true"],
+    [aria-invalid="grammar"],
+    [aria-invalid="spelling"]
+  ) {
+    border-color: var(--suna-color-status-error-foreground);
+    transition: none;
+  }
+
+  :where([data-suna-component="number-input"]:disabled) {
+    border-color: var(--suna-color-border-disabled);
+    background-color: var(--suna-color-surface-disabled);
+    color: var(--suna-color-foreground-secondary);
+    opacity: 1;
+    transition: none;
+  }
+
+  :where([data-suna-component="number-input"][readonly]) {
+    background-color: var(--suna-color-background-subtle);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :where([data-suna-component="number-input"]) {
+      transition: none;
+    }
+  }
+
+  @media (forced-colors: active) {
+    :where([data-suna-component="number-input"]) {
+      border-color: FieldText;
+    }
+
+    :where([data-suna-component="number-input"]:focus-visible) {
+      outline-color: Highlight;
+    }
+
+    :where([data-suna-component="number-input"]:disabled) {
+      border-color: GrayText;
+      color: GrayText;
+    }
+  }
+}

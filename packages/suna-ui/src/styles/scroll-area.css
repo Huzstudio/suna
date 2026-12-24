@@ -1,0 +1,49 @@
+@layer suna.components {
+  :where([data-suna-component="scroll-area"]) {
+    min-inline-size: 0;
+    min-block-size: 0;
+    overflow: auto;
+  }
+
+  :where([data-suna-component="scroll-area"][data-axis="block"]) {
+    overflow: hidden auto;
+    overflow-inline: hidden;
+    overflow-block: auto;
+  }
+
+  :where([data-suna-component="scroll-area"][data-axis="inline"]) {
+    overflow: auto hidden;
+    overflow-inline: auto;
+    overflow-block: hidden;
+  }
+
+  @media (forced-colors: none) {
+    :where([data-suna-component="scroll-area"]) {
+      --suna-scroll-area-scrollbar-size: var(--suna-component-sizing-scrollbar-width-md-value);
+    }
+
+    :where([data-suna-component="scroll-area"][data-size="sm"]) {
+      --suna-scroll-area-scrollbar-size: var(--suna-component-sizing-scrollbar-width-sm-value);
+    }
+
+    :where([data-suna-component="scroll-area"][data-size="lg"]) {
+      --suna-scroll-area-scrollbar-size: var(--suna-component-sizing-scrollbar-width-lg-value);
+    }
+
+    :where([data-suna-component="scroll-area"])::-webkit-scrollbar {
+      width: var(--suna-scroll-area-scrollbar-size);
+      height: var(--suna-scroll-area-scrollbar-size);
+    }
+
+    :where([data-suna-component="scroll-area"])::-webkit-scrollbar-track {
+      background-color: Canvas;
+    }
+
+    :where([data-suna-component="scroll-area"])::-webkit-scrollbar-thumb {
+      min-width: var(--suna-component-sizing-scrollbar-thumb-min-height-value);
+      min-height: var(--suna-component-sizing-scrollbar-thumb-min-height-value);
+      border-radius: var(--suna-component-radius-radius-component-scrollbar-px);
+      background-color: CanvasText;
+    }
+  }
+}

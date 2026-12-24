@@ -1,0 +1,26 @@
+{
+  "name": "suna",
+  "private": true,
+  "packageManager": "pnpm@10.32.1",
+  "engines": {
+    "node": "24.24.0",
+    "pnpm": "10.32.1"
+  },
+  "scripts": {
+    "build": "turbo run build",
+    "typecheck": "turbo run typecheck",
+    "test:unit": "turbo run test:built",
+    "lint": "turbo run lint",
+    "test:docs": "node --test apps/suna/test/*.test.mjs",
+    "spec:verify": "python3 -B tooling/development/quality/verify_specifications.py",
+    "test:pack": "python3 -B -m unittest discover -s tooling/development/suna -p test_artifacts.py",
+    "suna:pack": "python3 -B tooling/development/suna/pack.py",
+    "test:spec": "python3 -B -m unittest discover -s tooling/development/quality/tests",
+    "suna:architecture": "python3 -B tooling/development/suna/contracts.py",
+    "suna:compatibility": "python3 -B tooling/development/suna/consumer.py"
+  },
+  "devDependencies": {
+    "turbo": "2.9.14",
+    "prettier": "3.8.1"
+  }
+}

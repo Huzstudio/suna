@@ -1,0 +1,20 @@
+@layer suna.components {
+  :where([data-suna-component="caption"]) {
+    margin-block: 0;
+    text-align: start;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    font: var(--suna-semantic-typography-caption-md);
+    letter-spacing: var(--suna-theme-typography-caption-md-letter-spacing);
+  }
+
+  :where([data-suna-component="caption"][data-size="sm"]) {
+    font: var(--suna-semantic-typography-caption-sm);
+    letter-spacing: var(--suna-theme-typography-caption-sm-letter-spacing);
+  }
+
+  :where([data-suna-component="caption"][data-size="lg"]) {
+    font: var(--suna-semantic-typography-caption-lg);
+    letter-spacing: var(--suna-theme-typography-caption-lg-letter-spacing);
+  }
+}

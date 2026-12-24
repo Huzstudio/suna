@@ -1,0 +1,20 @@
+{
+  "googleSansFlex": {
+    "repository": "https://github.com/googlefonts/googlesans-flex",
+    "release": "v6.000",
+    "commit": "5d9c9bc687190eefd49a8b0c268ef881be0843f7",
+    "archive": "https://github.com/googlefonts/googlesans-flex/releases/download/v6.000/GoogleSansFlex-v6.000.zip",
+    "archiveSha256": "41495334d1b91f928519fb60be24b08226ad7f6432e4e6dba2c890cba2eded8c",
+    "fontFile": "GoogleSansFlex[ROND,SPAC,opsz,slnt,wdth,wght].ttf",
+    "fontSha256": "91991e6a1bd26b78e40d3b9e10983754f57c321482d32dfe5068f3c6c1e33146"
+  },
+  "googleSansCode": {
+    "repository": "https://github.com/googlefonts/googlesans-code",
+    "release": "v7.001",
+    "commit": "f9e36cea20d34ecc9b61c09609fe02e1438364fc",
+    "archive": "https://github.com/googlefonts/googlesans-code/releases/download/v7.001/GoogleSansCode-v7.001.zip",
+    "archiveSha256": "eebba2a438882396e8530cad6d6cb80182b0afb6e9e0ad07b7340359a53ba2e9",
+    "fontFile": "GoogleSansCode[MONO,wght].ttf",
+    "fontSha256": "74642762fae66d5883077794a763e1086394b8cb72f2623e456e06359dc5c64b"
+  }
+}

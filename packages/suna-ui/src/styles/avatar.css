@@ -1,0 +1,132 @@
+@layer suna.components {
+  :where([data-suna-component="avatar"]) {
+    position: relative;
+    display: inline-grid;
+    flex: none;
+    place-items: center;
+    inline-size: var(--suna-component-sizing-avatar-md-size);
+    block-size: var(--suna-component-sizing-avatar-md-size);
+    overflow: hidden;
+    border-radius: var(--suna-component-radius-radius-component-avatar-px);
+    background-color: light-dark(
+      var(--suna-semantic-color-light-status-neutral-background),
+      var(--suna-semantic-color-dark-status-neutral-background)
+    );
+    color: light-dark(
+      var(--suna-semantic-color-light-foreground-secondary),
+      var(--suna-semantic-color-dark-foreground-secondary)
+    );
+    font: var(--suna-semantic-typography-label-sm);
+    letter-spacing: var(--suna-theme-typography-label-sm-letter-spacing);
+    line-height: 1;
+  }
+
+  :where([data-suna-component="avatar"][data-size="sm"]) {
+    inline-size: var(--suna-component-sizing-avatar-sm-size);
+    block-size: var(--suna-component-sizing-avatar-sm-size);
+    font-size: var(--suna-component-sizing-avatar-sm-initials-font);
+  }
+
+  :where([data-suna-component="avatar"][data-size="md"]) {
+    font-size: var(--suna-component-sizing-avatar-md-initials-font);
+  }
+
+  :where([data-suna-component="avatar"][data-size="lg"]) {
+    inline-size: var(--suna-component-sizing-avatar-lg-size);
+    block-size: var(--suna-component-sizing-avatar-lg-size);
+    font-size: var(--suna-component-sizing-avatar-lg-initials-font);
+  }
+
+  :where([data-suna-component="avatar"][data-size="xl"]) {
+    inline-size: var(--suna-component-sizing-avatar-xl-size);
+    block-size: var(--suna-component-sizing-avatar-xl-size);
+    font-size: var(--suna-component-sizing-avatar-xl-initials-font);
+  }
+
+  :where([data-suna-component="avatar"][data-shape="square"]) {
+    border-radius: var(--suna-component-radius-radius-component-avatar-square-px);
+  }
+
+  :where([data-suna-component="avatar"][data-size="sm"]) {
+    --avatar-status-size: var(--suna-semantic-spacing-space-xs-px);
+  }
+
+  :where([data-suna-component="avatar"]) {
+    --avatar-status-size: var(--suna-semantic-spacing-space-sm-px);
+  }
+
+  :where([data-suna-component="avatar"][data-size="xl"]) {
+    --avatar-status-size: var(--suna-semantic-spacing-space-md-px);
+  }
+
+  :where([data-suna-component="avatar"] > [data-slot="image"]) {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+  }
+
+  :where([data-suna-component="avatar"] > [data-slot="fallback"]) {
+    display: grid;
+    place-items: center;
+    inline-size: 100%;
+    block-size: 100%;
+  }
+
+  :where([data-suna-component="avatar"] > [data-slot="status-label"]) {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  :where([data-suna-component="avatar"] > [data-slot="fallback"] > [aria-hidden="true"]) {
+    max-inline-size: 100%;
+    overflow: hidden;
+    padding-inline: var(--suna-semantic-spacing-space-2xs-px);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  :where([data-suna-component="avatar"] > [data-slot="status"]) {
+    position: absolute;
+    inset-block-end: 0;
+    inset-inline-end: 0;
+    inline-size: var(--avatar-status-size);
+    block-size: var(--avatar-status-size);
+    border: var(--suna-primitive-border-avatar-stack-width-px) solid
+      light-dark(
+        var(--suna-semantic-color-light-surface-default),
+        var(--suna-semantic-color-dark-surface-default)
+      );
+    border-radius: var(--suna-component-radius-radius-component-avatar-px);
+    background-color: light-dark(
+      var(--suna-semantic-color-light-status-neutral-foreground),
+      var(--suna-semantic-color-dark-status-neutral-foreground)
+    );
+  }
+
+  :where([data-suna-component="avatar"] > [data-slot="status"][data-tone="success"]) {
+    background-color: light-dark(
+      var(--suna-semantic-color-light-status-success-foreground),
+      var(--suna-semantic-color-dark-status-success-foreground)
+    );
+  }
+
+  :where([data-suna-component="avatar"] > [data-slot="status"][data-tone="warning"]) {
+    background-color: light-dark(
+      var(--suna-semantic-color-light-status-warning-foreground),
+      var(--suna-semantic-color-dark-status-warning-foreground)
+    );
+  }
+
+  :where([data-suna-component="avatar"] > [data-slot="status"][data-tone="error"]) {
+    background-color: light-dark(
+      var(--suna-semantic-color-light-status-error-foreground),
+      var(--suna-semantic-color-dark-status-error-foreground)
+    );
+  }
+}

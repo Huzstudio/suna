@@ -1,0 +1,133 @@
+@layer suna.components {
+  :where([data-suna-component="stepper"]) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--suna-semantic-spacing-space-xs-px);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  :where([data-suna-component="stepper"][data-orientation="horizontal"]) {
+    grid-template-columns: repeat(
+      auto-fit,
+      minmax(min(100%, var(--suna-primitive-sizing-size-48-rem)), 1fr)
+    );
+  }
+
+  :where([data-suna-component="stepper"] > li > [data-slot="step"]) {
+    display: grid;
+    grid-template-columns: minmax(var(--suna-primitive-sizing-size-6-rem), max-content) minmax(
+        0,
+        1fr
+      );
+    align-items: start;
+    gap: var(--suna-semantic-spacing-space-xs-px);
+    box-sizing: border-box;
+    block-size: 100%;
+    padding: var(--suna-semantic-spacing-space-xs-px);
+    border-inline-start: var(--suna-primitive-border-divider-default-width-px) solid
+      light-dark(
+        var(--suna-semantic-color-light-border-default),
+        var(--suna-semantic-color-dark-border-default)
+      );
+    font: var(--suna-semantic-typography-label-md);
+    letter-spacing: var(--suna-theme-typography-label-md-letter-spacing);
+    color: light-dark(
+      var(--suna-semantic-color-light-foreground-primary),
+      var(--suna-semantic-color-dark-foreground-primary)
+    );
+    transition:
+      background-color var(--suna-semantic-motion-hover),
+      border-inline-start-color var(--suna-semantic-motion-standard);
+  }
+
+  :where([data-suna-component="stepper"] > li > a[data-slot="step"]) {
+    min-block-size: var(--suna-primitive-sizing-size-11-px);
+    min-inline-size: var(--suna-primitive-sizing-size-11-px);
+    text-decoration: none;
+  }
+
+  :where([data-suna-component="stepper"] > li > a [data-slot="title"]) {
+    color: light-dark(
+      var(--suna-semantic-color-light-foreground-link),
+      var(--suna-semantic-color-dark-foreground-link)
+    );
+    text-decoration: underline;
+  }
+
+  :where([data-suna-component="stepper"] > li > [data-slot="step"] > [data-slot="marker"]) {
+    display: grid;
+    place-items: center;
+    min-block-size: var(--suna-primitive-sizing-size-6-rem);
+    font-variant-numeric: tabular-nums;
+  }
+
+  :where([data-suna-component="stepper"] > li > [data-slot="step"] > [data-slot="content"]) {
+    display: grid;
+    gap: var(--suna-semantic-spacing-space-3xs-px);
+    overflow-wrap: anywhere;
+  }
+
+  :where(
+    [data-suna-component="stepper"]
+      > li
+      > [data-slot="step"]
+      > [data-slot="content"]
+      > :is([data-slot="description"], [data-slot="status"])
+  ) {
+    font: var(--suna-semantic-typography-body-sm);
+    letter-spacing: var(--suna-theme-typography-body-sm-letter-spacing);
+    color: light-dark(
+      var(--suna-semantic-color-light-foreground-secondary),
+      var(--suna-semantic-color-dark-foreground-secondary)
+    );
+  }
+
+  @media (hover: hover) {
+    :where(
+      [data-suna-component="stepper"] > li:not([data-state="current"]) > a[data-slot="step"]:hover
+    ) {
+      background-color: light-dark(
+        var(--suna-semantic-color-light-surface-hover),
+        var(--suna-semantic-color-dark-surface-hover)
+      );
+    }
+  }
+
+  :where([data-suna-component="stepper"] > li[data-state="current"] > [data-slot="step"]) {
+    background-color: light-dark(
+      var(--suna-semantic-color-light-surface-selected),
+      var(--suna-semantic-color-dark-surface-selected)
+    );
+    border-inline-start-color: light-dark(
+      var(--suna-semantic-color-light-foreground-link),
+      var(--suna-semantic-color-dark-foreground-link)
+    );
+  }
+
+  :where([data-suna-component="stepper"] > li > a[data-slot="step"]):focus-visible {
+    outline: var(--suna-primitive-shadow-shadow-focus-width-de-er) solid
+      light-dark(
+        var(--suna-semantic-color-light-border-focus),
+        var(--suna-semantic-color-dark-border-focus)
+      );
+    outline-offset: var(--suna-primitive-shadow-shadow-focus-offset-de-er);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :where([data-suna-component="stepper"] > li > [data-slot="step"]) {
+      transition: none;
+    }
+  }
+
+  @media (forced-colors: active) {
+    :where([data-suna-component="stepper"] > li[data-state="current"] > [data-slot="step"]) {
+      border-inline-start-color: Highlight;
+    }
+
+    :where([data-suna-component="stepper"] > li > a[data-slot="step"]):focus-visible {
+      outline-color: Highlight;
+    }
+  }
+}

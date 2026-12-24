@@ -1,0 +1,39 @@
+@layer suna.components {
+  :where([data-suna-component="amount"]) {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    max-inline-size: 100%;
+    gap: var(--suna-semantic-spacing-space-2xs-px);
+    color: light-dark(
+      var(--suna-semantic-color-light-foreground-primary),
+      var(--suna-semantic-color-dark-foreground-primary)
+    );
+    font: var(--suna-semantic-typography-body-md);
+    letter-spacing: var(--suna-theme-typography-body-md-letter-spacing);
+    font-variant-numeric: lining-nums tabular-nums;
+    overflow-wrap: anywhere;
+  }
+
+  :where([data-suna-component="amount"][data-size="sm"]) {
+    font: var(--suna-semantic-typography-body-sm);
+    letter-spacing: var(--suna-theme-typography-body-sm-letter-spacing);
+  }
+
+  :where([data-suna-component="amount"][data-size="lg"]) {
+    font: var(--suna-semantic-typography-heading-h4);
+    letter-spacing: var(--suna-theme-typography-heading-h4-letter-spacing);
+  }
+
+  :where([data-suna-component="amount"][data-size="xl"]) {
+    font: var(--suna-semantic-typography-heading-h2);
+    letter-spacing: var(--suna-theme-typography-heading-h2-letter-spacing);
+  }
+
+  :where([data-suna-component="amount"][data-invalid]) {
+    color: light-dark(
+      var(--suna-semantic-color-light-foreground-secondary),
+      var(--suna-semantic-color-dark-foreground-secondary)
+    );
+  }
+}

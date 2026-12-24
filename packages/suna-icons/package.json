@@ -1,0 +1,54 @@
+{
+  "name": "@huzstudio/suna-icons",
+  "version": "0.1.0",
+  "private": false,
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "icons:import": "python3 -B scripts/import_ionicons.py",
+    "icons:generate": "python3 -B scripts/generate.py",
+    "icons:verify": "python3 -B scripts/generate.py --check",
+    "build": "python3 -B scripts/generate.py --clean-dist && tsc",
+    "prepack": "pnpm build",
+    "typecheck": "pnpm icons:generate && tsc --noEmit",
+    "lint": "eslint .",
+    "typecheck:built": "tsc --noEmit",
+    "test:built": "pnpm icons:verify && python3 -B -m unittest discover -s tests && node --test tests/*.test.mjs",
+    "test:unit": "pnpm build && pnpm test:built"
+  },
+  "devDependencies": {
+    "@huzstudio/typescript-config": "workspace:*",
+    "@huzstudio/eslint-config": "workspace:*",
+    "eslint": "10.17.0",
+    "typescript": "7.1.2",
+    "@types/react": "19.3.4",
+    "react": "19.3.1",
+    "esbuild": "0.28.2",
+    "react-dom": "19.3.1"
+  },
+  "peerDependencies": {
+    "react": "^19.3.1"
+  },
+  "sideEffects": false,
+  "files": [
+    "dist",
+    "licenses",
+    "LICENSE"
+  ],
+  "license": "Apache-2.0",
+  "author": "Huz Studio",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Huzstudio/suna.git",
+    "directory": "packages/suna-icons"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  }
+}

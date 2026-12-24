@@ -1,0 +1,4 @@
+{
+  "extends": "@huzstudio/typescript-config/base.json",
+  "include": ["types.tsx"]
+}

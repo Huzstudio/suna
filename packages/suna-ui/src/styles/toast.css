@@ -1,0 +1,200 @@
+@layer suna.components {
+  :where([data-suna-component="toast"]) {
+    --_toast-width: 17.5rem;
+    --_toast-min-height: var(--suna-component-sizing-toast-min-height-md);
+    --_toast-padding: var(--suna-component-sizing-toast-padding-md);
+    --_toast-icon-size: var(--suna-component-sizing-toast-icon-size-md);
+    --_toast-close-size: var(--suna-component-sizing-toast-close-size-md);
+    --_toast-foreground: light-dark(
+      var(--suna-semantic-color-light-foreground-primary),
+      var(--suna-semantic-color-dark-foreground-primary)
+    );
+    --_toast-background: light-dark(
+      var(--suna-semantic-color-light-surface-default),
+      var(--suna-semantic-color-dark-surface-default)
+    );
+    --_toast-border: light-dark(
+      var(--suna-semantic-color-light-border-default),
+      var(--suna-semantic-color-dark-border-default)
+    );
+
+    box-sizing: border-box;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: start;
+    min-inline-size: 0;
+    inline-size: min(100%, var(--_toast-width));
+    max-inline-size: min(
+      100%,
+      calc(
+        100vw - var(--suna-semantic-spacing-space-md-px) - var(--suna-semantic-spacing-space-md-px)
+      )
+    );
+    min-block-size: var(--_toast-min-height);
+    padding: var(--_toast-padding);
+    gap: var(--suna-semantic-spacing-space-sm-px);
+    border: var(--suna-primitive-border-di-er-bile-enler-toast-width-px) solid var(--_toast-border);
+    border-radius: var(--suna-component-radius-radius-component-toast-px);
+    background: var(--_toast-background);
+    color: var(--_toast-foreground);
+    font: var(--suna-semantic-typography-body-sm);
+    letter-spacing: var(--suna-theme-typography-body-sm-letter-spacing);
+    overflow-wrap: anywhere;
+  }
+
+  :where([data-suna-component="toast"][data-size="sm"]) {
+    --_toast-min-height: var(--suna-component-sizing-toast-min-height-sm);
+    --_toast-padding: var(--suna-component-sizing-toast-padding-sm);
+    --_toast-icon-size: var(--suna-component-sizing-toast-icon-size-sm);
+    --_toast-close-size: var(--suna-component-sizing-toast-close-size-sm);
+    font: var(--suna-semantic-typography-body-sm);
+    letter-spacing: var(--suna-theme-typography-body-sm-letter-spacing);
+  }
+
+  :where([data-suna-component="toast"][data-size="md"]) {
+    --_toast-width: var(--suna-component-sizing-toast-width-md);
+  }
+
+  :where([data-suna-component="toast"][data-size="lg"]) {
+    --_toast-width: var(--suna-component-sizing-toast-width-lg);
+    --_toast-min-height: var(--suna-component-sizing-toast-min-height-lg);
+    --_toast-padding: var(--suna-component-sizing-toast-padding-lg);
+    --_toast-icon-size: var(--suna-component-sizing-toast-icon-size-lg);
+    --_toast-close-size: var(--suna-component-sizing-toast-close-size-lg);
+    font: var(--suna-semantic-typography-body-md);
+    letter-spacing: var(--suna-theme-typography-body-md-letter-spacing);
+  }
+
+  :where([data-suna-component="toast"][data-variant="info"]) {
+    --_toast-foreground: light-dark(
+      var(--suna-semantic-color-light-status-info-foreground),
+      var(--suna-semantic-color-dark-status-info-foreground)
+    );
+    --_toast-background: light-dark(
+      var(--suna-semantic-color-light-status-info-background),
+      var(--suna-semantic-color-dark-status-info-background)
+    );
+    --_toast-border: light-dark(
+      var(--suna-semantic-color-light-status-info-border),
+      var(--suna-semantic-color-dark-status-info-border)
+    );
+  }
+
+  :where([data-suna-component="toast"][data-variant="success"]) {
+    --_toast-foreground: light-dark(
+      var(--suna-semantic-color-light-status-success-foreground),
+      var(--suna-semantic-color-dark-status-success-foreground)
+    );
+    --_toast-background: light-dark(
+      var(--suna-semantic-color-light-status-success-background),
+      var(--suna-semantic-color-dark-status-success-background)
+    );
+    --_toast-border: light-dark(
+      var(--suna-semantic-color-light-status-success-border),
+      var(--suna-semantic-color-dark-status-success-border)
+    );
+  }
+
+  :where([data-suna-component="toast"][data-variant="warning"]) {
+    --_toast-foreground: light-dark(
+      var(--suna-semantic-color-light-status-warning-foreground),
+      var(--suna-semantic-color-dark-status-warning-foreground)
+    );
+    --_toast-background: light-dark(
+      var(--suna-semantic-color-light-status-warning-background),
+      var(--suna-semantic-color-dark-status-warning-background)
+    );
+    --_toast-border: light-dark(
+      var(--suna-semantic-color-light-status-warning-border),
+      var(--suna-semantic-color-dark-status-warning-border)
+    );
+  }
+
+  :where([data-suna-component="toast"][data-variant="error"]) {
+    --_toast-foreground: light-dark(
+      var(--suna-semantic-color-light-status-error-foreground),
+      var(--suna-semantic-color-dark-status-error-foreground)
+    );
+    --_toast-background: light-dark(
+      var(--suna-semantic-color-light-status-error-background),
+      var(--suna-semantic-color-dark-status-error-background)
+    );
+    --_toast-border: light-dark(
+      var(--suna-semantic-color-light-status-error-border),
+      var(--suna-semantic-color-dark-status-error-border)
+    );
+  }
+
+  :where([data-suna-component="toast"] > [data-slot="message"]) {
+    display: flex;
+    align-items: flex-start;
+    min-inline-size: 0;
+    gap: var(--suna-semantic-spacing-space-xs-px);
+  }
+
+  :where([data-suna-component="toast"] [data-slot="icon"]) {
+    display: inline-grid;
+    flex: none;
+    place-items: center;
+    inline-size: var(--_toast-icon-size);
+    block-size: var(--_toast-icon-size);
+  }
+
+  :where([data-suna-component="toast"] [data-slot="icon"] > svg) {
+    inline-size: 100%;
+    block-size: 100%;
+  }
+
+  :where([data-suna-component="toast"] [data-slot="content"]) {
+    display: grid;
+    min-inline-size: 0;
+    gap: var(--suna-semantic-spacing-space-2xs-px);
+  }
+
+  :where([data-suna-component="toast"] [data-slot="title"]) {
+    font: var(--suna-semantic-typography-label-md);
+    letter-spacing: var(--suna-theme-typography-label-md-letter-spacing);
+  }
+
+  :where([data-suna-component="toast"] [data-slot="description"]) {
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+  }
+
+  :where([data-suna-component="toast"] > [data-slot="actions"]) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: var(--suna-semantic-spacing-space-2xs-px);
+  }
+
+  :where([data-suna-component="toast"] [data-slot="dismiss"]) {
+    box-sizing: border-box;
+    display: inline-grid;
+    flex: none;
+    place-items: center;
+    min-inline-size: var(--_toast-close-size);
+    min-block-size: var(--_toast-close-size);
+    padding: 0;
+    border: 0;
+    border-radius: var(--suna-component-radius-radius-component-button-sm-px);
+    background: transparent;
+    color: inherit;
+    font: var(--suna-semantic-typography-label-lg);
+    cursor: pointer;
+  }
+
+  :where([data-suna-component="toast"] [data-slot="dismiss"]:focus-visible) {
+    outline: var(--suna-primitive-shadow-shadow-focus-width-de-er) solid
+      var(--suna-color-border-focus);
+    outline-offset: var(--suna-primitive-shadow-shadow-focus-offset-de-er);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :where([data-suna-component="toast"] *) {
+      scroll-behavior: auto;
+      transition: none;
+    }
+  }
+}

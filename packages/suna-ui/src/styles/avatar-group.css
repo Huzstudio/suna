@@ -1,0 +1,86 @@
+@layer suna.components {
+  :where([data-suna-component="avatar-group"]) {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    max-inline-size: 100%;
+    gap: var(--suna-semantic-spacing-space-xs-px);
+    color: light-dark(
+      var(--suna-semantic-color-light-foreground-primary),
+      var(--suna-semantic-color-dark-foreground-primary)
+    );
+  }
+
+  :where([data-suna-component="avatar-group"] > [data-slot="label"]) {
+    font: var(--suna-semantic-typography-body-sm);
+    letter-spacing: var(--suna-theme-typography-body-sm-letter-spacing);
+  }
+
+  :where([data-suna-component="avatar-group"] > [data-slot="items"]) {
+    display: inline-flex;
+    align-items: center;
+    padding-inline-start: var(--suna-semantic-spacing-space-2xs-px);
+  }
+
+  :where(
+    [data-suna-component="avatar-group"] [data-slot="avatar"],
+    [data-suna-component="avatar-group"] [data-slot="overflow"]
+  ) {
+    box-sizing: border-box;
+    border: var(--suna-primitive-border-avatar-stack-width-px) solid
+      light-dark(
+        var(--suna-semantic-color-light-surface-default),
+        var(--suna-semantic-color-dark-surface-default)
+      );
+  }
+
+  :where(
+    [data-suna-component="avatar-group"] [data-slot="avatar"] + [data-slot="avatar"],
+    [data-suna-component="avatar-group"] [data-slot="avatar"] + [data-slot="overflow"]
+  ) {
+    margin-inline-start: calc(-1 * var(--suna-semantic-spacing-space-xs-px));
+  }
+
+  :where([data-suna-component="avatar-group"] [data-slot="overflow"]) {
+    display: inline-grid;
+    flex: none;
+    place-items: center;
+    inline-size: var(--suna-component-sizing-avatar-md-size);
+    block-size: var(--suna-component-sizing-avatar-md-size);
+    border-radius: var(--suna-component-radius-radius-component-avatar-px);
+    background-color: light-dark(
+      var(--suna-semantic-color-light-status-neutral-background),
+      var(--suna-semantic-color-dark-status-neutral-background)
+    );
+    color: light-dark(
+      var(--suna-semantic-color-light-foreground-secondary),
+      var(--suna-semantic-color-dark-foreground-secondary)
+    );
+    font: var(--suna-semantic-typography-label-sm);
+    letter-spacing: var(--suna-theme-typography-label-sm-letter-spacing);
+    line-height: 1;
+    white-space: nowrap;
+  }
+
+  :where([data-suna-component="avatar-group"][data-size="sm"] [data-slot="overflow"]) {
+    inline-size: var(--suna-component-sizing-avatar-sm-size);
+    block-size: var(--suna-component-sizing-avatar-sm-size);
+    font-size: var(--suna-component-sizing-avatar-sm-initials-font);
+  }
+
+  :where([data-suna-component="avatar-group"][data-size="lg"] [data-slot="overflow"]) {
+    inline-size: var(--suna-component-sizing-avatar-lg-size);
+    block-size: var(--suna-component-sizing-avatar-lg-size);
+    font-size: var(--suna-component-sizing-avatar-lg-initials-font);
+  }
+
+  :where([data-suna-component="avatar-group"][data-size="xl"] [data-slot="overflow"]) {
+    inline-size: var(--suna-component-sizing-avatar-xl-size);
+    block-size: var(--suna-component-sizing-avatar-xl-size);
+    font-size: var(--suna-component-sizing-avatar-xl-initials-font);
+  }
+
+  :where([data-suna-component="avatar-group"][data-shape="square"] [data-slot="overflow"]) {
+    border-radius: var(--suna-component-radius-radius-component-avatar-square-px);
+  }
+}

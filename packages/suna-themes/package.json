@@ -1,0 +1,99 @@
+{
+  "name": "@huzstudio/suna-themes",
+  "version": "0.1.0",
+  "private": false,
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./core": {
+      "types": "./dist/core/index.d.ts",
+      "default": "./dist/core/index.js"
+    },
+    "./server": {
+      "types": "./dist/server/index.d.ts",
+      "default": "./dist/server/index.js"
+    },
+    "./react": {
+      "types": "./dist/react/index.d.ts",
+      "default": "./dist/react/index.js"
+    },
+    "./css": "./dist/styles/theme.css",
+    "./css/layers": "./dist/styles/layers.css",
+    "./css/fonts": "./dist/styles/fonts.css",
+    "./css/fonts/sans": "./dist/styles/fonts-sans.css",
+    "./css/fonts/mono": "./dist/styles/fonts-mono.css",
+    "./theme.css": "./dist/styles/theme.css"
+  },
+  "scripts": {
+    "build": "tsc && node scripts/build-css.mjs && node scripts/build-package.mjs",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "test:unit": "pnpm build && pnpm test:built",
+    "test:coverage": "pnpm build && node --experimental-test-coverage --test test/unit/*.test.mjs",
+    "test:browser": "playwright test --config test/browser/playwright.config.ts",
+    "test:a11y": "playwright test --config test/browser/playwright.config.ts --grep accessibility",
+    "fonts:build": "bash scripts/fonts/build.sh",
+    "tokens:verify": "node scripts/verify-token-compatibility.mjs",
+    "fonts:verify": "python3 -B scripts/fonts/verify.py",
+    "performance:measure": "node scripts/measure-performance.mjs",
+    "theme:compile": "node scripts/compile-theme.mjs",
+    "package:verify": "node scripts/verify-package.mjs",
+    "test:built": "node --test test/unit/*.test.mjs"
+  },
+  "devDependencies": {
+    "@huzstudio/typescript-config": "workspace:*",
+    "@huzstudio/eslint-config": "workspace:*",
+    "eslint": "10.17.0",
+    "typescript": "7.1.2",
+    "@playwright/test": "1.66.1",
+    "@types/node": "24.19.5",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "axe-core": "4.14.1",
+    "next": "16.5.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "dependencies": {
+    "@huzstudio/suna-tokens": "workspace:*"
+  },
+  "peerDependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    },
+    "react-dom": {
+      "optional": true
+    }
+  },
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "bin": {
+    "suna-theme-compile": "./scripts/compile-theme.mjs"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSES",
+    "scripts/compile-theme.mjs",
+    "LICENSE"
+  ],
+  "license": "Apache-2.0",
+  "author": "Huz Studio",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Huzstudio/suna.git",
+    "directory": "packages/suna-themes"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  }
+}

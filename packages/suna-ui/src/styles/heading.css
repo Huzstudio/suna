@@ -1,0 +1,43 @@
+@layer suna.components {
+  :where([data-suna-component="heading"]) {
+    margin-block: 0;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  :where([data-suna-component="heading"][data-size="h1"]) {
+    font: var(--suna-semantic-typography-heading-h1);
+    letter-spacing: var(--suna-theme-typography-heading-h1-letter-spacing);
+  }
+
+  :where([data-suna-component="heading"][data-size="h2"]) {
+    font: var(--suna-semantic-typography-heading-h2);
+    letter-spacing: var(--suna-theme-typography-heading-h2-letter-spacing);
+  }
+
+  :where([data-suna-component="heading"][data-size="h3"]) {
+    font: var(--suna-semantic-typography-heading-h3);
+    letter-spacing: var(--suna-theme-typography-heading-h3-letter-spacing);
+  }
+
+  :where([data-suna-component="heading"][data-size="h4"]) {
+    font: var(--suna-semantic-typography-heading-h4);
+    letter-spacing: var(--suna-theme-typography-heading-h4-letter-spacing);
+  }
+
+  :where([data-suna-component="heading"][data-size="h5"]) {
+    font: var(--suna-semantic-typography-heading-h5);
+    letter-spacing: var(--suna-theme-typography-heading-h5-letter-spacing);
+  }
+
+  :where([data-suna-component="heading"][data-size="h6"]) {
+    font: var(--suna-semantic-typography-heading-h6);
+    letter-spacing: var(--suna-theme-typography-heading-h6-letter-spacing);
+  }
+
+  :where([data-suna-heading-group]) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+  }
+}

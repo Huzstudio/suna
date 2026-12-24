@@ -1,0 +1,12 @@
+@layer suna.components {
+  :where([data-suna-component="form-description"]) {
+    margin: 0;
+    font: var(--suna-semantic-typography-body-sm);
+    letter-spacing: var(--suna-theme-typography-body-sm-letter-spacing);
+    color: light-dark(
+      var(--suna-semantic-color-light-foreground-secondary),
+      var(--suna-semantic-color-dark-foreground-secondary)
+    );
+    overflow-wrap: anywhere;
+  }
+}

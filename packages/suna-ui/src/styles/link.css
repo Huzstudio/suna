@@ -1,0 +1,81 @@
+@layer suna.components {
+  :where([data-suna-component="link"]) {
+    font: var(--suna-semantic-typography-body-md);
+    letter-spacing: var(--suna-theme-typography-body-md-letter-spacing);
+    color: light-dark(
+      var(--suna-semantic-color-light-foreground-link),
+      var(--suna-semantic-color-dark-foreground-link)
+    );
+    overflow-wrap: anywhere;
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+  }
+
+  :where([data-suna-component="link"][data-size="sm"]) {
+    font: var(--suna-semantic-typography-body-sm);
+    letter-spacing: var(--suna-theme-typography-body-sm-letter-spacing);
+  }
+
+  @media (hover: hover) {
+    :where([data-suna-component="link"][href]:hover) {
+      text-decoration-thickness: var(--suna-primitive-border-divider-strong-width-px);
+    }
+  }
+
+  :where([data-suna-component="link"][href]:active) {
+    color: light-dark(
+      var(--suna-semantic-color-brand-pressed),
+      var(--suna-semantic-color-dark-foreground-link)
+    );
+    text-decoration-thickness: var(--suna-primitive-border-divider-strong-width-px);
+  }
+
+  :where([data-suna-component="link"][aria-disabled="true"]) {
+    color: light-dark(
+      var(--suna-semantic-color-light-foreground-disabled),
+      var(--suna-semantic-color-dark-foreground-disabled)
+    );
+  }
+
+  :where([data-suna-component="link"]):focus-visible {
+    outline: var(--suna-primitive-shadow-shadow-focus-width-de-er) solid
+      light-dark(
+        var(--suna-semantic-color-light-border-focus),
+        var(--suna-semantic-color-dark-border-focus)
+      );
+    outline-offset: var(--suna-primitive-shadow-shadow-focus-offset-de-er);
+  }
+
+  :where([data-suna-component="link"])
+    > :where([data-slot="leading-icon"], [data-slot="trailing-icon"]) {
+    display: inline-flex;
+    inline-size: 1em;
+    block-size: 1em;
+    vertical-align: -0.125em;
+  }
+
+  :where([data-suna-component="link"]) > :where([data-slot="leading-icon"]) {
+    margin-inline-end: var(--suna-semantic-spacing-space-2xs-px);
+  }
+
+  :where([data-suna-component="link"]) > :where([data-slot="trailing-icon"]) {
+    margin-inline-start: var(--suna-semantic-spacing-space-2xs-px);
+  }
+
+  :where([data-suna-component="link"])
+    > :where([data-slot="leading-icon"], [data-slot="trailing-icon"])
+    > :where(svg) {
+    inline-size: 100%;
+    block-size: 100%;
+  }
+
+  @media (forced-colors: active) {
+    :where([data-suna-component="link"]):focus-visible {
+      outline-color: Highlight;
+    }
+
+    :where([data-suna-component="link"][aria-disabled="true"]) {
+      color: GrayText;
+    }
+  }
+}

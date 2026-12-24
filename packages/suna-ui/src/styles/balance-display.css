@@ -1,0 +1,5 @@
+@layer suna.components {
+  :where([data-suna-component="balance-display"]) {
+    min-inline-size: 0;
+  }
+}

@@ -1,0 +1,144 @@
+@layer suna.components {
+  :where([data-suna-component="segmented-control"]) {
+    display: inline-block;
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    vertical-align: middle;
+  }
+
+  :where([data-suna-component="segmented-control"]) [data-suna-component="radio-group"] {
+    inline-size: fit-content;
+    max-inline-size: 100%;
+  }
+
+  :where([data-suna-component="segmented-control"]) [data-slot="options"] {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: var(--suna-component-sizing-segmented-control-inset-value);
+    box-sizing: border-box;
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    padding: var(--suna-component-sizing-segmented-control-inset-value);
+    border: var(--suna-primitive-border-divider-default-width-px) solid
+      light-dark(
+        var(--suna-semantic-color-light-border-default),
+        var(--suna-semantic-color-dark-border-default)
+      );
+    background-color: light-dark(
+      var(--suna-semantic-color-light-surface-hover),
+      var(--suna-semantic-color-dark-surface-hover)
+    );
+  }
+
+  :where([data-suna-component="segmented-control"])
+    [data-suna-component="radio-group"][aria-invalid="true"]
+    > [data-slot="options"] {
+    border-color: light-dark(
+      var(--suna-semantic-color-light-status-error-border),
+      var(--suna-semantic-color-dark-status-error-border)
+    );
+  }
+
+  :where([data-suna-component="segmented-control"]) [data-suna-component="radio"] {
+    position: relative;
+    display: inline-flex;
+    flex: 1 1 auto;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    min-inline-size: 0;
+    min-block-size: var(--suna-component-sizing-segmented-control-height-value);
+    padding-inline: var(--suna-semantic-spacing-space-xs-px);
+    color: light-dark(
+      var(--suna-semantic-color-light-foreground-primary),
+      var(--suna-semantic-color-dark-foreground-primary)
+    );
+    text-align: center;
+    overflow-wrap: anywhere;
+    transition:
+      color var(--suna-semantic-motion-hover),
+      background-color var(--suna-semantic-motion-hover),
+      box-shadow var(--suna-semantic-motion-standard);
+  }
+
+  :where([data-suna-component="segmented-control"])
+    [data-suna-component="radio"]
+    > :where([data-suna-part="indicator"]) {
+    display: none;
+  }
+
+  :where([data-suna-component="segmented-control"]) [data-suna-component="radio"] > :where(input) {
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    min-block-size: 100%;
+    margin: 0;
+    opacity: 0;
+  }
+
+  :where([data-suna-component="segmented-control"])
+    [data-suna-component="radio"]:has(> input:checked) {
+    background-color: light-dark(
+      var(--suna-semantic-color-light-surface-default),
+      var(--suna-semantic-color-dark-surface-default)
+    );
+    box-shadow: var(--suna-component-shadow-shadow-component-segmented-control-thumb-shadow-alias);
+  }
+
+  :where([data-suna-component="segmented-control"])
+    [data-suna-component="radio"]:has(> input:disabled) {
+    color: light-dark(
+      var(--suna-semantic-color-light-foreground-disabled),
+      var(--suna-semantic-color-dark-foreground-disabled)
+    );
+  }
+
+  :where([data-suna-component="segmented-control"])
+    [data-suna-component="radio"]:has(> input:focus-visible) {
+    outline: var(--suna-primitive-shadow-shadow-focus-width-de-er) solid
+      light-dark(
+        var(--suna-semantic-color-light-border-focus),
+        var(--suna-semantic-color-dark-border-focus)
+      );
+    outline-offset: var(--suna-primitive-shadow-shadow-focus-offset-de-er);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    :where([data-suna-component="segmented-control"])
+      [data-suna-component="radio"]:has(> input:not(:checked):not(:disabled)):hover {
+      color: light-dark(
+        var(--suna-semantic-color-light-foreground-link),
+        var(--suna-semantic-color-dark-foreground-link)
+      );
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :where([data-suna-component="segmented-control"]) [data-suna-component="radio"] {
+      transition: none;
+    }
+  }
+
+  @media (forced-colors: active) {
+    :where([data-suna-component="segmented-control"])
+      [data-suna-component="radio"]:has(> input:checked) {
+      outline: var(--suna-primitive-border-divider-default-width-px) solid Highlight;
+      background-color: Highlight;
+      color: HighlightText;
+      box-shadow: none;
+    }
+
+    :where([data-suna-component="segmented-control"])
+      [data-suna-component="radio"]:has(> input:focus-visible) {
+      outline-color: Highlight;
+    }
+
+    :where([data-suna-component="segmented-control"])
+      [data-suna-component="radio"]:has(> input:disabled) {
+      color: GrayText;
+    }
+  }
+}

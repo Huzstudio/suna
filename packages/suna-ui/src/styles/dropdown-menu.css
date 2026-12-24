@@ -1,0 +1,50 @@
+@layer suna.components {
+  :where([data-suna-component="dropdown-menu"]) {
+    box-sizing: border-box;
+    min-inline-size: min(100vw, var(--suna-component-sizing-dropdown-min-width-value));
+    inline-size: var(--suna-component-sizing-dropdown-default-width-value);
+    max-inline-size: min(100vw, var(--suna-component-sizing-dropdown-max-width-value));
+    max-block-size: min(100dvh, var(--suna-component-sizing-dropdown-max-height-value));
+    overflow: auto;
+    padding: var(--suna-component-sizing-dropdown-padding-value);
+    border-radius: var(--suna-component-radius-radius-component-dropdown-px);
+    border: var(--suna-primitive-border-di-er-bile-enler-dropdown-width-px) solid
+      light-dark(
+        var(--suna-semantic-color-light-border-default),
+        var(--suna-semantic-color-dark-border-default)
+      );
+    background: light-dark(
+      var(--suna-semantic-color-light-surface-default),
+      var(--suna-semantic-color-dark-surface-default)
+    );
+    color: light-dark(
+      var(--suna-semantic-color-light-foreground-primary),
+      var(--suna-semantic-color-dark-foreground-primary)
+    );
+  }
+  :where([data-suna-component="dropdown-menu"]) button {
+    display: block;
+    inline-size: 100%;
+    min-block-size: var(--suna-component-sizing-dropdown-item-height-md-value);
+    font: inherit;
+    text-align: start;
+    color: inherit;
+    background: transparent;
+    border: none;
+    border-radius: var(--suna-component-radius-radius-component-dropdown-item-px);
+    overflow-wrap: anywhere;
+  }
+  :where([data-suna-component="dropdown-menu"]) button:disabled {
+    color: light-dark(
+      var(--suna-semantic-color-light-foreground-disabled),
+      var(--suna-semantic-color-dark-foreground-disabled)
+    );
+  }
+  :where([data-suna-component="dropdown-menu"]) button:is(:focus-visible, :hover):enabled {
+    outline: var(--suna-primitive-shadow-shadow-focus-width-de-er) solid currentColor;
+    outline-offset: calc(-1 * var(--suna-primitive-shadow-shadow-focus-width-de-er));
+  }
+  :where([data-suna-component="dropdown-menu"]) [role="separator"] {
+    border-block-start: thin solid currentColor;
+  }
+}

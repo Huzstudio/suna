@@ -1,0 +1,9 @@
+@layer suna.components {
+  :where([data-suna-component="grid"]) {
+    --suna-grid-gap: initial;
+
+    display: grid;
+    grid-template-columns: var(--suna-grid-tracks);
+    gap: var(--suna-grid-gap, 0);
+  }
+}

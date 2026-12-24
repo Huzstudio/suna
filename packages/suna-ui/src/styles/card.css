@@ -1,0 +1,63 @@
+@layer suna.components {
+  :where([data-suna-component="card"]) {
+    display: grid;
+    box-sizing: border-box;
+    min-inline-size: 0;
+    gap: var(--suna-primitive-spacing-stack-xs-px);
+    padding: var(--suna-component-sizing-card-padding-default-value);
+    border: var(--suna-primitive-border-card-default-width-px) solid
+      light-dark(
+        var(--suna-semantic-color-light-border-default),
+        var(--suna-semantic-color-dark-border-default)
+      );
+    border-radius: var(--suna-component-radius-radius-component-card-default-px);
+    background-color: light-dark(
+      var(--suna-semantic-color-light-surface-default),
+      var(--suna-semantic-color-dark-surface-default)
+    );
+    color: light-dark(
+      var(--suna-semantic-color-light-foreground-primary),
+      var(--suna-semantic-color-dark-foreground-primary)
+    );
+  }
+
+  :where([data-suna-component="card"][data-density="compact"]) {
+    padding: var(--suna-component-sizing-card-padding-compact-value);
+    border-radius: var(--suna-component-radius-radius-component-card-compact-px);
+  }
+
+  :where([data-suna-component="card"][data-density="spacious"]) {
+    padding: var(--suna-component-sizing-card-padding-spacious-value);
+    border-radius: var(--suna-component-radius-radius-component-card-large-px);
+  }
+
+  :where([data-suna-component="card"] > [data-slot]) {
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+  }
+
+  @media (hover: hover) {
+    :where([data-suna-component="card"][data-interactive]:hover) {
+      border-color: light-dark(
+        var(--suna-semantic-color-light-border-hover),
+        var(--suna-semantic-color-dark-border-hover)
+      );
+      background-color: light-dark(
+        var(--suna-semantic-color-light-surface-hover),
+        var(--suna-semantic-color-dark-surface-hover)
+      );
+    }
+  }
+
+  :where([data-suna-component="card"][data-selected]) {
+    border-width: var(--suna-primitive-border-card-selected-width-px);
+    border-color: light-dark(
+      var(--suna-semantic-color-light-border-strong),
+      var(--suna-semantic-color-dark-border-strong)
+    );
+    background-color: light-dark(
+      var(--suna-semantic-color-light-surface-selected),
+      var(--suna-semantic-color-dark-surface-selected)
+    );
+  }
+}

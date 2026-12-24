@@ -1,0 +1,59 @@
+@layer suna.components {
+  :where([data-suna-component="separator"]) {
+    display: block;
+    box-sizing: border-box;
+    flex-shrink: 0;
+    border: 0 solid transparent;
+  }
+
+  :where([data-suna-component="separator"]):where([data-orientation="horizontal"]) {
+    inline-size: 100%;
+    block-size: 0;
+    border-inline-start-style: none;
+    border-block-start-style: solid;
+  }
+  :where([data-suna-component="separator"]):where([data-orientation="vertical"]) {
+    inline-size: 0;
+    block-size: 100%;
+    align-self: stretch;
+    border-block-start-style: none;
+    border-inline-start-style: solid;
+  }
+
+  :where([data-suna-component="separator"]):where([data-variant="subtle"]) {
+    border-block-start-width: var(--suna-primitive-border-divider-subtle-width-px);
+    border-inline-start-width: var(--suna-primitive-border-divider-subtle-width-px);
+    border-block-start-color: light-dark(
+      var(--suna-semantic-color-light-border-subtle),
+      var(--suna-semantic-color-dark-border-subtle)
+    );
+    border-inline-start-color: light-dark(
+      var(--suna-semantic-color-light-border-subtle),
+      var(--suna-semantic-color-dark-border-subtle)
+    );
+  }
+  :where([data-suna-component="separator"]):where([data-variant="default"]) {
+    border-block-start-width: var(--suna-primitive-border-divider-default-width-px);
+    border-inline-start-width: var(--suna-primitive-border-divider-default-width-px);
+    border-block-start-color: light-dark(
+      var(--suna-semantic-color-light-border-default),
+      var(--suna-semantic-color-dark-border-default)
+    );
+    border-inline-start-color: light-dark(
+      var(--suna-semantic-color-light-border-default),
+      var(--suna-semantic-color-dark-border-default)
+    );
+  }
+  :where([data-suna-component="separator"]):where([data-variant="strong"]) {
+    border-block-start-width: var(--suna-primitive-border-divider-strong-width-px);
+    border-inline-start-width: var(--suna-primitive-border-divider-strong-width-px);
+    border-block-start-color: light-dark(
+      var(--suna-semantic-color-light-border-strong),
+      var(--suna-semantic-color-dark-border-strong)
+    );
+    border-inline-start-color: light-dark(
+      var(--suna-semantic-color-light-border-strong),
+      var(--suna-semantic-color-dark-border-strong)
+    );
+  }
+}

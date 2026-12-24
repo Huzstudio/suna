@@ -1,0 +1,242 @@
+@layer suna.components {
+  :where([data-suna-component="text"]) {
+    font: var(--suna-semantic-typography-body-md);
+    letter-spacing: var(--suna-theme-typography-body-md-letter-spacing);
+    color: light-dark(
+      var(--suna-semantic-color-light-foreground-primary),
+      var(--suna-semantic-color-dark-foreground-primary)
+    );
+  }
+
+  :where([data-suna-component="text"]):where([data-size="xs"]) {
+    font: var(--suna-semantic-typography-body-xs);
+    letter-spacing: var(--suna-theme-typography-body-xs-letter-spacing);
+  }
+  :where([data-suna-component="text"]):where([data-size="sm"]) {
+    font: var(--suna-semantic-typography-body-sm);
+    letter-spacing: var(--suna-theme-typography-body-sm-letter-spacing);
+  }
+  :where([data-suna-component="text"]):where([data-size="lg"]) {
+    font: var(--suna-semantic-typography-body-lg);
+    letter-spacing: var(--suna-theme-typography-body-lg-letter-spacing);
+  }
+  :where([data-suna-component="text"]):where([data-size="display-xl"]) {
+    font: var(--suna-semantic-typography-display-xl);
+    letter-spacing: var(--suna-theme-typography-display-xl-letter-spacing);
+  }
+  :where([data-suna-component="text"]):where([data-size="display-lg"]) {
+    font: var(--suna-semantic-typography-display-lg);
+    letter-spacing: var(--suna-theme-typography-display-lg-letter-spacing);
+  }
+  :where([data-suna-component="text"]):where([data-size="display-md"]) {
+    font: var(--suna-semantic-typography-display-md);
+    letter-spacing: var(--suna-theme-typography-display-md-letter-spacing);
+  }
+  :where([data-suna-component="text"]):where([data-size="display-sm"]) {
+    font: var(--suna-semantic-typography-display-sm);
+    letter-spacing: var(--suna-theme-typography-display-sm-letter-spacing);
+  }
+  :where([data-suna-component="text"]):where([data-size="heading-h1"]) {
+    font: var(--suna-semantic-typography-heading-h1);
+    letter-spacing: var(--suna-theme-typography-heading-h1-letter-spacing);
+  }
+  :where([data-suna-component="text"]):where([data-size="heading-h2"]) {
+    font: var(--suna-semantic-typography-heading-h2);
+    letter-spacing: var(--suna-theme-typography-heading-h2-letter-spacing);
+  }
+  :where([data-suna-component="text"]):where([data-size="heading-h3"]) {
+    font: var(--suna-semantic-typography-heading-h3);
+    letter-spacing: var(--suna-theme-typography-heading-h3-letter-spacing);
+  }
+  :where([data-suna-component="text"]):where([data-size="heading-h4"]) {
+    font: var(--suna-semantic-typography-heading-h4);
+    letter-spacing: var(--suna-theme-typography-heading-h4-letter-spacing);
+  }
+  :where([data-suna-component="text"]):where([data-size="heading-h5"]) {
+    font: var(--suna-semantic-typography-heading-h5);
+    letter-spacing: var(--suna-theme-typography-heading-h5-letter-spacing);
+  }
+  :where([data-suna-component="text"]):where([data-size="heading-h6"]) {
+    font: var(--suna-semantic-typography-heading-h6);
+    letter-spacing: var(--suna-theme-typography-heading-h6-letter-spacing);
+  }
+  :where([data-suna-component="text"]):where([data-size="label-lg"]) {
+    font: var(--suna-semantic-typography-label-lg);
+    letter-spacing: var(--suna-theme-typography-label-lg-letter-spacing);
+  }
+  :where([data-suna-component="text"]):where([data-size="label-md"]) {
+    font: var(--suna-semantic-typography-label-md);
+    letter-spacing: var(--suna-theme-typography-label-md-letter-spacing);
+  }
+  :where([data-suna-component="text"]):where([data-size="label-sm"]) {
+    font: var(--suna-semantic-typography-label-sm);
+    letter-spacing: var(--suna-theme-typography-label-sm-letter-spacing);
+  }
+  :where([data-suna-component="text"]):where([data-size="label-xs"]) {
+    font: var(--suna-semantic-typography-label-xs);
+    letter-spacing: var(--suna-theme-typography-label-xs-letter-spacing);
+  }
+  :where([data-suna-component="text"]):where([data-size="caption-lg"]) {
+    font: var(--suna-semantic-typography-caption-lg);
+    letter-spacing: var(--suna-theme-typography-caption-lg-letter-spacing);
+  }
+  :where([data-suna-component="text"]):where([data-size="caption-md"]) {
+    font: var(--suna-semantic-typography-caption-md);
+    letter-spacing: var(--suna-theme-typography-caption-md-letter-spacing);
+  }
+  :where([data-suna-component="text"]):where([data-size="caption-sm"]) {
+    font: var(--suna-semantic-typography-caption-sm);
+    letter-spacing: var(--suna-theme-typography-caption-sm-letter-spacing);
+  }
+  :where([data-suna-component="text"]):where([data-size="code-lg"]) {
+    font: var(--suna-semantic-typography-code-lg);
+    letter-spacing: var(--suna-theme-typography-code-lg-letter-spacing);
+  }
+  :where([data-suna-component="text"]):where([data-size="code-md"]) {
+    font: var(--suna-semantic-typography-code-md);
+    letter-spacing: var(--suna-theme-typography-code-md-letter-spacing);
+  }
+  :where([data-suna-component="text"]):where([data-size="code-sm"]) {
+    font: var(--suna-semantic-typography-code-sm);
+    letter-spacing: var(--suna-theme-typography-code-sm-letter-spacing);
+  }
+  :where([data-suna-component="text"]):where([data-size="code-xs"]) {
+    font: var(--suna-semantic-typography-code-xs);
+    letter-spacing: var(--suna-theme-typography-code-xs-letter-spacing);
+  }
+
+  :where([data-suna-component="text"]):where([data-weight="thin"]) {
+    font-weight: var(--suna-primitive-typography-font-weight-thin-weight);
+  }
+  :where([data-suna-component="text"]):where([data-weight="extralight"]) {
+    font-weight: var(--suna-primitive-typography-font-weight-extralight-weight);
+  }
+  :where([data-suna-component="text"]):where([data-weight="light"]) {
+    font-weight: var(--suna-primitive-typography-font-weight-light-weight);
+  }
+  :where([data-suna-component="text"]):where([data-weight="regular"]) {
+    font-weight: var(--suna-primitive-typography-font-weight-regular-weight);
+  }
+  :where([data-suna-component="text"]):where([data-weight="medium"]) {
+    font-weight: var(--suna-primitive-typography-font-weight-medium-weight);
+  }
+  :where([data-suna-component="text"]):where([data-weight="semibold"]) {
+    font-weight: var(--suna-primitive-typography-font-weight-semibold-weight);
+  }
+  :where([data-suna-component="text"]):where([data-weight="bold"]) {
+    font-weight: var(--suna-primitive-typography-font-weight-bold-weight);
+  }
+  :where([data-suna-component="text"]):where([data-weight="extrabold"]) {
+    font-weight: var(--suna-primitive-typography-font-weight-extrabold-weight);
+  }
+  :where([data-suna-component="text"]):where([data-weight="black"]) {
+    font-weight: var(--suna-primitive-typography-font-weight-black-weight);
+  }
+
+  :where([data-suna-component="text"]):where([data-family="sans"]) {
+    font-family: var(--suna-primitive-typography-font-family-sans);
+  }
+  :where([data-suna-component="text"]):where([data-family="mono"]) {
+    font-family: var(--suna-primitive-typography-font-family-mono);
+  }
+
+  :where([data-suna-component="text"]):where([data-color="default"]) {
+    color: light-dark(
+      var(--suna-semantic-color-light-foreground-primary),
+      var(--suna-semantic-color-dark-foreground-primary)
+    );
+  }
+  :where([data-suna-component="text"]):where([data-color="secondary"]) {
+    color: light-dark(
+      var(--suna-semantic-color-light-foreground-secondary),
+      var(--suna-semantic-color-dark-foreground-secondary)
+    );
+  }
+  :where([data-suna-component="text"]):where([data-color="muted"]) {
+    color: light-dark(
+      var(--suna-semantic-color-light-foreground-tertiary),
+      var(--suna-semantic-color-dark-foreground-tertiary)
+    );
+  }
+  :where([data-suna-component="text"]):where([data-color="inverse"]) {
+    color: light-dark(
+      var(--suna-semantic-color-light-foreground-inverse),
+      var(--suna-semantic-color-dark-foreground-inverse)
+    );
+  }
+  :where([data-suna-component="text"]):where([data-color="brand"]) {
+    color: light-dark(
+      var(--suna-semantic-color-light-foreground-link),
+      var(--suna-semantic-color-dark-foreground-link)
+    );
+  }
+  :where([data-suna-component="text"]):where([data-color="success"]) {
+    color: light-dark(
+      var(--suna-semantic-color-light-status-success-foreground),
+      var(--suna-semantic-color-dark-status-success-foreground)
+    );
+  }
+  :where([data-suna-component="text"]):where([data-color="warning"]) {
+    color: light-dark(
+      var(--suna-semantic-color-light-status-warning-foreground),
+      var(--suna-semantic-color-dark-status-warning-foreground)
+    );
+  }
+  :where([data-suna-component="text"]):where([data-color="danger"]) {
+    color: light-dark(
+      var(--suna-semantic-color-light-status-error-foreground),
+      var(--suna-semantic-color-dark-status-error-foreground)
+    );
+  }
+  :where([data-suna-component="text"]):where([data-color="info"]) {
+    color: light-dark(
+      var(--suna-semantic-color-light-status-info-foreground),
+      var(--suna-semantic-color-dark-status-info-foreground)
+    );
+  }
+
+  :where([data-suna-component="text"]):where([data-align="start"]) {
+    text-align: start;
+  }
+  :where([data-suna-component="text"]):where([data-align="center"]) {
+    text-align: center;
+  }
+  :where([data-suna-component="text"]):where([data-align="end"]) {
+    text-align: end;
+  }
+  :where([data-suna-component="text"]):where([data-align="justify"]) {
+    text-align: justify;
+  }
+
+  :where([data-suna-component="text"]):where([data-wrap="wrap"]) {
+    text-wrap: wrap;
+  }
+  :where([data-suna-component="text"]):where([data-wrap="nowrap"]) {
+    text-wrap: nowrap;
+  }
+  :where([data-suna-component="text"]):where([data-wrap="balance"]) {
+    text-wrap: balance;
+  }
+  :where([data-suna-component="text"]):where([data-wrap="pretty"]) {
+    text-wrap: pretty;
+  }
+
+  :where([data-suna-component="text"]):where([data-truncate]) {
+    display: block;
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  :where([data-suna-component="text"]):where([data-line-clamp]) {
+    display: -webkit-box;
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+  }
+  :where([data-suna-component="text"]):where([data-tabular-nums]) {
+    font-variant-numeric: lining-nums tabular-nums;
+  }
+}
