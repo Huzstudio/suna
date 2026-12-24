@@ -9,11 +9,12 @@ export type PasswordInputProps = Omit<InputProps, "trailingIcon" | "type"> & {
   hidePasswordLabel?: string;
 };
 
-function PasswordVisibilityIcon({ visible }: { visible: boolean }): ReactNode {
+function PasswordVisibilityIcon({ slashed = false }: { slashed?: boolean }): ReactNode {
   return (
     <svg
       aria-hidden="true"
       focusable="false"
+      data-password-icon={slashed ? "slashed" : "eye"}
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
@@ -21,7 +22,7 @@ function PasswordVisibilityIcon({ visible }: { visible: boolean }): ReactNode {
       strokeLinecap="round"
       strokeLinejoin="round"
     >
-      {visible ? (
+      {!slashed ? (
         <>
           <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z" />
           <circle cx="12" cy="12" r="3" />
@@ -76,7 +77,12 @@ export function PasswordInput({
         size={size}
         disabled={disabled}
         onClick={() => setVisible((current) => !current)}
-        icon={<PasswordVisibilityIcon visible={visible} />}
+        icon={
+          <>
+            <PasswordVisibilityIcon />
+            <PasswordVisibilityIcon slashed />
+          </>
+        }
       />
     </span>
   );
