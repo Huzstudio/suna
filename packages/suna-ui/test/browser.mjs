@@ -539,9 +539,6 @@ test("record the canonical token-derived Text and Separator browser matrix", asy
       "Where a canonical zero letter-spacing token is computed as CSSOM `normal`, the oracle normalizes that equivalent zero value to 0px for comparison while preserving the raw computed value in each run.",
     ],
   };
-  await writeFile(
-    process.env.SUNA_UI_VISUAL_MATRIX_PATH ??
-      new URL("../audit/batch-01b/visual-matrix.json", import.meta.url),
-    JSON.stringify(evidence, null, 2) + "\n",
-  );
+  const output = process.env.SUNA_UI_VISUAL_MATRIX_PATH;
+  if (output) await writeFile(output, JSON.stringify(evidence, null, 2) + "\n");
 });
