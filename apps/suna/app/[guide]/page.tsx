@@ -20,14 +20,14 @@ export default async function Guide({ params }: Props) {
       <Article
         group="Getting Started"
         title="Installation"
-        summary="Prepare an existing Payhuz workspace to run the documentation locally."
+        summary="Install the Suna workspace and run the documentation locally."
         sections={[
           [
             "Workspace",
             <>
               <p>
-                Suna packages are private workspace modules. Use Node.js 24.24.0 and pnpm 10.32.1
-                from the repository root. The documentation app already declares all four packages.
+                Use Node.js 24.24.0 and pnpm 10.32.1 from the repository root. Python 3 is used to
+                generate icons. The documentation app already declares all four Suna packages.
               </p>
               <Snippet code="pnpm install --frozen-lockfile" />
             </>,
@@ -37,7 +37,9 @@ export default async function Guide({ params }: Props) {
             <>
               <p>Build the workspace dependencies before starting Next.js.</p>
               <Snippet
-                code={"pnpm --filter '@huzstudio/suna^...' run build\npnpm --filter @huzstudio/suna dev"}
+                code={
+                  "pnpm --filter '@huzstudio/suna^...' run build\npnpm --filter @huzstudio/suna dev"
+                }
               />
             </>,
           ],
