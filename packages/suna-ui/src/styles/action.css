@@ -309,7 +309,7 @@
   :where([data-suna-component="dropdown-menu"], [data-suna-component="context-menu"]) {
     box-sizing: border-box;
     inline-size: var(--suna-component-sizing-dropdown-default-width-value);
-    max-inline-size: min(100vw, var(--suna-component-sizing-dropdown-max-width-value));
+    max-inline-size: min(calc(100vw - 16px), var(--suna-component-sizing-dropdown-max-width-value));
     max-block-size: min(100dvh, var(--suna-component-sizing-dropdown-max-height-value));
     overflow: auto;
     padding: var(--suna-component-sizing-dropdown-padding-value);
