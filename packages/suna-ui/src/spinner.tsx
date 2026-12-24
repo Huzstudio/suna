@@ -24,7 +24,9 @@ export function Spinner({ label, decorative = false, size = "sm", ...props }: Sp
       role={decorative ? undefined : "status"}
       aria-hidden={decorative || undefined}
     >
-      <span data-slot="indicator" aria-hidden="true" />
+      <svg data-slot="indicator" aria-hidden="true" focusable="false">
+        <circle cx="50%" cy="50%" pathLength="4" strokeDasharray="3 1" />
+      </svg>
       {!decorative && <span data-slot="label">{label}</span>}
     </span>
   );
