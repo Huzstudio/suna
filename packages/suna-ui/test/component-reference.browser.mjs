@@ -144,6 +144,12 @@ const borderReferences = Object.fromEntries(
     ),
   ]),
 );
+const essentialBorderReferences = Object.fromEntries(
+  themes.map((theme) => {
+    const path = ["semantic", "color", theme, "border", "interactive"];
+    return [theme, token(tokens, path).$extensions.payhuz.sourceValue];
+  }),
+);
 
 function rgb(hex) {
   const value = hex.replace("#", "");
@@ -161,6 +167,7 @@ export const referenceContract = {
   alignments,
   wrapping,
   separators: borderReferences,
+  essentialSeparatorColors: essentialBorderReferences,
   contrast: Object.fromEntries(
     themes.map((theme) => {
       const surface = token(tokens, ["semantic", "color", theme, "surface", "default"]).$extensions
@@ -180,8 +187,8 @@ export const referenceContract = {
             colorReferences.inverse[theme].value,
             inverseSurface,
           ),
-          strongSeparatorOnInverseSurface: contrastRatio(
-            borderReferences.strong[theme].color,
+          essentialSeparatorOnInverseSurface: contrastRatio(
+            essentialBorderReferences[theme],
             inverseSurface,
           ),
         },
@@ -750,7 +757,7 @@ export async function verifyComponentReferences(page, { engine, consumer }) {
       );
       assert.equal(
         actual.separatorContrast.ratio,
-        referenceContract.contrast[theme].strongSeparatorOnInverseSurface,
+        referenceContract.contrast[theme].essentialSeparatorOnInverseSurface,
       );
       assert(
         actual.separatorContrast.ratio >= 3,
@@ -759,7 +766,10 @@ export async function verifyComponentReferences(page, { engine, consumer }) {
       for (const value of actual.separators) {
         const reference = borderReferences[value.variant][theme];
         assert.equal(value.activeBorderWidth, reference.width);
-        assert.equal(value.activeBorderColor, rgb(reference.color));
+        assert.equal(
+          value.activeBorderColor,
+          rgb(value.decorative ? reference.color : essentialBorderReferences[theme]),
+        );
         assert.equal(value.width, value.orientation === "vertical" ? 1 : 200);
         assert.equal(value.height, value.orientation === "horizontal" ? 1 : 40);
         assert.equal(value.focusable, false);

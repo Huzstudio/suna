@@ -88,6 +88,22 @@
     box-shadow: var(--suna-component-shadow-shadow-component-segmented-control-thumb-shadow-alias);
   }
 
+  :where(
+    [data-suna-component="segmented-control"]
+      [data-suna-component="radio"]:has(> input:checked:not(:disabled))
+  )::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border: var(--suna-semantic-border-border-semantic-interactive-width-px) solid
+      light-dark(
+        var(--suna-semantic-color-light-border-interactive),
+        var(--suna-semantic-color-dark-border-interactive)
+      );
+    border-radius: inherit;
+    pointer-events: none;
+  }
+
   :where([data-suna-component="segmented-control"])
     [data-suna-component="radio"]:has(> input:disabled) {
     color: light-dark(
@@ -123,6 +139,10 @@
   }
 
   @media (forced-colors: active) {
+    :where([data-suna-component="segmented-control"] [data-suna-component="radio"])::after {
+      content: none;
+    }
+
     :where([data-suna-component="segmented-control"])
       [data-suna-component="radio"]:has(> input:checked) {
       outline: var(--suna-primitive-border-divider-default-width-px) solid Highlight;

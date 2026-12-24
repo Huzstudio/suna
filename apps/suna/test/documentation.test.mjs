@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
+import { exampleCategories, isExampleCategory } from "../app/_examples/categories.ts";
 
 const read = (file) => readFileSync(new URL(file, import.meta.url), "utf8");
 const catalog = JSON.parse(read("../app/catalog.json"));
@@ -15,10 +16,19 @@ test("Documentation matches the accepted Suna registry in catalog order", () => 
 });
 
 test("Every accepted component has guidance and a live example using its public API", () => {
-  const examples = read("../app/examples.tsx");
-  for (const { name, summary, usage } of catalog) {
+  const sources = new Map(
+    Object.entries(exampleCategories).map(([category, file]) => [
+      category,
+      read(`../app/_examples/${file}.tsx`),
+    ]),
+  );
+  for (const { name, category, summary, usage } of catalog) {
     assert.ok(summary.trim() && usage.trim(), name);
-    const body = examples.split(`export function ${name}Example()`)[1]?.split("\n}")[0];
+    assert.ok(isExampleCategory(category), category);
+    const body = sources
+      .get(category)
+      .split(`export function ${name}Example()`)[1]
+      ?.split("\n}")[0];
     assert.ok(body, name);
     assert.match(body, new RegExp(`<${name}\\b`));
   }

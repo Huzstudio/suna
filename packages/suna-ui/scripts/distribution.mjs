@@ -33,7 +33,12 @@ export async function distribute(check) {
   const distURL = new URL("dist/", packageURL);
   const metadata = JSON.parse(await readFile(new URL("package.json", packageURL), "utf8"));
   const exports = validateExports(metadata.exports, supported);
-  const modules = new Set(["index", "action", "internal/interaction"]);
+  const modules = new Set([
+    "index",
+    "action",
+    "internal/interaction",
+    "internal/use-resettable-input",
+  ]);
   for (const item of [
     ...supported,
     ...registry.primitives.filter((p) => p.lifecycle.acceptance === "accepted"),

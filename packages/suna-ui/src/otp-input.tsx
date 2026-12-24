@@ -8,6 +8,7 @@ import {
   type SyntheticEvent,
 } from "react";
 import { Input, type InputProps } from "./input.js";
+import { useResettableInput } from "./internal/use-resettable-input.js";
 
 export type OTPInputSize = "sm" | "md" | "lg" | "xl";
 
@@ -51,6 +52,7 @@ export function OTPInput({
   onChange,
   onFocus,
   onSelect,
+  ref: forwardedRef,
   dir,
   ...nativeProps
 }: OTPInputProps): ReactElement {
@@ -64,6 +66,10 @@ export function OTPInput({
   );
   const [uncontrolledValue, setUncontrolledValue] = useState(initialValue);
   const displayValue = value ?? uncontrolledValue;
+  const inputRef = useResettableInput(forwardedRef, (input) => {
+    if (value === undefined) setUncontrolledValue(input.value);
+    setActiveIndex(getActiveIndex(input, length));
+  });
 
   function handleChange(event: ChangeEvent<HTMLInputElement>): void {
     setActiveIndex(getActiveIndex(event.currentTarget, length));
@@ -107,6 +113,7 @@ export function OTPInput({
       </span>
       <Input
         {...nativeProps}
+        ref={inputRef}
         dir={dir}
         size={size}
         fullWidth={fullWidth}
@@ -115,7 +122,7 @@ export function OTPInput({
         autoComplete={autoComplete ?? "one-time-code"}
         maxLength={length}
         value={value}
-        defaultValue={defaultValue}
+        defaultValue={value === undefined ? defaultValue : undefined}
         onChange={handleChange}
         onFocus={handleFocus}
         onSelect={handleSelect}
