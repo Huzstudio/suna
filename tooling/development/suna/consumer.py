@@ -68,7 +68,7 @@ def verify(evidence_dir=None):
                 archives[name] = "file:../" + archive.name
                 tar.extractall(bare, filter="data")
             (bare / "package").rename(bare / "node_modules" / name)
-        # Local overrides resolve private transitive 0.0.0 references to these same tarballs.
+        # Resolve inter-package dependencies from the same candidate tarballs.
         (client / "package.json").write_text(
             json.dumps(
                 {
@@ -79,7 +79,7 @@ def verify(evidence_dir=None):
             )
         )
         subprocess.run(
-            ["pnpm", "install", "--offline", "--ignore-scripts", "--strict-peer-dependencies"],
+            ["pnpm", "install", "--prefer-offline", "--ignore-scripts", "--strict-peer-dependencies"],
             cwd=client,
             check=True,
         )

@@ -50,5 +50,6 @@ class ArtifactTests(unittest.TestCase):
         expected = {"package/file": b""}
         first = canonical(data.getvalue(), expected, {})
         self.assertEqual(first, canonical(data.getvalue(), expected, {}))
+        self.assertEqual(first[9], 255)  # The canonical gzip header uses no platform OS code.
         with self.assertRaisesRegex(ValueError, "Incomplete"):
             canonical(data.getvalue(), {**expected, "package/other": b""}, {})
