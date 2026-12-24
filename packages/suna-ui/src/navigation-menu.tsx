@@ -65,7 +65,12 @@ function NavigationEntry({
         }
       }}
     >
-      <Link href={item.href} aria-current={item.current ? "page" : undefined} {...focus}>
+      <Link
+        href={item.href}
+        aria-current={item.current ? "page" : undefined}
+        {...focus}
+        tabIndex={0}
+      >
         {item.label}
       </Link>
       {!!item.links?.length && (

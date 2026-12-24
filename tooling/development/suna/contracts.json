@@ -606,7 +606,8 @@
       "./styles.css": "./dist/styles.css"
     },
     "peerDependencies": {
-      "react": "^19.3.1"
+      "react": "^19.3.1",
+      "react-dom": "^19.3.1"
     },
     "peerDependenciesMeta": null,
     "dependencies": {

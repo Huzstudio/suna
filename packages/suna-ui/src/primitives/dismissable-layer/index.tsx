@@ -7,8 +7,8 @@ import {
   type RefObject,
   createContext,
   useContext,
-  useEffect,
   useRef,
+  useState,
   type ReactElement,
   type Ref,
 } from "react";
@@ -156,6 +156,7 @@ export function DismissableLayer({
   onEscapeKeyDown,
 }: DismissableLayerProps) {
   const parent = useContext(LayerContext);
+  const [root, setRoot] = useState<HTMLElement | null>(null);
   const branchesRef = useRef(branches);
   const callbacksRef = useRef<LayerCallbacks>({
     onPointerDownOutside,
@@ -175,12 +176,12 @@ export function DismissableLayer({
     callbacksRef.current = { onPointerDownOutside, onFocusOutside, onEscapeKeyDown };
   });
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const record = recordRef.current;
     record.parent = parent?.current ?? null;
     if (!enabled || !record.root) return;
     return registerLayer(record);
-  }, [enabled, parent]);
+  }, [enabled, parent, root]);
 
   const element = children as ReactElement<RefElementProps>;
   const Component = element.type as ElementType;
@@ -188,10 +189,12 @@ export function DismissableLayer({
   const ref = useCallback(
     (node: HTMLElement | null) => {
       recordRef.current.root = node;
+      setRoot(node);
       const cleanup = forwardRefValue(existingRef, node);
       if (cleanup)
         return () => {
           recordRef.current.root = null;
+          setRoot(null);
           cleanup();
         };
     },

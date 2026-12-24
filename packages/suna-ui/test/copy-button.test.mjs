@@ -2,8 +2,9 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { createRequire } from "node:module";
 import { test } from "node:test";
-import { createElement as h } from "react";
+import { act, createElement as h } from "react";
 import { CopyButton, copyTextToClipboard } from "../dist/copy-button.js";
+import { mount } from "./client.mjs";
 
 const requireThemesTool = createRequire(new URL("../../suna-themes/package.json", import.meta.url));
 const { renderToStaticMarkup } = requireThemesTool("react-dom/server");
@@ -30,12 +31,57 @@ test("CopyButton converts unavailable and rejected clipboard access to a safe fa
   assert.equal(await copyTextToClipboard("value", undefined), false);
   assert.equal(
     await copyTextToClipboard("value", {
+      get writeText() {
+        throw new Error("clipboard unavailable");
+      },
+    }),
+    false,
+  );
+  assert.equal(
+    await copyTextToClipboard("value", {
       writeText: async () => {
         throw new Error("permission denied");
       },
     }),
     false,
   );
+});
+
+test("CopyButton keeps the latest copy result when an older clipboard write settles last", async (t) => {
+  const writes = new Map();
+  const previousClipboard = Object.getOwnPropertyDescriptor(globalThis.navigator, "clipboard");
+  Object.defineProperty(globalThis.navigator, "clipboard", {
+    configurable: true,
+    value: {
+      writeText(value) {
+        const write = Promise.withResolvers();
+        writes.set(value, write);
+        return write.promise;
+      },
+    },
+  });
+  t.after(() => {
+    if (previousClipboard)
+      Object.defineProperty(globalThis.navigator, "clipboard", previousClipboard);
+    else delete globalThis.navigator.clipboard;
+  });
+
+  const app = await mount(h(CopyButton, { value: "older" }));
+  t.after(app.unmount);
+  const button = app.get("button");
+  await app.click(button);
+  await app.render(h(CopyButton, { value: "current" }));
+  assert.equal(button.dataset.copyState, "idle");
+  await app.click(button);
+  await act(async () => writes.get("current").resolve());
+  assert.equal(button.dataset.copyState, "copied");
+
+  await act(async () => writes.get("older").reject(new Error("late write failure")));
+  assert.equal(button.dataset.copyState, "copied");
+  assert.equal(app.get('[role="status"]').textContent, "Copied to clipboard");
+
+  await app.render(h(CopyButton, { value: "older" }));
+  assert.equal(button.dataset.copyState, "idle");
 });
 
 test("CopyButton status text is optional and CSS keeps its state announcement available", async () => {

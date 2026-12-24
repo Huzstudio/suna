@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { readFile, writeFile } from "node:fs/promises";
-import { resolve } from "node:path";
+import { relative, resolve } from "node:path";
 import { gzipSync } from "node:zlib";
 import { fileURLToPath } from "node:url";
 import { getThemeBootstrapScript } from "../dist/server/index.js";
@@ -27,6 +27,7 @@ async function moduleClosure(entry, seen = new Map()) {
 
 function measureGraph(graph) {
   const source = [...graph]
+    .map(([path, value]) => [relative(distDirectory, path).replaceAll("\\", "/"), value])
     .sort(([left], [right]) => left.localeCompare(right))
     .map(([path, value]) => `// ${path}\n${value}`)
     .join("\n");

@@ -3,6 +3,7 @@ import { createRequire } from "node:module";
 import { test } from "node:test";
 import { createElement } from "react";
 import { Tabs } from "../dist/tabs.js";
+import { mount } from "./client.mjs";
 
 const requireThemesTool = createRequire(new URL("../../suna-themes/package.json", import.meta.url));
 const { renderToStaticMarkup } = requireThemesTool("react-dom/server");
@@ -104,4 +105,22 @@ test("Tabs rejects ambiguous values, empty labels and unnamed tab lists", () => 
     () => renderTabs({ tabs: [{ value: "current", label: " ", panel: "Body" }] }),
     /labels must be non-empty/,
   );
+});
+
+test("Tabs restores the selected tab as the tab stop after focus enters its panel", async (t) => {
+  const app = await mount(
+    createElement(Tabs, { label: "Account", tabs, defaultValue: "activity" }),
+  );
+  t.after(app.unmount);
+  const [overview, activity] = app.all('[role="tab"]');
+  const [, activePanel] = app.all('[role="tabpanel"]');
+  await app.fire(activity, "focusin");
+  await app.key(activity, "ArrowLeft");
+  assert.ok(document.activeElement === overview, "Arrow navigation focuses the previous tab");
+  assert.equal(overview.tabIndex, 0);
+  assert.equal(activity.tabIndex, -1);
+
+  await app.fire(overview, "focusout", { relatedTarget: activePanel });
+  assert.equal(overview.tabIndex, -1);
+  assert.equal(activity.tabIndex, 0);
 });

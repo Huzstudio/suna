@@ -105,6 +105,7 @@ export function ThemeScope({
     <ThemeContext.Provider value={contextValue}>
       <Component
         {...attributes}
+        data-suna-theme-scope=""
         {...(transition.active ? { "data-theme-transition": "enabled" } : {})}
         className={classes}
       >
@@ -127,19 +128,18 @@ export function ThemePortal({ children, container, theme, forcedTheme, brand }: 
   const parent = useTheme();
   const state = useThemeScopeState(theme, forcedTheme, brand);
   const attributes = getThemeAttributes(state);
-  const wrapperProps = useMemo(
-    () => ({
-      ...attributes,
-    }),
-    [attributes],
-  );
   const contextValue = useMemo(
     () => ({ ...state, setTheme: parent.setTheme, resetTheme: parent.resetTheme }),
     [state, parent.setTheme, parent.resetTheme],
   );
   return (
     <ThemeContext.Provider value={contextValue}>
-      {createPortal(<div {...wrapperProps}>{children}</div>, container)}
+      {createPortal(
+        <div {...attributes} data-suna-theme-scope="">
+          {children}
+        </div>,
+        container,
+      )}
     </ThemeContext.Provider>
   );
 }

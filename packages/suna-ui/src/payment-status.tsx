@@ -58,7 +58,7 @@ function safeStatusLabel(status: string): string {
 }
 
 export interface PaymentStatusProps extends Omit<BadgeProps, "children" | "intent"> {
-  /** Exact status value from the Payhuz Payments contract. */
+  /** Payment state supplied by the caller. Unrecognized states use neutral styling. */
   status: PaymentState | (string & {});
   /** Optional application-localized visible label. */
   label?: string;
@@ -70,7 +70,8 @@ export function PaymentStatus({
   marker = "dot",
   ...badgeProps
 }: PaymentStatusProps) {
-  const entry = paymentStatesByKey[statusKey(status)];
+  const key = statusKey(status);
+  const entry = Object.hasOwn(paymentStatesByKey, key) ? paymentStatesByKey[key] : undefined;
   const known = entry !== undefined;
   const normalized = known ? entry.tokenState : "unknown";
 

@@ -74,7 +74,7 @@ function validateValue(path: string, value: unknown): asserts value is string | 
 export function defineTheme<T extends CustomThemeDefinition>(definition: T): Readonly<T> {
   if (!definition || typeof definition !== "object")
     throw new TypeError("A theme definition is required.");
-  if (!identifierPattern.test(definition.id))
+  if (typeof definition.id !== "string" || !identifierPattern.test(definition.id))
     throw new TypeError("Theme IDs must be lowercase ASCII slugs.");
   if (
     typeof definition.name !== "string" ||
@@ -83,10 +83,17 @@ export function defineTheme<T extends CustomThemeDefinition>(definition: T): Rea
   ) {
     throw new TypeError("Theme names must contain 1-100 characters.");
   }
-  if (!definition.overrides || typeof definition.overrides !== "object")
+  if (
+    !definition.overrides ||
+    typeof definition.overrides !== "object" ||
+    Array.isArray(definition.overrides)
+  )
     throw new TypeError("Theme overrides are required.");
   for (const mode of ["shared", "light", "dark"] as const) {
-    const entries = definition.overrides[mode] ?? {};
+    const entries = definition.overrides[mode];
+    if (entries === undefined) continue;
+    if (!entries || typeof entries !== "object" || Array.isArray(entries))
+      throw new TypeError(`Theme overrides for '${mode}' must be an object.`);
     for (const [path, value] of Object.entries(entries)) {
       if (!isAllowedPath(path))
         throw new TypeError(`Theme override '${path}' is unknown or protected.`);

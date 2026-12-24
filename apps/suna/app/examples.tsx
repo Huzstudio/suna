@@ -531,7 +531,7 @@ export function ContextMenuExample() {
 export function HoverCardExample() {
   return (
     <HoverCard trigger={<Link href="/components">Suna UI</Link>}>
-      Explore 90 React components.
+      Explore the React component catalog.
     </HoverCard>
   );
 }

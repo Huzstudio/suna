@@ -150,6 +150,8 @@ function Rows({ panel }: { panel: PanelProps }) {
           event.nativeEvent.isComposing
         )
           return;
+        // Portals preserve React's event path. Typeahead belongs to the active submenu.
+        event.stopPropagation();
         const now = event.timeStamp;
         const key = event.key.toLocaleLowerCase();
         const text =

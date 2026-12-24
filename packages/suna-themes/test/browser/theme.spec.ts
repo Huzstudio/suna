@@ -289,6 +289,11 @@ test("nested light/dark/light scopes and portal bridge use actual computed style
     letterSpacing: "-0.36px",
     radius: "14px",
   });
+  await expect(page.locator("#portal-probe")).toHaveCSS("border-radius", "14px");
+  for (const id of ["brand-reset-probe", "scoped-brand-probe", "portal-brand-reset-probe"]) {
+    await expect(page.locator("#" + id)).toHaveCSS("border-radius", "8px");
+    await expect(page.locator("#" + id)).toHaveCSS("font-size", "16px");
+  }
   const colorSchemes = await page.evaluate(() => ({
     root: getComputedStyle(document.documentElement).colorScheme,
     light: getComputedStyle(document.getElementById("light-probe")!).colorScheme,

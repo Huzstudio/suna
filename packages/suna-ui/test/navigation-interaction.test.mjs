@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { cloneElement as clone } from "react";
+import { cloneElement as clone, createRef } from "react";
 import { mount } from "./client.mjs";
 import { interactiveCases as cases } from "./interactive.browser.mjs";
 
@@ -145,4 +145,45 @@ test("selected tabs do not send redundant value changes", async (t) => {
   t.after(m.unmount);
   await m.click(m.get('[aria-selected="true"]'));
   assert.deepEqual(changes, []);
+});
+
+test("Typeahead in a portaled submenu does not move focus into its parent menu", async (t) => {
+  const client = await mount(
+    clone(cases["dropdown-menu"], {
+      items: [
+        { id: "more", label: "More", children: [{ id: "edit", label: "Edit" }] },
+        { id: "zoom", label: "Zoom" },
+      ],
+    }),
+  );
+  t.after(client.unmount);
+  await client.key(client.get("button"), "ArrowDown");
+  await client.key(document.activeElement, "ArrowRight");
+  assert.equal(document.activeElement.textContent, "Edit");
+  await client.key(document.activeElement, "z");
+  assert.equal(document.activeElement.textContent, "Edit");
+  assert.equal(client.all('[role="menu"]').length, 2);
+});
+
+test("Dialogs keep their modal session when an initial focus ref is replaced", async (t) => {
+  const requests = [];
+  const tree = (initialFocusRef) =>
+    clone(cases.dialog, {
+      open: true,
+      initialFocusRef,
+      onOpenChange: (next) => requests.push(next),
+    });
+  const client = await mount(tree(createRef()));
+  t.after(client.unmount);
+  const dialog = client.get("dialog");
+  dialog.showModal = () => assert.fail("Existing modal was unexpectedly reopened");
+  const close = dialog.close;
+  dialog.close = () => assert.fail("Existing modal was unexpectedly closed");
+  try {
+    await client.render(tree(createRef()));
+    assert.equal(dialog.open, true);
+    assert.deepEqual(requests, []);
+  } finally {
+    dialog.close = close;
+  }
 });

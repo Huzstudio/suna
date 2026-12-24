@@ -1,5 +1,6 @@
 """Deterministic package contract and coverage checks."""
 
+import argparse
 import json
 import os
 import subprocess
@@ -118,8 +119,24 @@ def coverage(output, names=("themes", "ui")):
         if rows.keys() != expected:
             raise ValueError(f"Missing coverage for {expected - rows.keys()}")
         totals = {k: sum(row[k] for row in rows.values()) for k in next(iter(rows.values()))}
-        script = "audit/measure-statement-coverage.mjs" if name == "themes" else "test/measure.mjs"
-        report = json.loads(subprocess.check_output(["node", script, cov], cwd=directory))
+        if name == "themes":
+            module = Path(__file__).with_name("statement-coverage.mjs").as_uri()
+            probe = f"""
+                import {{pathToFileURL}} from "node:url";
+                import {{measureStatements}} from {json.dumps(module)};
+                const rows=await measureStatements(pathToFileURL(process.cwd()+"/"),
+                    process.argv[1], JSON.parse(process.argv[2]));
+                const totals={{covered:0,statements:0}};
+                for (const count of Object.values(rows)) {{
+                    totals.covered+=count.covered;
+                    totals.statements+=count.total;
+                }}
+                console.log(JSON.stringify(totals));
+            """
+            command = ["node", "--input-type=module", "-e", probe, str(cov), json.dumps(sorted(expected))]
+        else:
+            command = ["node", "test/measure.mjs", str(cov)]
+        report = json.loads(subprocess.check_output(command, cwd=directory))
         results = dict(files=rows, totals=totals, statements=report)
         (output / (name + "-coverage.json")).write_text(json.dumps(results, indent=2) + "\n")
         print(name, totals)
@@ -148,4 +165,13 @@ def coverage(output, names=("themes", "ui")):
 
 
 if __name__ == "__main__":
-    architecture()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--coverage", metavar="OUTPUT", type=Path)
+    parser.add_argument("--package", choices=("themes", "ui"), action="append")
+    args = parser.parse_args()
+    if args.coverage:
+        output = args.coverage.resolve()
+        output.mkdir(parents=True, exist_ok=False)
+        coverage(output, args.package or ("themes", "ui"))
+    else:
+        architecture()

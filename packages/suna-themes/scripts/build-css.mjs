@@ -142,7 +142,7 @@ const transitionSelectors =
 
 const themeCss = `${layerOrder}
 @layer suna.themes {
-  :where(:root) {
+  :where(:root, [data-suna-theme-scope]) {
 ${sharedDeclarations}
 ${customizationDeclarations}
   }

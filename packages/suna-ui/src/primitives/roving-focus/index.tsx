@@ -231,7 +231,7 @@ export function useRovingFocusItem<T extends HTMLElement = HTMLElement>({
 
   const onKeyDown = useCallback(
     (event: ReactKeyboardEvent<HTMLElement>) => {
-      if (disabled) return;
+      if (disabled || event.defaultPrevented) return;
       const targetId = getRovingFocusTarget(context.items, {
         currentId: id,
         key: event.key,
@@ -243,10 +243,9 @@ export function useRovingFocusItem<T extends HTMLElement = HTMLElement>({
       if (targetId === null) return;
 
       const target = context.items.find((item) => item.id === targetId);
-      if (!target) return;
+      if (!target?.ref.current) return;
       event.preventDefault();
-      context.activate(targetId);
-      target.ref.current?.focus();
+      target.ref.current.focus();
     },
     [context, disabled, id],
   );

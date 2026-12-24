@@ -147,17 +147,22 @@ export function DataTable<Row>({
     ? columns.find((column) => column.id === activeSort.columnId && column.sort !== undefined)
     : undefined;
   const sortConfig = activeSortColumn?.sort;
-  const sortedRows = sortConfig
-    ? [...indexedRows].sort((left, right) => {
-        const leftValue = sortConfig.value(left.row);
-        const rightValue = sortConfig.value(right.row);
-        const order = sortConfig.compare
-          ? sortConfig.compare(leftValue, rightValue)
-          : defaultCompare(leftValue, rightValue, locale);
-        const directed = activeSort?.direction === "descending" ? -order : order;
-        return directed || left.index - right.index;
-      })
-    : indexedRows;
+  const sortValues =
+    sortConfig && !loading && data.length > 1
+      ? data.map((row) => sortConfig.value(row))
+      : undefined;
+  const sortedRows =
+    sortConfig && sortValues
+      ? indexedRows.sort((left, right) => {
+          const leftValue = sortValues[left.index];
+          const rightValue = sortValues[right.index];
+          const order = sortConfig.compare
+            ? sortConfig.compare(leftValue, rightValue)
+            : defaultCompare(leftValue, rightValue, locale);
+          const directed = activeSort?.direction === "descending" ? -order : order;
+          return directed || left.index - right.index;
+        })
+      : indexedRows;
 
   function commitSort(next: DataTableSort | undefined): void {
     if (sort === undefined) setInternalSort(next);
@@ -189,13 +194,12 @@ export function DataTable<Row>({
     else setAnnouncement(`Sorted by ${label} ${nextDirection}`);
   }
 
-  const visibleIds = indexedRows.map(({ id }) => id);
-  const allVisibleSelected = visibleIds.length > 0 && visibleIds.every((id) => selected.has(id));
-  const someVisibleSelected = visibleIds.some((id) => selected.has(id));
+  const allVisibleSelected = rowIds.length > 0 && rowIds.every((id) => selected.has(id));
+  const someVisibleSelected = rowIds.some((id) => selected.has(id));
 
   function toggleVisibleSelection(checked: boolean): void {
     const next = new Set(selected);
-    for (const id of visibleIds) {
+    for (const id of rowIds) {
       if (checked) next.add(id);
       else next.delete(id);
     }
@@ -232,7 +236,7 @@ export function DataTable<Row>({
                   key={column.id}
                   scope="col"
                   align={column.align}
-                  aria-sort={column.sort ? (direction ?? "none") : undefined}
+                  aria-sort={column.sort ? direction : undefined}
                 >
                   {column.sort ? (
                     <button

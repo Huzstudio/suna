@@ -9,6 +9,7 @@ import {
   useContext,
   useEffect,
   useRef,
+  useState,
   type ReactElement,
   type Ref,
 } from "react";
@@ -49,7 +50,7 @@ interface ScopeRecord {
   readonly loop: () => boolean;
   readonly onFocusOutside: () => FocusScopeProps["onFocusOutside"];
   lastFocused: HTMLElement | null;
-  originalTabIndex: string | null;
+  addedTabIndex: boolean;
 }
 
 const scopesByDocument = new WeakMap<Document, ScopeRecord[]>();
@@ -111,29 +112,29 @@ function getTabStops(record: ScopeRecord): HTMLElement[] {
   const root = record.root;
   if (!root) return [];
   const roots = [root, ...record.branches().filter((branch): branch is Element => !!branch)];
-  const candidates = roots.flatMap((element) =>
-    Array.from(element.querySelectorAll<HTMLElement>(focusableSelector)),
-  );
-  if (root.matches(focusableSelector)) candidates.unshift(root);
-
-  return [...new Set(candidates)].filter((element) => {
-    if (element.tabIndex < 0 || element.closest("[hidden], [inert], [aria-hidden=true]"))
-      return false;
-    if ("disabled" in element && Boolean((element as HTMLInputElement).disabled)) return false;
-    const style = element.ownerDocument.defaultView?.getComputedStyle(element);
-    return (
-      element.getClientRects().length > 0 &&
-      style?.display !== "none" &&
-      style?.visibility !== "hidden" &&
-      style?.visibility !== "collapse"
-    );
+  const candidates = roots.flatMap((element) => {
+    const descendants = Array.from(element.querySelectorAll<HTMLElement>(focusableSelector));
+    const HTMLElement = element.ownerDocument.defaultView?.HTMLElement;
+    if (HTMLElement && element instanceof HTMLElement && element.matches(focusableSelector)) {
+      descendants.unshift(element);
+    }
+    return descendants;
   });
+
+  return [...new Set(candidates)]
+    .filter(
+      (element) =>
+        element.tabIndex >= 0 && canFocus(element) && element.getClientRects().length > 0,
+    )
+    .sort(
+      (left, right) => (left.tabIndex || Number.MAX_VALUE) - (right.tabIndex || Number.MAX_VALUE),
+    );
 }
 
 function canFocus(element: HTMLElement | null): element is HTMLElement {
   if (!element?.isConnected || element.closest("[hidden], [inert], [aria-hidden=true]"))
     return false;
-  if ("disabled" in element && Boolean((element as HTMLInputElement).disabled)) return false;
+  if (element.matches(":disabled")) return false;
   const style = element.ownerDocument.defaultView?.getComputedStyle(element);
   return (
     style?.display !== "none" && style?.visibility !== "hidden" && style?.visibility !== "collapse"
@@ -143,7 +144,8 @@ function canFocus(element: HTMLElement | null): element is HTMLElement {
 function focusElement(element: HTMLElement | null): boolean {
   if (!canFocus(element)) return false;
   element.focus({ preventScroll: true });
-  return true;
+  const root = element.getRootNode();
+  return "activeElement" in root && root.activeElement === element;
 }
 
 function focusScopeRoot(record: ScopeRecord): void {
@@ -151,6 +153,7 @@ function focusScopeRoot(record: ScopeRecord): void {
   if (!root) return;
   if (!root.matches(focusableSelector) && !root.hasAttribute("tabindex")) {
     root.setAttribute("tabindex", "-1");
+    record.addedTabIndex = true;
   }
   focusElement(root);
 }
@@ -196,10 +199,10 @@ function registerScope(record: ScopeRecord): () => void {
 
   const onKeyDown = (event: KeyboardEvent) => {
     if (
-      topTrappedScope(document) !== record ||
-      !record.loop() ||
       event.key !== "Tab" ||
-      event.defaultPrevented
+      event.defaultPrevented ||
+      !record.loop() ||
+      topTrappedScope(document) !== record
     ) {
       return;
     }
@@ -251,6 +254,7 @@ export function FocusScope({
   onFocusOutside,
 }: FocusScopeProps) {
   const parent = useContext(ScopeContext);
+  const [root, setRoot] = useState<HTMLElement | null>(null);
   const callbacks = useRef({ onMountAutoFocus, onUnmountAutoFocus, onFocusOutside });
   const config = useRef({ trapped, loop });
   const branchNodes = useRef(branches);
@@ -271,13 +275,12 @@ export function FocusScope({
     loop: () => config.current.loop,
     onFocusOutside: () => callbacks.current.onFocusOutside,
     lastFocused: null,
-    originalTabIndex: null,
+    addedTabIndex: false,
   });
 
   useEffect(() => {
     const record = recordRef.current;
     record.parent = parent?.current ?? null;
-    const root = record.root;
     if (!enabled || !root) return;
 
     const document = root.ownerDocument;
@@ -285,7 +288,7 @@ export function FocusScope({
     const view = document.defaultView;
     record.document = document;
     record.returnTarget = view && activeElement instanceof view.HTMLElement ? activeElement : null;
-    record.originalTabIndex = root.getAttribute("tabindex");
+    record.addedTabIndex = false;
     record.lastFocused = null;
     const unregister = registerScope(record);
     const mountEvent = createScopeEvent(root);
@@ -295,10 +298,8 @@ export function FocusScope({
       const unmountEvent = createScopeEvent(root);
       callbacks.current.onUnmountAutoFocus?.(unmountEvent);
       unregister();
-      if (record.originalTabIndex === null && root.getAttribute("tabindex") === "-1") {
+      if (record.addedTabIndex && root.getAttribute("tabindex") === "-1") {
         root.removeAttribute("tabindex");
-      } else if (record.originalTabIndex !== null) {
-        root.setAttribute("tabindex", record.originalTabIndex);
       }
       const parentScope = record.parent;
       const returnTarget = record.returnTarget;
@@ -308,7 +309,7 @@ export function FocusScope({
           : returnTarget;
       if (!unmountEvent.defaultPrevented) focusElement(restorationTarget);
     };
-  }, [enabled, parent]);
+  }, [enabled, parent, root]);
 
   const element = children as ReactElement<RefElementProps>;
   const Component = element.type as ElementType;
@@ -316,10 +317,12 @@ export function FocusScope({
   const ref = useCallback(
     (node: HTMLElement | null) => {
       recordRef.current.root = node;
+      setRoot(node);
       const cleanup = forwardRefValue(existingRef, node);
       if (cleanup)
         return () => {
           recordRef.current.root = null;
+          setRoot(null);
           cleanup();
         };
     },

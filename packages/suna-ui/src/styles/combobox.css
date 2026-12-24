@@ -105,7 +105,7 @@
         );
 
     position: fixed;
-    z-index: var(--suna-semantic-z-index-layer-dropdown);
+    z-index: var(--suna-semantic-z-index-layer-dropdown-value-or-alias);
     box-sizing: border-box;
     min-inline-size: var(--suna-component-sizing-dropdown-min-width-value);
     max-inline-size: min(var(--suna-component-sizing-dropdown-max-width-value), 100vw);

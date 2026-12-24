@@ -70,7 +70,7 @@ def canonical(raw, files, manifest):
 def pack(root, name, destination):
     directory = root / "packages" / ("suna-" + name)
     manifest = json.loads((directory / "package.json").read_text(), object_pairs_hook=unique)
-    # pnpm executes prepack and omits it from the published scripts.
+    # pnpm omits prepack from the published scripts. Canonical packs use the existing build.
     manifest["scripts"].pop("prepack", None)
     for field in ("dependencies", "devDependencies"):
         for key, value in manifest.get(field, {}).items():
@@ -79,7 +79,7 @@ def pack(root, name, destination):
                 manifest[field][key] = json.loads(dependency.read_text())["version"]
     with tempfile.TemporaryDirectory() as tmp:
         subprocess.run(
-            ["pnpm", "pack", "--pack-destination", tmp],
+            ["pnpm", "--config.ignore-scripts=true", "pack", "--pack-destination", tmp],
             cwd=directory,
             check=True,
             stdout=subprocess.DEVNULL,

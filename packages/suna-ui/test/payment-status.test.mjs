@@ -24,3 +24,10 @@ test("PaymentStatus keeps unknown values neutral and visible", () => {
     /data-intent="neutral"><span aria-hidden="true" data-slot="dot"><\/span>New Provider State/,
   );
 });
+
+test("PaymentStatus treats inherited property names as unknown values", () => {
+  const html = renderToStaticMarkup(h(PaymentStatus, { status: "constructor" }));
+  assert.match(html, /data-status="unknown"/);
+  assert.match(html, /data-intent="neutral"/);
+  assert.match(html, /<\/span>constructor<\/span>/);
+});

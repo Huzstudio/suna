@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { act, cloneElement, createElement as h, createRef, Fragment } from "react";
+import { act, cloneElement, createElement as h, createRef, Fragment, useLayoutEffect } from "react";
 import { mount } from "./client.mjs";
 import { interactiveCases } from "./interactive.browser.mjs";
 import { DismissableLayer } from "../dist/primitives/dismissable-layer/index.js";
@@ -526,11 +526,11 @@ test("Layer order follows registration across independent roots", async (t) => {
 test("Positioner observes viewport and element changes and detaches when the overlay closes", async (t) => {
   const observed = new Set();
   let notify;
-  const originalObserver = globalThis.ResizeObserver;
+  const originalObserver = window.ResizeObserver;
   const viewport = window.visualViewport;
   const events = new Set();
   try {
-    globalThis.ResizeObserver = class {
+    window.ResizeObserver = class {
       constructor(callback) {
         notify = callback;
       }
@@ -567,8 +567,8 @@ test("Positioner observes viewport and element changes and detaches when the ove
     assert.equal(observed.size, 0);
     assert.equal(events.size, 0);
   } finally {
-    if (originalObserver === undefined) delete globalThis.ResizeObserver;
-    else globalThis.ResizeObserver = originalObserver;
+    if (originalObserver === undefined) delete window.ResizeObserver;
+    else window.ResizeObserver = originalObserver;
     if (viewport === undefined) delete window.visualViewport;
     else window.visualViewport = viewport;
   }
@@ -634,4 +634,98 @@ test("Focus restoration skips a removed initiating control on scope deactivation
   await render(tree(false, false));
   assert.ok(get("#initiator") === null);
   assert.equal(document.activeElement?.id, "successor");
+});
+
+test("A conditionally mounted layer registers and releases its document listeners", async (t) => {
+  const events = [];
+  const tree = (shown) =>
+    h(
+      DismissableLayer,
+      { onEscapeKeyDown: () => events.push("escape") },
+      h(ConditionalRoot, { shown }),
+    );
+  const { get, key, render } = await setup(t, tree(false));
+  assert.equal(document.listeners.get("keydowntrue")?.size ?? 0, 0);
+  await render(tree(true));
+  await key(get("#stop"), "Escape");
+  assert.deepEqual(events, ["escape"]);
+  await render(tree(false));
+  await key(document.body, "Escape");
+  assert.deepEqual(events, ["escape"]);
+  assert.equal(document.listeners.get("keydowntrue").size, 0);
+});
+
+test("FocusScope follows native tab priorities and preserves owner tabIndex updates", async (t) => {
+  const tree = (enabled, tabIndex) =>
+    h(
+      FocusScope,
+      { enabled, trapped: true, loop: true },
+      h(
+        "section",
+        { id: "scope", tabIndex },
+        button("ordinary"),
+        button("priority", { tabIndex: 1 }),
+      ),
+    );
+  const { get, key, render } = await setup(t, tree(true, -1));
+  await act(async () => get("#ordinary").focus());
+  await key(get("#ordinary"), "Tab");
+  assert.equal(document.activeElement?.id, "priority");
+  await key(get("#priority"), "Tab", { shiftKey: true });
+  assert.equal(document.activeElement?.id, "ordinary");
+  await render(tree(true, 0));
+  await render(tree(false, 0));
+  assert.equal(get("#scope").getAttribute("tabindex"), "0");
+});
+
+test("Presence releases a paused or zero-rate animation even if it never finishes", async (t) => {
+  const root = createRef();
+  const tree = (present) => h(Presence, { present }, h("section", { ref: root, id: "animated" }));
+  const { get, render } = await setup(t, tree(true));
+  const finished = new Promise(() => {});
+  root.current.getAnimations = () => [
+    { playState: "paused", finished },
+    { playState: "running", playbackRate: 0, finished },
+  ];
+  await render(tree(false));
+  assert.equal(get("#animated"), null);
+});
+
+test("Positioner measures once per tracking frame and skips identical geometry commits", async (t) => {
+  const anchorRef = createRef();
+  const floatingRef = createRef();
+  let commits = 0;
+  function TrackingProbe() {
+    const geometry = usePositioner({ anchorRef, floatingRef, trackAnimationFrame: true });
+    useLayoutEffect(() => {
+      commits++;
+    });
+    return h("output", { id: "position", "data-x": geometry?.x });
+  }
+  const { fire, get } = await setup(
+    t,
+    h(
+      Fragment,
+      null,
+      h("button", { ref: anchorRef }, "Anchor"),
+      h("div", { ref: floatingRef }),
+      h(TrackingProbe),
+    ),
+  );
+  const initialCommits = commits;
+  const measure = anchorRef.current.getBoundingClientRect.bind(anchorRef.current);
+  let reads = 0;
+  let delta = 0;
+  anchorRef.current.getBoundingClientRect = () => {
+    reads++;
+    const rect = measure();
+    return { ...rect, left: rect.left + delta, right: rect.right + delta };
+  };
+  for (let frame = 0; frame < 5; frame++) await fire(window, "resize");
+  assert.equal(reads, 5);
+  assert.equal(commits, initialCommits);
+  delta = 30;
+  await fire(window, "resize");
+  assert.equal(get("#position").getAttribute("data-x"), "50");
+  assert.equal(commits, initialCommits + 1);
 });

@@ -20,7 +20,7 @@ function statusLabel(status: string): string {
 }
 
 export interface TransactionStatusProps extends Omit<BadgeProps, "children" | "intent"> {
-  /** Exact operation status from the Payhuz Payments contract. */
+  /** Transaction state supplied by the caller. Unrecognized states use neutral styling. */
   status: string;
   /** Optional application-localized visible label. */
   label?: string;
@@ -32,7 +32,7 @@ export function TransactionStatus({
   marker = "dot",
   ...badgeProps
 }: TransactionStatusProps) {
-  const entry = transactionStates[status];
+  const entry = Object.hasOwn(transactionStates, status) ? transactionStates[status] : undefined;
   const known = entry !== undefined;
 
   return (

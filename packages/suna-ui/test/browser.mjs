@@ -52,6 +52,14 @@ for (const [name, browserType] of Object.entries({ chromium, firefox, webkit }))
           await page.getByRole("button", { name: "RSC static" }).waitFor();
           assert.match(await response.text(), /RSC typography/);
           await page.getByRole("separator", { name: "RSC boundary" }).waitFor();
+          const search = page.getByRole("searchbox", { name: "RSC search" });
+          const clear = page.getByRole("button", { name: "Clear RSC search" });
+          await search.waitFor();
+          assert.equal(await search.inputValue(), "Example query");
+          await clear.click();
+          await clear.waitFor({ state: "detached" });
+          assert.equal(await search.inputValue(), "");
+          assert.ok(await search.evaluate((input) => input === input.ownerDocument.activeElement));
         }
         const text = page.locator("#granular-text");
         await text.waitFor();

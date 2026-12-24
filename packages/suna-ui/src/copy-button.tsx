@@ -12,8 +12,8 @@ export async function copyTextToClipboard(
   text: string,
   clipboard: ClipboardWriter | undefined,
 ): Promise<boolean> {
-  if (clipboard === undefined || typeof clipboard.writeText !== "function") return false;
   try {
+    if (clipboard === undefined || typeof clipboard.writeText !== "function") return false;
     await clipboard.writeText(text);
     return true;
   } catch {
@@ -107,10 +107,12 @@ export function CopyButton({
 }: CopyButtonProps) {
   const [snapshot, setSnapshot] = useState<CopyStateSnapshot>(() => ({ value, status: "idle" }));
   const state = snapshot.value === value ? snapshot.status : "idle";
+  if (snapshot.value !== value) setSnapshot({ value, status: "idle" });
 
   async function handleCopy(): Promise<void> {
     if (state === "copying" || disabled) return;
-    setSnapshot({ value, status: "copying" });
+    const pending: CopyStateSnapshot = { value, status: "copying" };
+    setSnapshot(pending);
 
     let clipboard: ClipboardWriter | undefined;
     try {
@@ -120,7 +122,9 @@ export function CopyButton({
     }
 
     const success = await copyTextToClipboard(value, clipboard);
-    setSnapshot({ value, status: success ? "copied" : "failed" });
+    setSnapshot((current) =>
+      current === pending ? { value, status: success ? "copied" : "failed" } : current,
+    );
   }
 
   const announcement =

@@ -68,12 +68,12 @@ export function Harness() {
             </p>
           </ThemeScope>
           <ThemeScope theme="light" brand={null} className="brand-reset-scope">
-            <p className="probe" id="brand-reset-probe">
+            <p className="probe customization-probe" id="brand-reset-probe">
               Brand reset scope probe
             </p>
           </ThemeScope>
           <ThemeScope theme="dark" brand="scoped-brand" className="scoped-brand-scope">
-            <p className="probe" id="scoped-brand-probe">
+            <p className="probe customization-probe" id="scoped-brand-probe">
               Independent scoped brand probe
             </p>
           </ThemeScope>
@@ -81,11 +81,18 @@ export function Harness() {
       </ThemeScope>
       <div id="portal-target" ref={attachPortalTarget} />
       {portalContainer ? (
-        <ThemePortal container={portalContainer} theme="dark">
-          <p id="portal-probe" className="probe suna-theme-transition">
-            Portal theme scope probe
-          </p>
-        </ThemePortal>
+        <>
+          <ThemePortal container={portalContainer} theme="dark">
+            <p id="portal-probe" className="probe suna-theme-transition customization-probe">
+              Portal theme scope probe
+            </p>
+          </ThemePortal>
+          <ThemePortal container={portalContainer} theme="dark" brand={null}>
+            <p id="portal-brand-reset-probe" className="probe customization-probe">
+              Portal brand reset probe
+            </p>
+          </ThemePortal>
+        </>
       ) : null}
       <div aria-hidden="true" style={{ height: "1400px" }} />
       <p id="end-of-page">Scroll preservation fixture end.</p>

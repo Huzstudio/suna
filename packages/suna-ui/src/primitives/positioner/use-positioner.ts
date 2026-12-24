@@ -83,9 +83,9 @@ function rectOf(element: Element): PositionerRect {
   };
 }
 
-function viewportRect(): PositionerRect {
-  const right = window.innerWidth;
-  const bottom = window.innerHeight;
+function viewportRect(view: Window): PositionerRect {
+  const right = view.innerWidth;
+  const bottom = view.innerHeight;
   return { top: 0, right, bottom, left: 0, width: right, height: bottom };
 }
 
@@ -94,14 +94,14 @@ function boundaryElements(boundary?: Element | readonly Element[]): readonly Ele
   return Array.isArray(boundary) ? (boundary as readonly Element[]) : [boundary as Element];
 }
 
-function collisionRect(boundary?: Element | readonly Element[]): PositionerRect {
-  const viewport = viewportRect();
+function collisionRect(view: Window, boundaries: readonly Element[]): PositionerRect {
+  const viewport = viewportRect(view);
   let left = viewport.left;
   let top = viewport.top;
   let right = viewport.right;
   let bottom = viewport.bottom;
 
-  for (const element of boundaryElements(boundary)) {
+  for (const element of boundaries) {
     const rect = rectOf(element);
     left = Math.max(left, rect.left);
     top = Math.max(top, rect.top);
@@ -112,6 +112,20 @@ function collisionRect(boundary?: Element | readonly Element[]): PositionerRect 
   right = Math.max(left, right);
   bottom = Math.max(top, bottom);
   return { left, top, right, bottom, width: right - left, height: bottom - top };
+}
+
+function isSameGeometry(previous: PositionerGeometry | null, next: PositionerGeometry): boolean {
+  return (
+    previous !== null &&
+    previous.x === next.x &&
+    previous.y === next.y &&
+    previous.side === next.side &&
+    previous.placement === next.placement &&
+    previous.availableWidth === next.availableWidth &&
+    previous.availableHeight === next.availableHeight &&
+    previous.arrowX === next.arrowX &&
+    previous.arrowY === next.arrowY
+  );
 }
 
 /** Returns client-only fixed-position geometry while enabled and mounted. */
@@ -136,14 +150,17 @@ export function usePositioner({
 
     const anchor = anchorRef.current;
     const floating = floatingRef.current;
-    if (!anchor || !floating) return;
+    const view = floating?.ownerDocument.defaultView;
+    if (!anchor || !floating || !view) {
+      setGeometry(null);
+      return;
+    }
 
+    const viewport = view.visualViewport;
+    const boundaries = boundaryElements(collisionBoundary);
     let scheduledFrame: number | undefined;
-    let trackingFrame: number | undefined;
-    let active = true;
 
     const update = () => {
-      if (!active) return;
       const currentAnchor = anchorRef.current;
       const currentFloating = floatingRef.current;
       if (!currentAnchor || !currentFloating) {
@@ -153,59 +170,50 @@ export function usePositioner({
 
       const arrow = arrowRef?.current;
       const arrowRect = arrow ? rectOf(arrow) : undefined;
-      setGeometry(
-        calculatePosition({
-          anchor: rectOf(currentAnchor),
-          floating: rectOf(currentFloating),
-          boundary: collisionRect(collisionBoundary),
-          placement,
-          direction,
-          offset,
-          alignmentOffset,
-          collisionPadding,
-          ...(arrowRect ? { arrow: { width: arrowRect.width, height: arrowRect.height } } : {}),
-        }),
-      );
+      const next = calculatePosition({
+        anchor: rectOf(currentAnchor),
+        floating: rectOf(currentFloating),
+        boundary: collisionRect(view, boundaries),
+        placement,
+        direction,
+        offset,
+        alignmentOffset,
+        collisionPadding,
+        ...(arrowRect ? { arrow: { width: arrowRect.width, height: arrowRect.height } } : {}),
+      });
+      setGeometry((previous) => (isSameGeometry(previous, next) ? previous : next));
     };
 
     const scheduleUpdate = () => {
       if (scheduledFrame !== undefined) return;
-      scheduledFrame = window.requestAnimationFrame(() => {
+      scheduledFrame = view.requestAnimationFrame(() => {
         scheduledFrame = undefined;
         update();
+        if (trackAnimationFrame) scheduleUpdate();
       });
     };
 
     scheduleUpdate();
-    window.addEventListener("resize", scheduleUpdate);
-    window.addEventListener("scroll", scheduleUpdate, true);
-    window.visualViewport?.addEventListener("resize", scheduleUpdate);
-    window.visualViewport?.addEventListener("scroll", scheduleUpdate);
+    view.addEventListener("resize", scheduleUpdate);
+    view.addEventListener("scroll", scheduleUpdate, true);
+    viewport?.addEventListener("resize", scheduleUpdate);
+    viewport?.addEventListener("scroll", scheduleUpdate);
 
-    const observer =
-      typeof ResizeObserver === "undefined" ? undefined : new ResizeObserver(scheduleUpdate);
+    // The constructor belongs to the observed document's browser realm.
+    const Observer = (view as Window & Pick<typeof globalThis, "ResizeObserver">).ResizeObserver;
+    const observer = Observer ? new Observer(scheduleUpdate) : undefined;
     observer?.observe(anchor);
     observer?.observe(floating);
     if (arrowRef?.current) observer?.observe(arrowRef.current);
-    for (const boundary of boundaryElements(collisionBoundary)) observer?.observe(boundary);
-
-    if (trackAnimationFrame) {
-      const track = () => {
-        update();
-        trackingFrame = window.requestAnimationFrame(track);
-      };
-      trackingFrame = window.requestAnimationFrame(track);
-    }
+    for (const boundary of boundaries) observer?.observe(boundary);
 
     return () => {
-      active = false;
-      window.removeEventListener("resize", scheduleUpdate);
-      window.removeEventListener("scroll", scheduleUpdate, true);
-      window.visualViewport?.removeEventListener("resize", scheduleUpdate);
-      window.visualViewport?.removeEventListener("scroll", scheduleUpdate);
+      view.removeEventListener("resize", scheduleUpdate);
+      view.removeEventListener("scroll", scheduleUpdate, true);
+      viewport?.removeEventListener("resize", scheduleUpdate);
+      viewport?.removeEventListener("scroll", scheduleUpdate);
       observer?.disconnect();
-      if (scheduledFrame !== undefined) window.cancelAnimationFrame(scheduledFrame);
-      if (trackingFrame !== undefined) window.cancelAnimationFrame(trackingFrame);
+      if (scheduledFrame !== undefined) view.cancelAnimationFrame(scheduledFrame);
     };
   }, [
     anchorRef,

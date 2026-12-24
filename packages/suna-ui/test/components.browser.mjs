@@ -79,11 +79,20 @@ const client = await build({
  import {createRoot} from "react-dom/client";
  import {flushSync} from "react-dom";
  import {ThemeProvider} from "@huzstudio/suna-themes/react";
+ import {Dialog} from "../dist/dialog.js";
+ import {DropdownMenu} from "../dist/dropdown-menu.js";
+ import {Drawer} from "../dist/drawer.js";
  import {interactiveCases} from "./interactive.browser.mjs";
  const mount=document.querySelector("main");
  const root=createRoot(mount);
  globalThis.showCase=(id)=>{
  flushSync(()=>root.render(h(ThemeProvider,{key:id,forcedTheme:document.documentElement.dataset.sunaTheme},interactiveCases[id])));
+ };
+ globalThis.showModalComposition=()=>{
+ const menu=h(DropdownMenu,{label:"File actions",items:[{id:"edit",label:"Edit"}],onSelect:()=>{}});
+ const drawer=h(Drawer,{title:"Nested drawer",defaultOpen:true},menu);
+ flushSync(()=>root.render(h(ThemeProvider,{key:"modal-composition",forcedTheme:document.documentElement.dataset.sunaTheme},
+ h(Dialog,{title:"Composition",defaultOpen:true},drawer))));
  };`,
     resolveDir: fileURLToPath(new URL(".", import.meta.url)),
   },
@@ -112,6 +121,13 @@ async function exercise(page, id) {
   if (["date-picker", "date-range-picker"].includes(id))
     await page.getByRole("grid").first().waitFor();
   if (["combobox", "command"].includes(id)) await page.getByRole("option").first().waitFor();
+  if (id === "combobox") {
+    assert.equal(
+      await page.getByRole("listbox").evaluate((node) => window.getComputedStyle(node).zIndex),
+      "40",
+      "Combobox listbox uses the dropdown stacking token",
+    );
+  }
   const target = id === "balance-display" ? "statistic" : id;
   const element = page.locator(`[data-suna-component="${target}"]`).first();
   await element.waitFor({ state: "visible" });
@@ -200,6 +216,26 @@ async function mountedCases(browser, engine, theme) {
         });
       }
     }
+    await page.evaluate(() => globalThis.showModalComposition());
+    const outer = page.getByRole("dialog", { name: "Composition" });
+    const inner = page.getByRole("dialog", { name: "Nested drawer" });
+    await inner.getByRole("button", { name: "File actions" }).click();
+    const edit = inner.getByRole("menuitem", { name: "Edit" });
+    await edit.waitFor();
+    await page.waitForFunction(() => document.activeElement?.getAttribute("role") === "menuitem");
+    await edit.click();
+    await edit.waitFor({ state: "hidden" });
+    assert(
+      await inner
+        .getByRole("button", { name: "File actions" })
+        .evaluate((node) => node === document.activeElement),
+    );
+    await page.keyboard.press("Escape");
+    await inner.waitFor({ state: "hidden" });
+    await outer.waitFor();
+    await page.keyboard.press("Escape");
+    await outer.waitFor({ state: "hidden" });
+    assert.deepEqual(errors, [], "nested modal composition browser errors");
     return rows;
   } finally {
     await page.close();

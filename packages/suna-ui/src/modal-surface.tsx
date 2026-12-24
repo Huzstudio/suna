@@ -1,7 +1,6 @@
 "use client";
 
 import {
-  createContext,
   useContext,
   useId,
   useLayoutEffect,
@@ -10,7 +9,7 @@ import {
   type ReactNode,
   type RefObject,
 } from "react";
-import { Portal } from "./primitives/portal/index.js";
+import { Portal, PortalContainerContext } from "./primitives/portal/index.js";
 import { DismissableLayer } from "./primitives/dismissable-layer/index.js";
 import { acquireScrollLock } from "./primitives/scroll-lock/index.js";
 
@@ -36,8 +35,6 @@ interface SurfaceProps extends ModalProps {
   actions?: (close: () => void) => ReactNode;
 }
 
-const ModalParent = createContext(false);
-
 function outside(dialog: HTMLDialogElement, x: number, y: number) {
   const { top, bottom, left, right } = dialog.getBoundingClientRect();
   return x < left || x > right || y < top || y > bottom;
@@ -59,6 +56,7 @@ function NativeSurface({
   close,
 }: SurfaceProps & { close: () => void }) {
   const element = useRef<HTMLDialogElement>(null);
+  const [portalContainer, setPortalContainer] = useState<HTMLDivElement | null>(null);
   const backdrop = useRef(false);
   const titleId = useId();
   const descriptionId = useId();
@@ -72,8 +70,6 @@ function NativeSurface({
     dialog.removeAttribute("open");
     dialog.showModal();
     const release = acquireScrollLock(dialog.ownerDocument);
-    const focusTarget = initialFocusRef?.current;
-    if (focusTarget && dialog.contains(focusTarget)) focusTarget.focus({ preventScroll: true });
     return () => {
       try {
         if (dialog.open) dialog.close();
@@ -81,6 +77,11 @@ function NativeSurface({
         release();
       }
     };
+  }, []);
+  useLayoutEffect(() => {
+    const dialog = element.current;
+    const focusTarget = initialFocusRef?.current;
+    if (focusTarget && dialog?.contains(focusTarget)) focusTarget.focus({ preventScroll: true });
   }, [initialFocusRef]);
 
   function cancel() {
@@ -132,25 +133,27 @@ function NativeSurface({
           if (dismiss) cancel();
         }}
       >
-        <header data-slot="header">
-          <h2 id={titleId}>{title}</h2>
-          {!alert && (
-            <button type="button" data-slot="close" aria-label={closeLabel} onClick={cancel}>
-              <span aria-hidden="true">×</span>
-            </button>
+        <PortalContainerContext value={portalContainer}>
+          <header data-slot="header">
+            <h2 id={titleId}>{title}</h2>
+            {!alert && (
+              <button type="button" data-slot="close" aria-label={closeLabel} onClick={cancel}>
+                <span aria-hidden="true">×</span>
+              </button>
+            )}
+          </header>
+          <div data-slot="body" ref={setPortalContainer}>
+            {hasDescription && (
+              <div id={descriptionId} data-slot="description">
+                {description}
+              </div>
+            )}
+            {children}
+          </div>
+          {(actions || footer != null) && (
+            <footer data-slot="footer">{actions ? actions(close) : footer}</footer>
           )}
-        </header>
-        <div data-slot="body">
-          {hasDescription && (
-            <div id={descriptionId} data-slot="description">
-              {description}
-            </div>
-          )}
-          <ModalParent.Provider value={true}>{children}</ModalParent.Provider>
-        </div>
-        {(actions || footer != null) && (
-          <footer data-slot="footer">{actions ? actions(close) : footer}</footer>
-        )}
+        </PortalContainerContext>
       </dialog>
     </DismissableLayer>
   );
@@ -158,7 +161,7 @@ function NativeSurface({
 
 export function ModalSurface(props: SurfaceProps) {
   const [local, setLocal] = useState(props.defaultOpen ?? false);
-  const nested = useContext(ModalParent);
+  const nested = useContext(PortalContainerContext) !== undefined;
   if (!(props.open ?? local)) return null;
   function close() {
     if (props.open === undefined) setLocal(false);
