@@ -94,6 +94,16 @@ function Entry({
             setExpanded(true);
           } else focus.onKeyDown(event);
         }}
+        onPointerMove={(event) => {
+          const row = event.currentTarget;
+          if (
+            event.pointerType === "mouse" &&
+            !row.disabled &&
+            row.ownerDocument.activeElement !== row
+          ) {
+            row.focus({ preventScroll: true });
+          }
+        }}
         onClick={() => {
           if (children) {
             setExpanded(true);
@@ -190,6 +200,7 @@ function MenuPanel(panel: PanelProps) {
     floatingRef: surface,
     placement: panel.nested ? (dir === "rtl" ? "left-start" : "right-start") : "bottom-start",
     direction: dir,
+    offset: coords ? 0 : 4,
     collisionPadding: 4,
   });
   useEffect(() => {
@@ -269,6 +280,10 @@ export function MenuTrigger(props: MenuProps & { variant: PanelProps["variant"] 
         ref={anchor}
         dir={props.dir}
         aria-label={props.label}
+        data-suna-menu-trigger={props.variant}
+        data-menu-text-trigger={
+          props.trigger == null || typeof props.trigger === "string" || undefined
+        }
         aria-haspopup="menu"
         aria-expanded={open}
         aria-controls={open ? menuId : undefined}
