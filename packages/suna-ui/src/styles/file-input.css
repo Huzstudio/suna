@@ -4,79 +4,64 @@
     display: block;
     min-inline-size: 0;
     inline-size: 100%;
-    font: var(--suna-semantic-typography-body-md);
-    letter-spacing: var(--suna-theme-typography-body-md-letter-spacing);
-    color: light-dark(
-      var(--suna-semantic-color-light-foreground-primary),
-      var(--suna-semantic-color-dark-foreground-primary)
-    );
+    padding: var(--suna-semantic-spacing-space-2xs-px);
+    border: var(--suna-component-border-input-border-default-width-px) solid
+      var(--suna-color-border-interactive);
+    border-radius: var(--suna-component-radius-radius-component-input-md-px);
+    background-color: var(--suna-color-surface-default);
+    color: var(--suna-color-foreground-secondary);
+    font: var(--suna-semantic-typography-body-sm);
+    letter-spacing: var(--suna-theme-typography-body-sm-letter-spacing);
   }
 
   :where([data-suna-component="file-input"])::file-selector-button {
     min-block-size: var(--suna-primitive-sizing-size-11-px);
-    margin-inline: 0 var(--suna-semantic-spacing-space-xs-px);
+    max-inline-size: 100%;
+    margin-inline: 0 var(--suna-semantic-spacing-space-sm-px);
     padding-inline: var(--suna-semantic-spacing-space-sm-px);
+    border: var(--suna-component-border-input-border-default-width-px) solid
+      var(--suna-color-border-hover);
+    border-radius: var(--suna-component-radius-radius-component-input-sm-px);
+    background-color: var(--suna-color-surface-hover);
+    color: var(--suna-color-foreground-primary);
     font: var(--suna-semantic-typography-label-md);
     letter-spacing: var(--suna-theme-typography-label-md-letter-spacing);
-    color: inherit;
-    background-color: light-dark(
-      var(--suna-semantic-color-light-surface-default),
-      var(--suna-semantic-color-dark-surface-default)
-    );
-    border: var(--suna-primitive-border-di-er-bile-enler-file-upload-width-px) solid
-      light-dark(
-        var(--suna-semantic-color-light-border-interactive),
-        var(--suna-semantic-color-dark-border-interactive)
-      );
-    border-radius: var(--suna-component-radius-radius-component-file-upload-px);
   }
 
-  :where([data-suna-component="file-input"]:not(:disabled))::file-selector-button:hover {
-    background-color: light-dark(
-      var(--suna-semantic-color-light-surface-hover),
-      var(--suna-semantic-color-dark-surface-hover)
-    );
-  }
-
-  :where(
-    [data-suna-component="file-input"][aria-invalid]:not([aria-invalid="false"])
-  )::file-selector-button {
-    border-color: light-dark(
-      var(--suna-semantic-color-light-status-error-foreground),
-      var(--suna-semantic-color-dark-status-error-foreground)
-    );
-  }
-
-  :where([data-suna-component="file-input"]:disabled) {
-    color: light-dark(
-      var(--suna-semantic-color-light-foreground-disabled),
-      var(--suna-semantic-color-dark-foreground-disabled)
-    );
-  }
-
-  :where([data-suna-component="file-input"]:disabled)::file-selector-button {
-    background-color: light-dark(
-      var(--suna-semantic-color-light-surface-disabled),
-      var(--suna-semantic-color-dark-surface-disabled)
-    );
-    border-color: light-dark(
-      var(--suna-semantic-color-light-border-disabled),
-      var(--suna-semantic-color-dark-border-disabled)
-    );
+  @media (hover: hover) {
+    :where([data-suna-component="file-input"]:not(:disabled))::file-selector-button:hover {
+      background-color: var(--suna-color-surface-pressed);
+      cursor: pointer;
+    }
   }
 
   :where([data-suna-component="file-input"]:focus-visible) {
+    border-color: var(--suna-color-foreground-secondary);
     outline: var(--suna-primitive-shadow-shadow-focus-width-de-er) solid
-      light-dark(
-        var(--suna-semantic-color-light-border-interactive),
-        var(--suna-semantic-color-dark-border-interactive)
-      );
+      var(--suna-color-border-interactive);
     outline-offset: 0;
+  }
+
+  :where([data-suna-component="file-input"][aria-invalid]:not([aria-invalid="false"])) {
+    border-color: var(--suna-color-status-error-foreground);
+  }
+
+  :where([data-suna-component="file-input"]:disabled),
+  :where([data-suna-component="file-input"]:disabled)::file-selector-button {
+    background-color: var(--suna-color-surface-disabled);
+    border-color: var(--suna-color-border-disabled);
+    color: var(--suna-color-foreground-disabled);
   }
 
   @media (forced-colors: active) {
     :where([data-suna-component="file-input"]:focus-visible) {
       outline-color: Highlight;
+    }
+
+    :where([data-suna-component="file-input"]:disabled),
+    :where([data-suna-component="file-input"]:disabled)::file-selector-button {
+      border-color: GrayText;
+      color: GrayText;
     }
   }
 }
