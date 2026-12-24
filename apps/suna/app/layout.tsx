@@ -8,6 +8,7 @@ import { DocsTheme, Shell } from "./shell";
 
 export const metadata: Metadata = {
   title: { default: "Suna Design System", template: "%s · Suna Design System" },
+  icons: { icon: { url: "/brand/suna-symbol.svg", type: "image/svg+xml", sizes: "32x32" } },
   description:
     "Explore Suna design foundations and 90 accessible React components with live examples.",
 };

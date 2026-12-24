@@ -1,41 +1,134 @@
-# Suna Design System
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./apps/suna/public/brand/suna-horizontal.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./apps/suna/public/brand/suna-symbol.svg" />
+    <img src="./apps/suna/public/brand/suna-symbol.svg" alt="Suna logo" width="144" />
+  </picture>
+</p>
 
-Suna is Huz Studio’s React design system. It includes 90 components, design tokens, light and dark themes, and SVG icons. The documentation app provides searchable guides and live examples.
+<h1 align="center">Suna Design System</h1>
 
-| Package | Responsibility |
-| --- | --- |
-| [`@huzstudio/suna-tokens`](packages/suna-tokens) | Canonical tokens, CSS variables, TypeScript and Figma handoff |
-| [`@huzstudio/suna-themes`](packages/suna-themes) | Themes, React and SSR adapters, fonts and theme compiler |
-| [`@huzstudio/suna-icons`](packages/suna-icons) | React SVG icons |
-| [`@huzstudio/suna-ui`](packages/suna-ui) | React components and component styles |
+<p align="center">
+  React components, design tokens, themes, and icons for building consistent product interfaces.
+</p>
 
-## Develop locally
+<p align="center">
+  An open-source project by <a href="https://github.com/Huzstudio">Huz Studio</a>.
+</p>
 
-Use Node.js 24.24.0 and pnpm 10.32.1.
+<p align="center">
+  <a href="https://github.com/Huzstudio/suna/actions/workflows/ci.yml"><img src="https://github.com/Huzstudio/suna/actions/workflows/ci.yml/badge.svg" alt="Suna CI status" /></a>
+  <a href="./LICENSE"><img src="https://img.shields.io/badge/License-Apache%202.0-blue" alt="Apache 2.0 license" /></a>
+</p>
+
+<p align="center">
+  <a href="#quick-start">Quick start</a> ·
+  <a href="#packages">Packages</a> ·
+  <a href="#documentation">Documentation</a> ·
+  <a href="#development">Development</a> ·
+  <a href="https://github.com/Huzstudio/suna/issues">Issues</a>
+</p>
+
+## Overview
+
+Suna is a modular design system for React 19 applications. Its 90 components cover typography, layout, forms, navigation, overlays, feedback, data display, and financial interfaces. The documentation app includes a searchable component catalog, live examples, and installation and architecture guides.
+
+- **Shared foundations.** A canonical Design Tokens Community Group (DTCG) source generates CSS variables, TypeScript exports, resolved JSON, and data for Figma handoff.
+- **Theme support.** Light, dark, and system preferences, scoped themes, and server-rendering helpers are available through the theme package.
+- **Component-level imports.** Load the complete stylesheet or import CSS for individual components.
+- **Keyboard and screen-reader behavior.** Components use native controls where applicable. Automated checks cover keyboard interactions, semantic markup, and browser behavior.
+
+## Packages
+
+| Package                                            | What it provides                                                                                                              |
+| -------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| [`@huzstudio/suna-tokens`](./packages/suna-tokens) | Design tokens for color, typography, spacing, motion, and other foundations. Includes CSS, TypeScript, and DTCG JSON exports. |
+| [`@huzstudio/suna-themes`](./packages/suna-themes) | Semantic theme styles, the React theme provider, SSR helpers, bundled fonts, and a theme compiler.                            |
+| [`@huzstudio/suna-icons`](./packages/suna-icons)   | Typed SVG icon components with named React exports.                                                                           |
+| [`@huzstudio/suna-ui`](./packages/suna-ui)         | The React component library, TypeScript declarations, and aggregate and component-level styles.                               |
+
+The UI package uses Themes, which maps Tokens to semantic roles such as text, surface, and border. Icons can be installed independently in a React application.
+
+## Quick start
+
+### Run Suna from source
+
+Use Node.js **24.24.0**, pnpm **10.32.1**, and Python 3.12 or newer for icon generation and verification.
 
 ```sh
+git clone https://github.com/Huzstudio/suna.git
+cd suna
 pnpm install --frozen-lockfile
 pnpm build
 pnpm --filter @huzstudio/suna dev
 ```
 
-## Use in an application
+Open [localhost:3000](http://localhost:3000) to explore the documentation, foundations, and component examples.
 
-Once the packages are published, install the packages your application uses. Import token and theme styles before component styles.
+### Use Suna in a React application
+
+The first npm release is pending [release verification](./docs/RELEASE.md). Once the packages are published, install the packages your application uses.
 
 ```sh
 pnpm add @huzstudio/suna-tokens @huzstudio/suna-themes @huzstudio/suna-ui
 ```
 
+Load the styles once in your application entry point or root layout.
+
 ```tsx
 import "@huzstudio/suna-tokens/tokens.css";
 import "@huzstudio/suna-themes/theme.css";
 import "@huzstudio/suna-ui/styles.css";
-import { Button } from "@huzstudio/suna-ui";
+```
 
-export function SaveButton() {
-  return <Button>Save</Button>;
+Set `data-theme="light"` or `data-theme="dark"` on the document root for a fixed theme. For user-selectable themes or overlays that render in a portal, wrap the application in [`ThemeProvider`](./packages/suna-themes#react).
+
+```tsx
+import { Button, Field, Input } from "@huzstudio/suna-ui";
+
+export function NameForm() {
+  return (
+    <form>
+      <Field label="Name">
+        <Input name="name" autoComplete="name" required />
+      </Field>
+      <Button type="submit">Continue</Button>
+    </form>
+  );
 }
 ```
 
-Suna is licensed under [Apache-2.0](LICENSE). Vendored [icons](packages/suna-icons/licenses) and [fonts](packages/suna-themes/LICENSES) include their upstream licenses and notices.
+For an individual component, import its JavaScript and CSS subpaths. Keep the shared token and theme styles loaded.
+
+```tsx
+import { Button } from "@huzstudio/suna-ui/button";
+import "@huzstudio/suna-ui/button.css";
+```
+
+## Documentation
+
+- [Documentation app](./apps/suna) contains the guides and live examples.
+- [Component catalog](./apps/suna/app/catalog.json) lists the components shown in the docs.
+- [Component specifications](./packages/suna-ui/specifications) explain component behavior, variants, accessibility, and composition.
+- [Release criteria](./docs/RELEASE.md) tracks package verification and the checks required before npm publication.
+
+## Development
+
+Run the following from the repository root after installing workspace dependencies.
+
+```sh
+pnpm build
+pnpm lint
+pnpm typecheck
+pnpm test:unit
+pnpm test:docs
+pnpm spec:verify
+```
+
+To test the packed packages in Next.js and Vite, install Playwright's Chromium, Firefox, and WebKit browsers and run `pnpm suna:compatibility` after the workspace build. The [CI workflow](./.github/workflows/ci.yml) checks the lockfile, build, package contracts, protected specifications, tests, and package archives.
+
+When reporting a component issue, include the component name, theme, browser, and a minimal reproduction. For a contribution, keep the change focused and update the relevant examples and tests.
+
+## License
+
+Suna is licensed under [Apache-2.0](./LICENSE). Vendored [icons](./packages/suna-icons/licenses) and [fonts](./packages/suna-themes/LICENSES) carry their upstream licenses and notices.
