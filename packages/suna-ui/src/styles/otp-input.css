@@ -107,15 +107,10 @@
 
   :where([data-suna-component="otp-input"]:has(> [data-suna-component="input"] > input:focus))
     [data-suna-part="cell"][data-active] {
-    border-color: var(--suna-color-border-focus);
-  }
-
-  :where(
-    [data-suna-component="otp-input"]:has(> [data-suna-component="input"] > input:focus-visible)
-  ) {
+    border-color: var(--suna-color-foreground-secondary);
     outline: var(--suna-primitive-shadow-shadow-focus-width-de-er) solid
-      var(--suna-color-border-focus);
-    outline-offset: var(--suna-primitive-shadow-shadow-focus-offset-de-er);
+      var(--suna-color-border-interactive);
+    outline-offset: 0;
   }
 
   :where([data-suna-component="otp-input"]:has(> [data-suna-component="input"] > input:invalid))
@@ -154,9 +149,8 @@
       border-color: FieldText;
     }
 
-    :where(
-      [data-suna-component="otp-input"]:has(> [data-suna-component="input"] > input:focus-visible)
-    ) {
+    :where([data-suna-component="otp-input"]:has(> [data-suna-component="input"] > input:focus))
+      [data-suna-part="cell"][data-active] {
       outline-color: Highlight;
     }
 
