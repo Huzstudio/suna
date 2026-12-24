@@ -5,7 +5,7 @@
     inline-size: 100%;
     min-inline-size: 0;
     min-block-size: var(--_suna-select-height);
-    padding-inline-start: var(--suna-semantic-spacing-space-sm-px);
+    padding-inline: var(--suna-semantic-spacing-space-sm-px);
     font: var(--suna-semantic-typography-body-md);
     letter-spacing: var(--suna-theme-typography-body-md-letter-spacing);
     color: light-dark(
@@ -18,8 +18,8 @@
     );
     border: var(--suna-primitive-border-di-er-bile-enler-select-width-px) solid
       light-dark(
-        var(--suna-semantic-color-light-border-interactive),
-        var(--suna-semantic-color-dark-border-interactive)
+        var(--suna-semantic-color-light-border-subtle),
+        var(--suna-semantic-color-dark-border-subtle)
       );
     border-radius: var(--suna-component-radius-radius-component-select-px);
   }
@@ -79,9 +79,95 @@
   :where([data-suna-component="select"]:focus-visible) {
     outline: var(--suna-primitive-shadow-shadow-focus-width-de-er) solid
       light-dark(
-        var(--suna-semantic-color-light-border-focus),
-        var(--suna-semantic-color-dark-border-focus)
+        var(--suna-semantic-color-light-border-interactive),
+        var(--suna-semantic-color-dark-border-interactive)
       );
-    outline-offset: var(--suna-primitive-shadow-shadow-focus-offset-de-er);
+    outline-offset: 0;
+  }
+
+  @media (forced-colors: active) {
+    :where([data-suna-component="select"]:focus-visible) {
+      outline-color: Highlight;
+    }
+  }
+
+  @supports (appearance: base-select) and selector(::picker(select)) {
+    :where([data-suna-component="select"]),
+    :where([data-suna-component="select"])::picker(select) {
+      appearance: base-select;
+    }
+
+    :where([data-suna-component="select"]) {
+      align-items: center;
+      gap: var(--suna-semantic-spacing-space-xs-px);
+      cursor: pointer;
+    }
+
+    :where([data-suna-component="select"]:disabled) {
+      cursor: default;
+    }
+
+    :where([data-suna-component="select"])::picker-icon {
+      content: "";
+      box-sizing: border-box;
+      inline-size: 8px;
+      block-size: 8px;
+      margin-inline: auto 4px;
+      border-right: 2px solid var(--suna-color-foreground-secondary);
+      border-bottom: 2px solid var(--suna-color-foreground-secondary);
+      transform: translateY(-2px) rotate(45deg);
+    }
+
+    :where([data-suna-component="select"])::picker(select) {
+      box-sizing: border-box;
+      margin-block: var(--suna-semantic-spacing-space-2xs-px);
+      padding: var(--suna-semantic-spacing-space-2xs-px);
+      inline-size: anchor-size(width);
+      background-color: var(--suna-color-surface-default);
+      border: 1px solid var(--suna-color-border-subtle);
+      border-radius: var(--suna-component-radius-radius-component-select-px);
+    }
+
+    :where([data-suna-component="select"] > option) {
+      position: relative;
+      box-sizing: border-box;
+      display: flex;
+      align-items: center;
+      font: inherit;
+      min-block-size: var(--suna-primitive-sizing-size-8-px);
+      padding-block: var(--suna-semantic-spacing-space-2xs-px);
+      padding-inline: var(--suna-primitive-sizing-size-8-px)
+        var(--suna-semantic-spacing-space-xs-px);
+      border-radius: var(--suna-component-radius-radius-component-input-sm-px);
+      overflow-wrap: anywhere;
+      cursor: pointer;
+    }
+
+    :where([data-suna-component="select"] > option[value=""]:disabled:first-child) {
+      display: none;
+    }
+
+    :where([data-suna-component="select"] > option:disabled) {
+      color: var(--suna-color-foreground-disabled);
+      cursor: default;
+    }
+
+    :where([data-suna-component="select"] > option)::checkmark {
+      position: absolute;
+      inset-inline-start: var(--suna-semantic-spacing-space-xs-px);
+    }
+
+    :where([data-suna-component="select"] > option:is(:hover, :focus-visible):not(:disabled)) {
+      outline: none;
+      background-color: var(--suna-color-brand-primary);
+      color: var(--suna-color-foreground-on-brand);
+    }
+
+    @media (forced-colors: active) {
+      :where([data-suna-component="select"] > option:is(:hover, :focus-visible):not(:disabled)) {
+        outline: 1px solid Highlight;
+        outline-offset: -1px;
+      }
+    }
   }
 }
