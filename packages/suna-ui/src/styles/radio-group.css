@@ -10,7 +10,7 @@
   :where([data-suna-component="radio-group"] > [data-slot="legend"]) {
     box-sizing: border-box;
     max-inline-size: 100%;
-    margin-block-end: var(--suna-semantic-spacing-space-xs-px);
+    margin-block-end: var(--suna-semantic-spacing-space-2xs-px);
     padding: 0;
     font: var(--suna-semantic-typography-label-md);
     letter-spacing: var(--suna-theme-typography-label-md-letter-spacing);
@@ -24,7 +24,7 @@
   :where([data-suna-component="radio-group"] > [data-slot="options"]) {
     display: flex;
     flex-direction: column;
-    gap: var(--suna-semantic-spacing-space-md-px);
+    column-gap: var(--suna-semantic-spacing-space-md-px);
     min-inline-size: 0;
   }
 
