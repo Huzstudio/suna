@@ -1,5 +1,8 @@
 @layer suna.components {
   :where([data-suna-component="dropdown-menu"]) {
-    min-inline-size: min(100vw, var(--suna-component-sizing-dropdown-menu-min-width-value));
+    min-inline-size: min(
+      calc(100vw - 16px),
+      var(--suna-component-sizing-dropdown-menu-min-width-value)
+    );
   }
 }

@@ -107,8 +107,8 @@
     position: fixed;
     z-index: var(--suna-semantic-z-index-layer-dropdown-value-or-alias);
     box-sizing: border-box;
-    min-inline-size: var(--suna-component-sizing-dropdown-min-width-value);
-    max-inline-size: min(var(--suna-component-sizing-dropdown-max-width-value), 100vw);
+    min-inline-size: min(calc(100vw - 16px), var(--suna-component-sizing-dropdown-min-width-value));
+    max-inline-size: min(var(--suna-component-sizing-dropdown-max-width-value), calc(100vw - 16px));
     max-block-size: min(
       var(--suna-component-sizing-dropdown-max-height-value),
       var(--suna-combobox-available-height, var(--suna-component-sizing-dropdown-max-height-value))
