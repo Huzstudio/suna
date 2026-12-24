@@ -129,4 +129,17 @@
       var(--suna-semantic-color-dark-status-error-foreground)
     );
   }
+
+  :where([data-suna-component="avatar"] > [data-slot="status"][data-has-icon]) {
+    display: grid;
+    place-items: center;
+    inline-size: calc(var(--avatar-status-size) + 0.25rem);
+    block-size: calc(var(--avatar-status-size) + 0.25rem);
+    color: var(--suna-color-surface-default);
+  }
+
+  :where([data-suna-component="avatar"] > [data-slot="status"] > svg) {
+    inline-size: 100%;
+    block-size: 100%;
+  }
 }
