@@ -142,6 +142,7 @@
   }
 
   :where([data-suna-component="timeline"] [data-slot="status"]) {
+    margin-inline-start: var(--suna-semantic-spacing-space-xs-px);
     color: light-dark(
       var(--suna-semantic-color-light-foreground-secondary),
       var(--suna-semantic-color-dark-foreground-secondary)
