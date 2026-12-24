@@ -61,7 +61,10 @@ def canonical(raw, files, manifest):
             info.size = len(data)
             info.mode = mode
             target.addfile(info, io.BytesIO(data))
-    return gzip.compress(output.getvalue(), compresslevel=9, mtime=0)
+    compressed = io.BytesIO()
+    with gzip.GzipFile(fileobj=compressed, mode="wb", compresslevel=9, mtime=0) as archive:
+        archive.write(output.getvalue())
+    return compressed.getvalue()
 
 
 def pack(root, name, destination):
