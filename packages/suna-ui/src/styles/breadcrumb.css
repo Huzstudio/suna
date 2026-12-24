@@ -40,8 +40,13 @@
     transform: rotate(45deg);
   }
 
-  :where([data-suna-component="breadcrumb"] [data-chevron]:dir(rtl))::before {
+  :where([data-suna-component="breadcrumb"] [data-chevron]:dir(rtl))::before,
+  :where([data-suna-component="breadcrumb"][dir="rtl"]) [data-chevron]::before {
     transform: rotate(-135deg);
+  }
+
+  :where([data-suna-component="breadcrumb"][dir="ltr"]) [data-chevron]::before {
+    transform: rotate(45deg);
   }
 
   :where([data-suna-component="breadcrumb"] [data-slot="current"]) {
