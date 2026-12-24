@@ -131,7 +131,12 @@ export {
   type BreadcrumbProps,
   Breadcrumb,
 } from "./breadcrumb.js";
-export { type PaginationSize, type PaginationProps, Pagination } from "./pagination.js";
+export {
+  type PaginationSize,
+  type PaginationVariant,
+  type PaginationProps,
+  Pagination,
+} from "./pagination.js";
 export { type SidebarItem, type SidebarGroup, type SidebarProps, Sidebar } from "./sidebar.js";
 export {
   type NavigationMenuItem,

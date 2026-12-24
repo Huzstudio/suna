@@ -31,6 +31,7 @@
     flex: 0 1 auto;
     flex-wrap: wrap;
     align-items: center;
+    justify-content: center;
     gap: var(--suna-primitive-spacing-pagination-gap-px);
     min-inline-size: 0;
     margin: 0;
@@ -63,23 +64,12 @@
     min-block-size: var(--_suna-pagination-item-size);
     min-inline-size: var(--_suna-pagination-item-size);
     padding-inline: var(--suna-semantic-spacing-space-2xs-px);
-    border: var(--suna-primitive-border-pagination-item-width-px) solid
-      light-dark(
-        var(--suna-semantic-color-light-border-default),
-        var(--suna-semantic-color-dark-border-default)
-      );
+    border: var(--suna-primitive-border-pagination-item-width-px) solid transparent;
     border-radius: var(--suna-component-radius-radius-component-pagination-item-px);
     color: inherit;
     text-align: center;
     text-decoration: none;
     overflow-wrap: anywhere;
-  }
-
-  :where(
-    [data-suna-component="pagination"] [data-slot="page"],
-    [data-suna-component="pagination"] [data-slot="current-page"]
-  ) {
-    min-inline-size: var(--_suna-pagination-item-size);
   }
 
   :where([data-suna-component="pagination"]) a[data-slot] {
@@ -90,14 +80,51 @@
   }
 
   :where([data-suna-component="pagination"] [data-slot="current-page"]) {
-    background-color: light-dark(
-      var(--suna-semantic-color-light-surface-selected),
-      var(--suna-semantic-color-dark-surface-selected)
-    );
-    border-color: light-dark(
-      var(--suna-semantic-color-light-border-focus),
-      var(--suna-semantic-color-dark-border-focus)
-    );
+    background-color: var(--suna-color-surface-default);
+    border-color: var(--suna-color-border-default);
+  }
+
+  :where([data-suna-component="pagination"] :is([data-slot="previous"], [data-slot="next"])) {
+    gap: var(--suna-semantic-spacing-space-xs-px);
+    padding-inline: var(--suna-semantic-spacing-space-sm-px);
+  }
+
+  :where([data-suna-component="pagination"] [data-slot="previous"])::before,
+  :where([data-suna-component="pagination"] [data-slot="next"])::after {
+    content: "";
+    box-sizing: border-box;
+    inline-size: 0.45em;
+    block-size: 0.45em;
+    flex: none;
+    border-top: 1.5px solid currentColor;
+    border-right: 1.5px solid currentColor;
+    transform: rotate(var(--_suna-pagination-chevron));
+  }
+
+  :where([data-suna-component="pagination"] [data-slot="previous"]) {
+    --_suna-pagination-chevron: -135deg;
+  }
+
+  :where([data-suna-component="pagination"] [data-slot="next"]) {
+    --_suna-pagination-chevron: 45deg;
+  }
+
+  :where([data-suna-component="pagination"] [data-slot="previous"]:dir(rtl)),
+  :where([data-suna-component="pagination"][dir="rtl"]) [data-slot="previous"] {
+    --_suna-pagination-chevron: 45deg;
+  }
+
+  :where([data-suna-component="pagination"] [data-slot="next"]:dir(rtl)),
+  :where([data-suna-component="pagination"][dir="rtl"]) [data-slot="next"] {
+    --_suna-pagination-chevron: -135deg;
+  }
+
+  :where([data-suna-component="pagination"][dir="ltr"]) [data-slot="previous"] {
+    --_suna-pagination-chevron: -135deg;
+  }
+
+  :where([data-suna-component="pagination"][dir="ltr"]) [data-slot="next"] {
+    --_suna-pagination-chevron: 45deg;
   }
 
   @media (hover: hover) and (pointer: fine) {
