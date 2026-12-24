@@ -71,6 +71,7 @@ function TooltipContent({
     floatingRef,
     placement,
     direction,
+    offset: 8,
     collisionPadding: 8,
   });
 
