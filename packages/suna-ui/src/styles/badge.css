@@ -7,7 +7,7 @@
     min-block-size: var(--suna-primitive-sizing-badge-height-md);
     padding-inline: var(--suna-primitive-sizing-badge-padding-x-md);
     border: var(--suna-primitive-border-di-er-bile-enler-badge-width-px) solid var(--badge-border);
-    border-radius: var(--suna-component-radius-radius-component-badge-default-px);
+    border-radius: var(--suna-component-radius-radius-component-badge-pill-px);
     color: var(--badge-foreground);
     background-color: var(--badge-background);
     font: var(--suna-semantic-typography-label-sm);
@@ -139,5 +139,23 @@
   :where([data-suna-component="badge"] > [data-slot="icon"] > svg) {
     inline-size: 100%;
     block-size: 100%;
+  }
+
+  :where([data-suna-component="badge"]:not([data-variant])) {
+    --badge-border: transparent;
+  }
+
+  :where([data-suna-component="badge"][data-variant="solid"]) {
+    --badge-background: var(--suna-color-foreground-primary);
+    --badge-foreground: var(--suna-color-surface-default);
+    --badge-border: transparent;
+  }
+
+  :where([data-suna-component="badge"]:is([data-variant="outline"], [data-variant="ghost"])) {
+    --badge-background: transparent;
+  }
+
+  :where([data-suna-component="badge"][data-variant="ghost"]) {
+    --badge-border: transparent;
   }
 }

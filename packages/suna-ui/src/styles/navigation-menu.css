@@ -1,41 +1,167 @@
 @layer suna.components {
-  :where([data-suna-component="navigation-menu"]) ul {
+  :where([data-suna-component="navigation-menu"]) {
+    --_navigation-radius: var(--suna-component-radius-radius-component-select-px);
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    color: var(--suna-color-foreground-primary);
+  }
+
+  :where([data-suna-component="navigation-menu"] ul) {
     list-style: none;
     margin: 0;
     padding: 0;
   }
-  :where([data-suna-component="navigation-menu"]) > ul {
+
+  :where([data-suna-component="navigation-menu"] > [data-slot="navigation-list"]) {
     display: flex;
-    overflow-x: auto;
-  }
-  :where([data-suna-component="navigation-menu"]) li {
-    display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    min-block-size: var(--suna-component-sizing-navigation-item-height-desktop);
-    padding-inline: var(--suna-primitive-spacing-stack-xs-px);
+    gap: var(--suna-semantic-spacing-space-2xs-px);
   }
-  :where([data-suna-component="navigation-menu"]) :is(button, a) {
-    font: var(--suna-semantic-typography-label-md);
-    white-space: nowrap;
+
+  :where([data-suna-component="navigation-menu"] [data-slot="navigation-item"]) {
+    display: inline-flex;
+    align-items: stretch;
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    border-radius: var(--_navigation-radius);
   }
-  :where([data-suna-component="navigation-menu"]) button {
-    min-inline-size: var(--suna-component-sizing-navigation-item-height-desktop);
-    min-block-size: var(--suna-component-sizing-navigation-item-height-desktop);
-    color: inherit;
-    background: transparent;
-    border: none;
-  }
-  :where([data-suna-component="navigation-menu"]) [aria-current] {
-    text-decoration: underline;
-  }
-  :where([data-suna-component="navigation-menu"]) li ul {
-    width: max-content;
-    max-width: 100vw;
-    max-height: 100dvh;
-    overflow: auto;
-    background: light-dark(
-      var(--suna-semantic-color-light-surface-default),
-      var(--suna-semantic-color-dark-surface-default)
+
+  :where([data-suna-component="navigation-menu"] [data-slot="navigation-item"][data-open]) {
+    background-color: light-dark(
+      var(--suna-semantic-color-light-surface-hover),
+      var(--suna-semantic-color-dark-surface-hover)
     );
+  }
+
+  :where([data-suna-component="navigation-menu"])
+    :is(
+      [data-slot="navigation-link"],
+      [data-slot="navigation-trigger"],
+      [data-slot="navigation-destination"]
+    ) {
+    box-sizing: border-box;
+    color: inherit;
+    font: var(--suna-semantic-typography-label-md);
+    letter-spacing: var(--suna-theme-typography-label-md-letter-spacing);
+    text-decoration: none;
+  }
+
+  :where(
+    [data-suna-component="navigation-menu"]
+      :is([data-slot="navigation-link"], [data-slot="navigation-trigger"])
+  ) {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--suna-semantic-spacing-space-xs-px);
+    min-block-size: var(--suna-component-sizing-navigation-item-height-desktop);
+    padding: var(--suna-semantic-spacing-space-2xs-px) var(--suna-semantic-spacing-space-sm-px);
+    border: 0;
+    border-radius: var(--_navigation-radius);
+    background: transparent;
+    cursor: pointer;
+  }
+
+  :where([data-suna-component="navigation-menu"] [data-slot="navigation-trigger"][data-split]) {
+    padding-inline: var(--suna-semantic-spacing-space-xs-px);
+  }
+
+  :where([data-suna-component="navigation-menu"] [aria-current="page"]) {
+    background-color: light-dark(
+      var(--suna-semantic-color-light-surface-hover),
+      var(--suna-semantic-color-dark-surface-hover)
+    );
+  }
+
+  :where([data-suna-component="navigation-menu"] [data-slot="navigation-chevron"]) {
+    box-sizing: border-box;
+    inline-size: 0.42em;
+    block-size: 0.42em;
+    flex: none;
+    border-right: 1.5px solid currentColor;
+    border-bottom: 1.5px solid currentColor;
+    transform: translateY(-25%) rotate(45deg);
+  }
+
+  :where(
+    [data-suna-component="navigation-menu"] [aria-expanded="true"] [data-slot="navigation-chevron"]
+  ) {
+    transform: translateY(25%) rotate(225deg);
+  }
+
+  :where([data-suna-component="navigation-menu"] [data-slot="navigation-panel"]) {
+    box-sizing: border-box;
+    z-index: var(--suna-semantic-z-index-layer-popover-value-or-alias);
+    display: grid;
+    gap: var(--suna-semantic-spacing-space-2xs-px);
+    inline-size: max-content;
+    min-inline-size: min(13rem, calc(100vw - 16px));
+    max-inline-size: calc(100vw - 16px);
+    padding: var(--suna-semantic-spacing-space-2xs-px);
+    overflow: auto;
+    border: 1px solid var(--suna-color-border-subtle);
+    border-radius: var(--_navigation-radius);
+    background-color: var(--suna-color-surface-default);
+  }
+
+  :where([data-suna-component="navigation-menu"] [data-slot="navigation-panel"][data-rich]) {
+    inline-size: min(38rem, calc(100vw - 16px));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  }
+
+  :where([data-suna-component="navigation-menu"] [data-slot="navigation-destination"]) {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--suna-semantic-spacing-space-xs-px);
+    padding: var(--suna-semantic-spacing-space-xs-px);
+    border-radius: var(--suna-component-radius-radius-component-input-sm-px);
+    overflow-wrap: anywhere;
+  }
+
+  :where([data-suna-component="navigation-menu"] [data-slot="navigation-icon"]) {
+    display: inline-grid;
+    flex: none;
+    place-items: center;
+    inline-size: 1em;
+    block-size: 1lh;
+  }
+
+  :where([data-suna-component="navigation-menu"] [data-slot="navigation-text"]) {
+    display: grid;
+    gap: var(--suna-semantic-spacing-space-3xs-px);
+  }
+
+  :where([data-suna-component="navigation-menu"] [data-slot="navigation-description"]) {
+    color: var(--suna-color-foreground-secondary);
+    font: var(--suna-semantic-typography-body-sm);
+    letter-spacing: var(--suna-theme-typography-body-sm-letter-spacing);
+  }
+
+  @media (hover: hover) {
+    :where(
+      [data-suna-component="navigation-menu"]
+        :is(
+          [data-slot="navigation-trigger"],
+          [data-slot="navigation-link"],
+          [data-slot="navigation-destination"]
+        ):hover
+    ) {
+      background-color: light-dark(
+        var(--suna-semantic-color-light-surface-hover),
+        var(--suna-semantic-color-dark-surface-hover)
+      );
+    }
+  }
+
+  :where([data-suna-component="navigation-menu"] :is(button, a):focus-visible) {
+    outline: var(--suna-primitive-shadow-shadow-focus-width-de-er) solid
+      var(--suna-color-border-focus);
+    outline-offset: -2px;
+  }
+
+  @media (forced-colors: active) {
+    :where([data-suna-component="navigation-menu"] :is(button, a):focus-visible) {
+      outline-color: Highlight;
+    }
   }
 }

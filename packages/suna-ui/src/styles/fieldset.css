@@ -19,4 +19,8 @@
     );
     overflow-wrap: anywhere;
   }
+
+  :where([data-suna-component="fieldset"] > [data-suna-component="radio"]) {
+    margin-inline-end: var(--suna-semantic-spacing-space-sm-px);
+  }
 }

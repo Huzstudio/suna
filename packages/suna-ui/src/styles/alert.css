@@ -160,4 +160,19 @@
     font: var(--suna-semantic-typography-body-sm);
     letter-spacing: var(--suna-theme-typography-body-sm-letter-spacing);
   }
+
+  :where([data-suna-component="alert"]) {
+    align-items: start;
+    justify-content: space-between;
+    background: var(--suna-color-surface-default);
+    border-color: var(--suna-color-border-subtle);
+  }
+
+  :where([data-suna-component="alert"][data-variant="neutral"]) {
+    --_tone-text: var(--suna-color-foreground-primary);
+  }
+
+  :where([data-suna-component="alert"][data-variant="neutral"] [data-slot="description"]) {
+    color: var(--suna-color-foreground-secondary);
+  }
 }

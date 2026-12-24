@@ -78,4 +78,18 @@
     overflow-wrap: normal;
     white-space: pre;
   }
+
+  :where([data-suna-component="code-block"] > [data-slot="header"]) {
+    background: var(--suna-color-surface-default);
+  }
+
+  :where([data-suna-component="code-block"] [data-slot="filename"]) {
+    color: var(--suna-color-foreground-primary);
+  }
+
+  :where([data-suna-component="code-block"] [data-slot="language"]) {
+    border: 1px solid var(--suna-color-border-subtle);
+    border-radius: 0.375rem;
+    padding-inline: 0.375rem;
+  }
 }

@@ -100,6 +100,7 @@
     inline-size: var(--_close);
     block-size: var(--_close);
     border: none;
+    border-radius: var(--suna-component-radius-radius-component-button-sm-px);
     color: inherit;
     background: transparent;
     font: var(--suna-semantic-typography-heading-h4);
@@ -141,5 +142,21 @@
     :where(dialog[data-suna-component="dialog"])[data-size="2xl"] {
       inline-size: var(--suna-component-sizing-modal-width-2xl-desktop);
     }
+  }
+
+  :where([data-suna-component="dialog"] > [data-slot="header"] > h2):focus {
+    outline: none;
+  }
+
+  :where([data-suna-component="dialog"] [data-slot="close"]):hover {
+    background: light-dark(
+      var(--suna-semantic-color-light-surface-hover),
+      var(--suna-semantic-color-dark-surface-hover)
+    );
+  }
+
+  :where([data-suna-component="dialog"] [data-slot="close"]):focus-visible {
+    outline: 2px solid var(--suna-color-foreground-secondary);
+    outline-offset: 2px;
   }
 }

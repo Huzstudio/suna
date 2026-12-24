@@ -1,4 +1,9 @@
 @layer suna.components {
+  [data-suna-component="alert-dialog"] [data-initial-focus]:focus-visible {
+    outline: none;
+    box-shadow: none;
+  }
+
   :where(dialog[data-suna-component="alert-dialog"]) {
     --_padding: var(--suna-component-sizing-modal-padding-mobile);
     --_close: calc(var(--suna-component-sizing-modal-close-button-mobile) * 1px);
