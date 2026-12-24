@@ -112,7 +112,7 @@
   :where([data-suna-component="navigation-menu"] [data-slot="navigation-destination"]) {
     display: flex;
     align-items: flex-start;
-    gap: var(--suna-semantic-spacing-space-xs-px);
+    column-gap: var(--suna-semantic-spacing-space-sm-px);
     padding: var(--suna-semantic-spacing-space-xs-px);
     border-radius: var(--suna-component-radius-radius-component-input-sm-px);
     overflow-wrap: anywhere;
@@ -122,8 +122,14 @@
     display: inline-grid;
     flex: none;
     place-items: center;
-    inline-size: 1em;
+    inline-size: 1.125rem;
     block-size: 1lh;
+  }
+
+  :where([data-suna-component="navigation-menu"] [data-slot="navigation-icon"] > svg) {
+    display: block;
+    inline-size: 100%;
+    block-size: auto;
   }
 
   :where([data-suna-component="navigation-menu"] [data-slot="navigation-text"]) {
