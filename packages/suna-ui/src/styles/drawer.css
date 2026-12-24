@@ -155,7 +155,7 @@
     outline: none;
   }
 
-  :where([data-suna-component="drawer"] [data-slot="close"]):hover {
+  :where(dialog[data-suna-component="drawer"]) > [data-slot="header"] > [data-slot="close"]:hover {
     background: light-dark(
       var(--suna-semantic-color-light-surface-hover),
       var(--suna-semantic-color-dark-surface-hover)
