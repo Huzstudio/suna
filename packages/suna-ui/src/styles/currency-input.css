@@ -1,28 +1,47 @@
 @layer suna.components {
   :where([data-suna-component="currency-input"]) {
-    display: inline-flex;
-    align-items: center;
+    --_currency-label-width: 2.75rem;
+    --_currency-label-gap: var(--suna-semantic-spacing-space-xs-px);
+
+    display: inline-grid;
     min-inline-size: 0;
     max-inline-size: 100%;
-    gap: var(--suna-semantic-spacing-space-2xs-px);
-    color: light-dark(
-      var(--suna-semantic-color-light-foreground-primary),
-      var(--suna-semantic-color-dark-foreground-primary)
-    );
+    vertical-align: middle;
+  }
+
+  :where([data-suna-component="currency-input"]:has(> [data-full-width])) {
+    inline-size: 100%;
+  }
+
+  :where([data-suna-component="currency-input"])
+    > :where([data-slot="currency"], [data-suna-component="input"]) {
+    grid-area: 1 / 1;
   }
 
   :where([data-suna-component="currency-input"] > [data-slot="currency"]) {
-    flex: none;
-    color: light-dark(
-      var(--suna-semantic-color-light-foreground-secondary),
-      var(--suna-semantic-color-dark-foreground-secondary)
-    );
+    z-index: 1;
+    align-self: center;
+    justify-self: start;
+    display: grid;
+    place-items: center;
+    inline-size: var(--_currency-label-width);
+    margin-inline-start: var(--_currency-label-gap);
+    padding-block: var(--suna-semantic-spacing-space-2xs-px);
+    border-radius: var(--suna-component-radius-radius-component-input-sm-px);
+    background-color: var(--suna-color-background-subtle);
+    color: var(--suna-color-foreground-secondary);
     font: var(--suna-semantic-typography-label-sm);
     letter-spacing: var(--suna-theme-typography-label-sm-letter-spacing);
+    pointer-events: none;
   }
 
-  :where([data-suna-component="currency-input"] > [data-suna-component="input"]) {
-    min-inline-size: 0;
-    flex: 1 1 auto;
+  :where([data-suna-component="currency-input"])
+    > [data-suna-component="input"]
+    > [data-slot="control"] {
+    padding-inline-start: calc(var(--_currency-label-width) + 2 * var(--_currency-label-gap));
+  }
+
+  :where([data-suna-component="currency-input"]:has(input:disabled) > [data-slot="currency"]) {
+    color: var(--suna-color-foreground-disabled);
   }
 }
