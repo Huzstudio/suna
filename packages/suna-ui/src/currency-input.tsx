@@ -29,7 +29,7 @@ export function CurrencyInput({
   }
 
   return (
-    <span data-suna-component="currency-input" data-currency={currency}>
+    <span dir={inputProps.dir} data-suna-component="currency-input" data-currency={currency}>
       <span data-slot="currency">{currency}</span>
       <Input
         {...inputProps}
