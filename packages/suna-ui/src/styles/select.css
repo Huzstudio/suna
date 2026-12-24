@@ -91,7 +91,7 @@
     }
   }
 
-  @supports (appearance: base-select) and selector(::picker(select)) {
+  @supports (appearance: base-select) {
     :where([data-suna-component="select"]),
     :where([data-suna-component="select"])::picker(select) {
       appearance: base-select;
