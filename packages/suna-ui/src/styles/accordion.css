@@ -158,6 +158,35 @@
     }
   }
 
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (transition-behavior: allow-discrete) {
+      :where([data-suna-component="accordion"] [data-slot="accordion-panel"]) {
+        grid-template-rows: 1fr;
+        opacity: 1;
+        transition:
+          display var(--suna-semantic-motion-expand) allow-discrete,
+          grid-template-rows var(--suna-semantic-motion-expand),
+          opacity var(--suna-semantic-motion-hover);
+      }
+
+      :where([data-suna-component="accordion"] [data-slot="accordion-panel"]:not([hidden])) {
+        animation: none;
+      }
+
+      :where([data-suna-component="accordion"] [data-slot="accordion-panel"][hidden]) {
+        grid-template-rows: 0fr;
+        opacity: 0;
+      }
+
+      @starting-style {
+        :where([data-suna-component="accordion"] [data-slot="accordion-panel"]:not([hidden])) {
+          grid-template-rows: 0fr;
+          opacity: 0;
+        }
+      }
+    }
+  }
+
   @keyframes suna-accordion-expand {
     from {
       grid-template-rows: 0fr;

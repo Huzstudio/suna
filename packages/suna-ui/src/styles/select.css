@@ -164,11 +164,40 @@
       color: var(--suna-color-foreground-on-brand);
     }
 
+    @media (prefers-reduced-motion: no-preference) {
+      :where([data-suna-component="select"])::picker-icon {
+        transition: transform var(--suna-semantic-motion-hover);
+      }
+
+      :where([data-suna-component="select"]:open)::picker-icon {
+        transform: translateY(2px) rotate(225deg);
+      }
+
+      :where([data-suna-component="select"])::picker(select) {
+        animation: suna-select-picker-enter var(--suna-semantic-motion-standard);
+      }
+
+      @keyframes suna-select-picker-enter {
+        from {
+          opacity: 0;
+        }
+      }
+    }
+
     @media (forced-colors: active) {
       :where([data-suna-component="select"] > option:is(:hover, :focus-visible):not(:disabled)) {
         outline: 1px solid Highlight;
         outline-offset: -1px;
       }
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    :where([data-suna-component="select"]) {
+      transition:
+        background-color var(--suna-semantic-motion-hover),
+        border-color var(--suna-semantic-motion-hover),
+        box-shadow var(--suna-semantic-motion-hover);
     }
   }
 }

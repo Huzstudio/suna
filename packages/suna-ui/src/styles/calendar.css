@@ -196,4 +196,13 @@
   :where([data-suna-component="calendar"] :is([data-range="start"], [data-range="end"])) {
     text-decoration: underline;
   }
+
+  @media (prefers-reduced-motion: no-preference) {
+    :where([data-suna-component="calendar"] button) {
+      transition:
+        background-color var(--suna-semantic-motion-hover),
+        color var(--suna-semantic-motion-hover),
+        border-color var(--suna-semantic-motion-hover);
+    }
+  }
 }

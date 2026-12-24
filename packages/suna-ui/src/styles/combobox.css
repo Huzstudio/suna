@@ -220,4 +220,23 @@
       color: HighlightText;
     }
   }
+
+  @media (prefers-reduced-motion: no-preference) {
+    :where(.suna-combobox__listbox[data-positioned]) {
+      animation: suna-combobox-enter var(--suna-semantic-motion-standard);
+    }
+
+    :where(.suna-combobox__option, .suna-combobox__clear) {
+      transition:
+        background-color var(--suna-semantic-motion-hover),
+        color var(--suna-semantic-motion-hover);
+    }
+
+    @keyframes suna-combobox-enter {
+      from {
+        opacity: 0;
+        scale: 0.985;
+      }
+    }
+  }
 }

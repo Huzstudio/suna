@@ -56,4 +56,16 @@
   ) {
     color: var(--suna-color-status-error-foreground);
   }
+
+  @media (prefers-reduced-motion: no-preference) {
+    :where([data-suna-component="copy-button"] > [data-slot="status"][data-visible]) {
+      animation: suna-copy-status-enter var(--suna-semantic-motion-hover);
+    }
+
+    @keyframes suna-copy-status-enter {
+      from {
+        opacity: 0;
+      }
+    }
+  }
 }

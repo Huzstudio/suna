@@ -116,4 +116,10 @@
       outline-color: Highlight;
     }
   }
+
+  @media (prefers-reduced-motion: no-preference) {
+    :where([data-suna-component="table"] tbody > tr) {
+      transition: background-color var(--suna-semantic-motion-hover);
+    }
+  }
 }

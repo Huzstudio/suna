@@ -158,4 +158,13 @@
       outline-color: Highlight;
     }
   }
+
+  @media (prefers-reduced-motion: no-preference) {
+    :where([data-suna-component="input-group"]) {
+      transition:
+        background-color var(--suna-semantic-motion-hover),
+        border-color var(--suna-semantic-motion-hover),
+        box-shadow var(--suna-semantic-motion-hover);
+    }
+  }
 }

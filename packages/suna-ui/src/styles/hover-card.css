@@ -60,4 +60,33 @@
           )
         );
   }
+
+  @media (prefers-reduced-motion: no-preference) {
+    :where([data-suna-component="hover-card"][data-side]) {
+      --_suna-hover-card-from-x: 0px;
+      --_suna-hover-card-from-y: -4px;
+      animation: suna-hover-card-enter var(--suna-semantic-motion-standard);
+    }
+
+    :where([data-suna-component="hover-card"][data-side="top"]) {
+      --_suna-hover-card-from-y: 4px;
+    }
+
+    :where([data-suna-component="hover-card"][data-side="left"]) {
+      --_suna-hover-card-from-x: 4px;
+      --_suna-hover-card-from-y: 0px;
+    }
+
+    :where([data-suna-component="hover-card"][data-side="right"]) {
+      --_suna-hover-card-from-x: -4px;
+      --_suna-hover-card-from-y: 0px;
+    }
+
+    @keyframes suna-hover-card-enter {
+      from {
+        opacity: 0;
+        translate: var(--_suna-hover-card-from-x) var(--_suna-hover-card-from-y);
+      }
+    }
+  }
 }

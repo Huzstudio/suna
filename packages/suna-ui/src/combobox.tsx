@@ -444,6 +444,7 @@ function ComboboxContent<Value extends string>({
         ref={setPopup}
         id={listboxId}
         className="suna-combobox__listbox"
+        data-positioned={positioned && !inlineResults ? "" : undefined}
         data-size={size}
         role="listbox"
         aria-busy={loading || undefined}

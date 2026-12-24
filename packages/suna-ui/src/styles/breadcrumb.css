@@ -107,4 +107,12 @@
       color: CanvasText;
     }
   }
+
+  @media (prefers-reduced-motion: no-preference) {
+    :where([data-suna-component="breadcrumb"] [data-slot="link"]) {
+      transition:
+        background-color var(--suna-semantic-motion-hover),
+        color var(--suna-semantic-motion-hover);
+    }
+  }
 }

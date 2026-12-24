@@ -91,4 +91,12 @@
       outline-offset: -1px;
     }
   }
+
+  @media (prefers-reduced-motion: no-preference) {
+    :where([data-suna-component="data-table"] [data-slot="sort-control"]) {
+      transition:
+        background-color var(--suna-semantic-motion-hover),
+        color var(--suna-semantic-motion-hover);
+    }
+  }
 }

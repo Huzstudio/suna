@@ -61,4 +61,12 @@
   :where([data-suna-component="sidebar"]) a:focus-visible {
     outline: var(--suna-primitive-shadow-shadow-focus-width-de-er) solid currentColor;
   }
+
+  @media (prefers-reduced-motion: no-preference) {
+    :where([data-suna-component="sidebar"] a) {
+      transition:
+        background-color var(--suna-semantic-motion-hover),
+        color var(--suna-semantic-motion-hover);
+    }
+  }
 }

@@ -127,6 +127,7 @@ export function AccordionItem({
 
   useLayoutEffect(() => {
     createAccordionPanelFocusEffect(panelRef, expanded, triggerId)();
+    if (panelRef.current) panelRef.current.inert = !expanded;
   }, [expanded, triggerId]);
 
   if (!accordion) throw new Error("AccordionItem must be rendered inside an Accordion");

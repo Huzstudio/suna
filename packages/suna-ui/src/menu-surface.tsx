@@ -233,6 +233,7 @@ function MenuPanel(panel: PanelProps) {
           ref={surface}
           tabIndex={-1}
           data-suna-component={panel.variant}
+          data-positioned={geometry ? "" : undefined}
           style={{
             position: "fixed",
             left: geometry?.x,

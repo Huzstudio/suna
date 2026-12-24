@@ -164,4 +164,36 @@
       outline-color: Highlight;
     }
   }
+
+  @media (prefers-reduced-motion: no-preference) {
+    :where(
+      [data-suna-component="navigation-menu"]
+        :is(
+          [data-slot="navigation-link"],
+          [data-slot="navigation-trigger"],
+          [data-slot="navigation-destination"]
+        )
+    ) {
+      transition:
+        background-color var(--suna-semantic-motion-hover),
+        color var(--suna-semantic-motion-hover);
+    }
+
+    :where([data-suna-component="navigation-menu"] [data-slot="navigation-chevron"]) {
+      transition: transform var(--suna-semantic-motion-hover);
+    }
+
+    :where(
+      [data-suna-component="navigation-menu"] [data-slot="navigation-panel"][data-positioned]
+    ) {
+      animation: suna-navigation-panel-enter var(--suna-semantic-motion-standard);
+    }
+
+    @keyframes suna-navigation-panel-enter {
+      from {
+        opacity: 0;
+        scale: 0.985;
+      }
+    }
+  }
 }

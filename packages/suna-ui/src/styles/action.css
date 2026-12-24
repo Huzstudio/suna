@@ -366,4 +366,59 @@
       outline-offset: -1px;
     }
   }
+
+  @media (prefers-reduced-motion: no-preference) {
+    :where(
+      [data-suna-component="button"],
+      [data-suna-component="icon-button"],
+      [data-suna-menu-trigger]
+    ) {
+      transition:
+        background-color var(--suna-semantic-motion-hover),
+        border-color var(--suna-semantic-motion-hover),
+        color var(--suna-semantic-motion-hover),
+        box-shadow var(--suna-semantic-motion-hover),
+        scale var(--suna-semantic-motion-press);
+    }
+
+    :where([data-suna-component="button"], [data-suna-component="icon-button"]):active:enabled:not(
+        [data-loading]
+      ) {
+      scale: 0.98;
+    }
+
+    :where([data-suna-component="button"], [data-suna-component="icon-button"])
+      > [data-slot="spinner"] {
+      transform-origin: center;
+      animation: suna-action-spin var(--suna-semantic-motion-motion-semantic-continuous-duration-ms)
+        var(--suna-semantic-motion-motion-semantic-continuous-easing) infinite;
+    }
+
+    :where([data-suna-component="dropdown-menu"], [data-suna-component="context-menu"])
+      :where(button[role^="menuitem"]) {
+      transition:
+        background-color var(--suna-semantic-motion-hover),
+        color var(--suna-semantic-motion-hover);
+    }
+
+    :where(
+      [data-suna-component="dropdown-menu"],
+      [data-suna-component="context-menu"]
+    )[data-positioned] {
+      animation: suna-menu-enter var(--suna-semantic-motion-standard);
+    }
+
+    @keyframes suna-action-spin {
+      to {
+        transform: translate(-50%, -50%) rotate(1turn);
+      }
+    }
+
+    @keyframes suna-menu-enter {
+      from {
+        opacity: 0;
+        scale: 0.985;
+      }
+    }
+  }
 }

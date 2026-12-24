@@ -160,6 +160,7 @@ function NavigationEntry({
               id={id}
               ref={panel}
               data-slot="navigation-panel"
+              data-positioned={geometry ? "" : undefined}
               data-rich={item.links?.some((link) => link.description) || undefined}
               style={{
                 position: "fixed",
