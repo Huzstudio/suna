@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import type { AvatarProps, AvatarShape, AvatarSize } from "./avatar.js";
 import { Avatar } from "./avatar.js";
 
@@ -13,6 +14,7 @@ export interface AvatarGroupProps {
   size?: AvatarSize;
   shape?: AvatarShape;
   label?: string;
+  overflowContent?: (hiddenCount: number) => ReactNode;
   overflowLabel?: (hiddenCount: number) => string;
   className?: string;
   dir?: "ltr" | "rtl" | "auto";
@@ -26,6 +28,7 @@ export function AvatarGroup({
   shape = "circle",
   label,
   overflowLabel,
+  overflowContent,
   className,
   dir,
   "aria-label": ariaLabel,
@@ -71,7 +74,7 @@ export function AvatarGroup({
             data-slot="overflow"
             data-count={hiddenCount}
           >
-            +{hiddenCount}
+            {overflowContent?.(hiddenCount) ?? `+${hiddenCount}`}
           </span>
         )}
       </span>

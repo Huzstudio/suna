@@ -18,6 +18,7 @@ export interface AvatarProps extends Omit<ComponentPropsWithRef<"span">, "childr
   status?: {
     label: string;
     tone?: AvatarStatus;
+    icon?: ReactNode;
   };
 }
 
@@ -45,7 +46,14 @@ export function Avatar({
       )}
       {status && (
         <>
-          <span aria-hidden="true" data-slot="status" data-tone={status.tone ?? "neutral"} />
+          <span
+            aria-hidden="true"
+            data-slot="status"
+            data-tone={status.tone ?? "neutral"}
+            data-has-icon={status.icon != null || undefined}
+          >
+            {status.icon}
+          </span>
           <span data-slot="status-label">{status.label}</span>
         </>
       )}
