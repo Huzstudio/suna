@@ -42,6 +42,47 @@
     block-size: calc(var(--suna-primitive-sizing-skeleton-card-value) * 1px);
   }
 
+  @media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+    :where([data-suna-component="skeleton"]) {
+      background-image: linear-gradient(
+        90deg,
+        transparent 41%,
+        light-dark(
+          rgb(
+            from var(--suna-semantic-color-light-foreground-primary) r g b /
+              calc(
+                var(--suna-component-opacity-skeleton-highlight-light) -
+                  var(--suna-component-opacity-skeleton-base-light)
+              )
+          ),
+          rgb(
+            from var(--suna-semantic-color-dark-foreground-primary) r g b /
+              calc(
+                var(--suna-component-opacity-skeleton-highlight-dark) -
+                  var(--suna-component-opacity-skeleton-base-dark)
+              )
+          )
+        ),
+        transparent 59%
+      );
+      background-size: 250% 100%;
+      background-repeat: no-repeat;
+      animation: suna-skeleton-shimmer
+        calc(1.5 * var(--suna-semantic-motion-motion-semantic-continuous-duration-ms))
+        var(--suna-semantic-motion-motion-semantic-continuous-easing) infinite;
+    }
+  }
+
+  @keyframes suna-skeleton-shimmer {
+    from {
+      background-position: right center;
+    }
+
+    to {
+      background-position: left center;
+    }
+  }
+
   @media (forced-colors: active) {
     :where([data-suna-component="skeleton"]) {
       outline: 1px solid GrayText;
