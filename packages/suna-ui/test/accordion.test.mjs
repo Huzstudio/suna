@@ -90,6 +90,17 @@ test("Accordion renders one panel for either a default or a controlled value", (
   assertExpanded(renderAccordion({ value: "absent" }), [false, false, false]);
 });
 
+test("Accordion supports multiple expanded panels and an outer border", () => {
+  const initial = renderAccordion({
+    multiple: true,
+    defaultValue: ["shipping", "returns"],
+    bordered: true,
+  });
+  assertExpanded(initial, [true, true, false]);
+  assert.match(initial, /data-bordered="true"/);
+  assertExpanded(renderAccordion({ multiple: true, value: ["returns"] }), [false, true, false]);
+});
+
 test("Accordion gives nested and sibling groups independent state and distinct IDs", () => {
   const nestedItem = createElement(
     AccordionItem,
