@@ -3,6 +3,7 @@
     display: flex;
     flex-wrap: wrap;
     align-items: center;
+    gap: 0 var(--suna-primitive-spacing-breadcrumb-gap-px);
     margin: 0;
     padding: 0;
     list-style: none;
@@ -10,36 +11,90 @@
 
   :where([data-suna-component="breadcrumb"] > [data-slot="items"] > li) {
     display: inline-flex;
-    flex-wrap: wrap;
     align-items: center;
     gap: var(--suna-primitive-spacing-breadcrumb-gap-px);
     min-block-size: var(--suna-component-sizing-breadcrumb-item-height-value);
-    color: light-dark(
-      var(--suna-semantic-color-light-foreground-secondary),
-      var(--suna-semantic-color-dark-foreground-secondary)
-    );
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    color: var(--suna-color-foreground-secondary);
     font: var(--suna-semantic-typography-body-sm);
     letter-spacing: var(--suna-theme-typography-body-sm-letter-spacing);
+    overflow-wrap: anywhere;
   }
 
   :where([data-suna-component="breadcrumb"] [data-slot="separator"]) {
-    color: light-dark(
-      var(--suna-semantic-color-light-foreground-tertiary),
-      var(--suna-semantic-color-dark-foreground-tertiary)
-    );
+    display: inline-grid;
+    flex: none;
+    place-items: center;
+    inline-size: 1em;
+    color: var(--suna-color-foreground-tertiary);
+  }
+
+  :where([data-suna-component="breadcrumb"] [data-chevron])::before {
+    content: "";
+    box-sizing: border-box;
+    inline-size: 0.42em;
+    block-size: 0.42em;
+    border-top: 1.5px solid currentColor;
+    border-right: 1.5px solid currentColor;
+    transform: rotate(45deg);
+  }
+
+  :where([data-suna-component="breadcrumb"] [data-chevron]:dir(rtl))::before {
+    transform: rotate(-135deg);
   }
 
   :where([data-suna-component="breadcrumb"] [data-slot="current"]) {
-    color: light-dark(
-      var(--suna-semantic-color-light-foreground-primary),
-      var(--suna-semantic-color-dark-foreground-primary)
-    );
+    color: var(--suna-color-foreground-primary);
   }
 
-  :where([data-suna-component="breadcrumb"] a[data-slot="link"]) {
+  :where([data-suna-component="breadcrumb"]) [data-slot="link"],
+  :where([data-suna-component="breadcrumb"]) [data-slot="link"] > button[aria-haspopup="menu"] {
     display: inline-flex;
     align-items: center;
+    gap: var(--suna-semantic-spacing-space-2xs-px);
     min-block-size: var(--suna-component-sizing-breadcrumb-item-height-value);
+    min-inline-size: 0;
+    font: inherit;
+    letter-spacing: inherit;
+    color: inherit;
+  }
+
+  :where([data-suna-component="breadcrumb"]) a[data-slot="link"] {
+    text-decoration: none;
+  }
+
+  :where([data-suna-component="breadcrumb"]) [data-slot="link"] > button[aria-haspopup="menu"] {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    text-align: start;
+    cursor: pointer;
+  }
+
+  :where([data-suna-component="breadcrumb"])
+    :is(a[data-slot="link"], [data-slot="link"] > button[aria-haspopup="menu"]):is(
+      :hover,
+      :focus-visible,
+      [aria-expanded="true"]
+    ) {
+    color: var(--suna-color-foreground-primary);
+  }
+
+  :where([data-suna-component="breadcrumb"])
+    :is(a[data-slot="link"], [data-slot="link"] > button[aria-haspopup="menu"]):focus-visible {
+    outline: var(--suna-primitive-shadow-shadow-focus-width-de-er) solid
+      var(--suna-color-border-focus);
+    outline-offset: var(--suna-primitive-shadow-shadow-focus-offset-de-er);
+  }
+
+  :where([data-suna-component="breadcrumb"] [data-slot="collapsed-label"]) {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
 
   @media (forced-colors: active) {
