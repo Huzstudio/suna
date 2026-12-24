@@ -10,6 +10,11 @@
     inline-size: 100%;
   }
 
+  :where([data-suna-component="search-input"] [data-slot="start-adornment"] > span) {
+    display: grid;
+    place-items: center;
+  }
+
   :where([data-suna-component="search-input"] [data-slot="actions"]) {
     display: flex;
     align-items: center;
@@ -44,8 +49,8 @@
   :where([data-suna-component="search-input"] button[data-slot="clear"]:focus-visible) {
     outline: var(--suna-primitive-shadow-shadow-focus-width-de-er) solid
       light-dark(
-        var(--suna-semantic-color-light-border-focus),
-        var(--suna-semantic-color-dark-border-focus)
+        var(--suna-semantic-color-light-border-interactive),
+        var(--suna-semantic-color-dark-border-interactive)
       );
     outline-offset: var(--suna-primitive-shadow-shadow-focus-offset-de-er);
   }
