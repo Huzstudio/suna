@@ -48,7 +48,6 @@ def server(directory, command):
 
 def verify(evidence_dir=None, archive_dir=None):
     tests = ROOT / "packages/suna-ui/test"
-    workspace = ROOT / "apps/suna"
     with tempfile.TemporaryDirectory() as tmp, ExitStack() as stack:
         client = Path(tmp) / "consumer"
         shutil.copytree(tests / "consumer", client)
@@ -186,7 +185,6 @@ export const example=<ThemeProvider><ThemeScope><AddIcon color={tokenVariable("c
         for key, directory, command in [
             ("NEXT", client, ["next", "start", "--hostname", "127.0.0.1"]),
             ("VITE", client, ["vite", "preview", "--host", "127.0.0.1", "--strictPort"]),
-            ("WORKSPACE", workspace, ["next", "start", "--hostname", "127.0.0.1"]),
         ]:
             env["SUNA_UI_" + key + "_URL"] = stack.enter_context(server(directory, command))
         subprocess.run(

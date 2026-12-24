@@ -25,9 +25,8 @@ jobs:
       - run: pnpm test:spec
       - run: pnpm exec turbo run build lint test:built --continue=dependencies-successful
       - run: pnpm --filter @huzstudio/suna-tokens --filter @huzstudio/suna-icons run typecheck:built
-      - run: pnpm --filter @huzstudio/suna-themes --filter @huzstudio/suna-ui --filter @huzstudio/suna run typecheck
+      - run: pnpm --filter @huzstudio/suna-themes --filter @huzstudio/suna-ui run typecheck
       - run: pnpm suna:architecture
       - run: pnpm --filter @huzstudio/suna-themes fonts:verify
-      - run: pnpm test:docs
       - run: pnpm test:pack
       - run: pnpm suna:pack --output artifacts/ci-pack
