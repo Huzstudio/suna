@@ -44,9 +44,17 @@
 
   @media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
     :where([data-suna-component="skeleton"]) {
-      background-image: linear-gradient(
+      position: relative;
+      overflow: hidden;
+    }
+
+    :where([data-suna-component="skeleton"])::after {
+      position: absolute;
+      inset: 0;
+      content: "";
+      background: linear-gradient(
         90deg,
-        transparent 41%,
+        transparent 28%,
         light-dark(
           rgb(
             from var(--suna-semantic-color-light-foreground-primary) r g b /
@@ -63,10 +71,8 @@
               )
           )
         ),
-        transparent 59%
+        transparent 72%
       );
-      background-size: 250% 100%;
-      background-repeat: no-repeat;
       animation: suna-skeleton-shimmer
         calc(1.5 * var(--suna-semantic-motion-motion-semantic-continuous-duration-ms))
         var(--suna-semantic-motion-motion-semantic-continuous-easing) infinite;
@@ -75,11 +81,11 @@
 
   @keyframes suna-skeleton-shimmer {
     from {
-      background-position: right center;
+      transform: translateX(-100%);
     }
 
     to {
-      background-position: left center;
+      transform: translateX(100%);
     }
   }
 
