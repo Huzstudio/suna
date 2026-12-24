@@ -70,6 +70,12 @@
     flex: 0 0 auto;
   }
 
+  :where(
+    [data-suna-component="input-group"] > [data-slot="control"] > [data-suna-component="input"]
+  ) {
+    flex: 1 1 0;
+  }
+
   /* The surrounding frame supplies the border. Only the editable control is reset. */
   :where([data-suna-component="input-group"]) > [data-slot="control"] input {
     box-sizing: border-box;
@@ -135,16 +141,20 @@
   }
 
   :where([data-suna-component="input-group"]) > [data-slot="control"] input:focus-visible {
+    outline: none;
+  }
+
+  :where([data-suna-component="input-group"]:has(> [data-slot="control"] input:focus-visible)) {
     outline: var(--suna-primitive-shadow-shadow-focus-width-de-er) solid
       light-dark(
-        var(--suna-semantic-color-light-border-focus),
-        var(--suna-semantic-color-dark-border-focus)
+        var(--suna-semantic-color-light-border-interactive),
+        var(--suna-semantic-color-dark-border-interactive)
       );
-    outline-offset: var(--suna-primitive-shadow-shadow-focus-offset-de-er);
+    outline-offset: 0;
   }
 
   @media (forced-colors: active) {
-    :where([data-suna-component="input-group"]) > [data-slot="control"] input:focus-visible {
+    :where([data-suna-component="input-group"]:has(> [data-slot="control"] input:focus-visible)) {
       outline-color: Highlight;
     }
   }
