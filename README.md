@@ -1,8 +1,8 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./apps/suna/public/brand/suna-horizontal.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="./apps/suna/public/brand/suna-symbol.svg" />
-    <img src="./apps/suna/public/brand/suna-symbol.svg" alt="Suna logo" width="144" />
+    <source media="(prefers-color-scheme: dark)" srcset="https://suna.huzstudio.com/brand/suna-horizontal.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="https://suna.huzstudio.com/brand/suna-symbol.svg" />
+    <img src="https://suna.huzstudio.com/brand/suna-symbol.svg" alt="Suna logo" width="144" />
   </picture>
 </p>
 
@@ -60,10 +60,9 @@ git clone https://github.com/Huzstudio/suna.git
 cd suna
 pnpm install --frozen-lockfile
 pnpm build
-pnpm --filter @huzstudio/suna dev
 ```
 
-Open [localhost:3000](http://localhost:3000) to explore the documentation, foundations, and component examples.
+Open [suna.huzstudio.com](https://suna.huzstudio.com) to explore the documentation, foundations, and component examples.
 
 ### Use Suna in a React application
 
@@ -107,8 +106,8 @@ import "@huzstudio/suna-ui/button.css";
 
 ## Documentation
 
-- [Documentation app](./apps/suna) contains the guides and live examples.
-- [Component catalog](./apps/suna/app/catalog.json) lists the components shown in the docs.
+- [Suna documentation](https://suna.huzstudio.com) contains the guides and live examples. The site source is in the Platform repository.
+- [Component registry](./packages/suna-ui/registry/components.json) drives the published component catalog.
 - [Component specifications](./packages/suna-ui/specifications) explain component behavior, variants, accessibility, and composition.
 - [Release criteria](./docs/RELEASE.md) tracks package verification and the checks required before npm publication.
 
@@ -123,7 +122,6 @@ pnpm build
 pnpm lint
 pnpm typecheck
 pnpm test:unit
-pnpm test:docs
 pnpm spec:verify
 ```
 

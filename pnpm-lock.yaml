@@ -15,49 +15,6 @@ importers:
         specifier: 2.9.14
         version: 2.9.14
 
-  apps/suna:
-    dependencies:
-      '@huzstudio/suna-icons':
-        specifier: workspace:*
-        version: link:../../packages/suna-icons
-      '@huzstudio/suna-themes':
-        specifier: workspace:*
-        version: link:../../packages/suna-themes
-      '@huzstudio/suna-tokens':
-        specifier: workspace:*
-        version: link:../../packages/suna-tokens
-      '@huzstudio/suna-ui':
-        specifier: workspace:*
-        version: link:../../packages/suna-ui
-      next:
-        specifier: 16.5.3
-        version: 16.5.3(@playwright/test@1.66.1)(@types/node@24.19.5)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      react:
-        specifier: 19.3.1
-        version: 19.3.1
-      react-dom:
-        specifier: 19.3.1
-        version: 19.3.1(react@19.3.1)
-    devDependencies:
-      '@huzstudio/eslint-config':
-        specifier: workspace:*
-        version: link:../../packages/eslint-config
-      '@huzstudio/typescript-config':
-        specifier: workspace:*
-        version: link:../../packages/typescript-config
-      '@types/node':
-        specifier: 24.19.5
-        version: 24.19.5
-      '@types/react':
-        specifier: 19.3.4
-        version: 19.3.4
-      eslint:
-        specifier: 10.17.0
-        version: 10.17.0
-      typescript:
-        specifier: 7.1.2
-        version: 7.1.2
-
   packages/eslint-config:
     dependencies:
       '@babel/core':

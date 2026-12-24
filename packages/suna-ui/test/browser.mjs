@@ -16,8 +16,8 @@ const componentRuns = [];
 const accessibilityRuns = [];
 const visualSnapshots = [];
 
-if (!next || !vite || !workspace) {
-  throw new Error("Set SUNA_UI_NEXT_URL, SUNA_UI_VITE_URL and SUNA_UI_WORKSPACE_URL.");
+if (!next || !vite) {
+  throw new Error("Set SUNA_UI_NEXT_URL and SUNA_UI_VITE_URL.");
 }
 
 for (const [name, browserType] of Object.entries({ chromium, firefox, webkit })) {
@@ -34,7 +34,7 @@ for (const [name, browserType] of Object.entries({ chromium, firefox, webkit }))
       page.on("console", (message) => {
         if (message.type() === "error" || message.type() === "warning") errors.push(message.text());
       });
-      const allowed = new Set([next, vite, workspace].map((url) => new URL(url).origin));
+      const allowed = new Set([next, vite, workspace].filter(Boolean).map((url) => new URL(url).origin));
       page.on("request", (request) => {
         if (!allowed.has(new URL(request.url()).origin)) errors.push("External request");
       });
@@ -429,12 +429,14 @@ for (const [name, browserType] of Object.entries({ chromium, firefox, webkit }))
         `Visual parity across consumers: ${JSON.stringify(snapshots)}`,
       );
       visualSnapshots.push({ engine: name, consumers: snapshots });
-      await page.goto(workspace);
-      const workspaceButton = page.getByRole("button", { name: /Example button/ });
-      assert.equal(await workspaceButton.getAttribute("type"), "button");
-      assert.equal(await workspaceButton.getAttribute("data-variant"), "primary");
-      await workspaceButton.click();
-      assert.equal(new URL(page.url()).hash, "");
+      if (workspace) {
+        await page.goto(workspace);
+        const workspaceButton = page.getByRole("button", { name: /Example button/ });
+        assert.equal(await workspaceButton.getAttribute("type"), "button");
+        assert.equal(await workspaceButton.getAttribute("data-variant"), "primary");
+        await workspaceButton.click();
+        assert.equal(new URL(page.url()).hash, "");
+      }
       assert.deepEqual(errors, []);
       console.log(`${name} screenshot SHA-256: ${snapshots[0].sha256}`);
     } finally {

@@ -272,6 +272,7 @@
     {
       "id": "button",
       "name": "Button",
+      "documentation": {"summary": "Triggers an action such as saving a draft or confirming a choice.", "usage": "Use one primary action per group. Keep the label stable during loading and set type=\"submit\" explicitly in forms."},
       "category": "Actions",
       "priority": "P0",
       "phase": 2,
@@ -306,6 +307,7 @@
     {
       "id": "icon-button",
       "name": "IconButton",
+      "documentation": {"summary": "Fits a single action into a compact icon control.", "usage": "Give the button an accessible name describing the action. Use a visible label when the symbol is unfamiliar."},
       "category": "Actions",
       "priority": "P0",
       "phase": 2,
@@ -340,6 +342,7 @@
     {
       "id": "link",
       "name": "Link",
+      "documentation": {"summary": "Takes readers to a new page or a section within it.", "usage": "Make the destination clear from the link text. Use a Button for commands that keep the user on this page."},
       "category": "Actions",
       "priority": "P0",
       "phase": 2,
@@ -374,6 +377,7 @@
     {
       "id": "button-group",
       "name": "ButtonGroup",
+      "documentation": {"summary": "Presents closely related actions at a shared size.", "usage": "Give the group a name and enable wrapping when labels may grow. Use ButtonGroupItem for each action."},
       "category": "Actions",
       "priority": "P1",
       "phase": 2,
@@ -408,6 +412,7 @@
     {
       "id": "toggle",
       "name": "Toggle",
+      "documentation": {"summary": "Tracks the pressed state of a single action.", "usage": "Keep the label the same across pressed states so assistive technology can announce the change."},
       "category": "Actions",
       "priority": "P1",
       "phase": 2,
@@ -442,6 +447,7 @@
     {
       "id": "input",
       "name": "Input",
+      "documentation": {"summary": "Collects a single line of text.", "usage": "Choose a native input type and provide a persistent label. Reserve placeholder text for a short example."},
       "category": "Form Controls",
       "priority": "P0",
       "phase": 3,
@@ -476,6 +482,7 @@
     {
       "id": "textarea",
       "name": "Textarea",
+      "documentation": {"summary": "Collects multi-line text such as notes or a description.", "usage": "Set rows to match the expected response length and keep the control resizable for long entries."},
       "category": "Form Controls",
       "priority": "P0",
       "phase": 3,
@@ -510,6 +517,7 @@
     {
       "id": "select",
       "name": "Select",
+      "documentation": {"summary": "Offers a fixed set of choices in a native dropdown.", "usage": "Use unique values and descriptive labels. Choose Combobox for long lists that benefit from filtering."},
       "category": "Form Controls",
       "priority": "P0",
       "phase": 3,
@@ -544,6 +552,7 @@
     {
       "id": "checkbox",
       "name": "Checkbox",
+      "documentation": {"summary": "Lets people opt in or select several independent items.", "usage": "Use a short label that describes the checked state. For mutually exclusive choices use RadioGroup."},
       "category": "Form Controls",
       "priority": "P0",
       "phase": 3,
@@ -578,6 +587,7 @@
     {
       "id": "radio",
       "name": "Radio",
+      "documentation": {"summary": "Selects one option within a named set.", "usage": "Give related inputs the same name and distinct values. Include a legend when presenting a group."},
       "category": "Form Controls",
       "priority": "P0",
       "phase": 3,
@@ -612,6 +622,7 @@
     {
       "id": "radio-group",
       "name": "RadioGroup",
+      "documentation": {"summary": "Organizes mutually exclusive choices under a shared legend.", "usage": "Use arrow keys to move between choices. Keep the group name unique within its form."},
       "category": "Form Controls",
       "priority": "P0",
       "phase": 3,
@@ -646,6 +657,7 @@
     {
       "id": "switch",
       "name": "Switch",
+      "documentation": {"summary": "Turns a setting on or off immediately.", "usage": "Label the setting itself. Use a checkbox when a change waits for form submission."},
       "category": "Form Controls",
       "priority": "P0",
       "phase": 3,
@@ -680,6 +692,7 @@
     {
       "id": "slider",
       "name": "Slider",
+      "documentation": {"summary": "Adjusts a value within a range.", "usage": "Set bounds and a step that match the task. Arrow keys adjust the focused thumb."},
       "category": "Form Controls",
       "priority": "P1",
       "phase": 3,
@@ -714,6 +727,7 @@
     {
       "id": "number-input",
       "name": "NumberInput",
+      "documentation": {"summary": "Collects a numeric quantity using native number controls.", "usage": "Use step for valid increments. Keep identifiers with leading zeroes in a text input."},
       "category": "Form Controls",
       "priority": "P1",
       "phase": 3,
@@ -748,6 +762,7 @@
     {
       "id": "password-input",
       "name": "PasswordInput",
+      "documentation": {"summary": "Masks sensitive text and lets the user check it temporarily.", "usage": "Provide localized labels for both visibility states and an appropriate autoComplete value."},
       "category": "Form Controls",
       "priority": "P1",
       "phase": 3,
@@ -782,6 +797,7 @@
     {
       "id": "search-input",
       "name": "SearchInput",
+      "documentation": {"summary": "Captures a search term with a clear action.", "usage": "Give the input a name describing the collection and localize the clear action."},
       "category": "Form Controls",
       "priority": "P1",
       "phase": 3,
@@ -816,6 +832,7 @@
     {
       "id": "otp-input",
       "name": "OTPInput",
+      "documentation": {"summary": "Collects a one-time code in a single logical input.", "usage": "Match length to the issued code. Retain leading zeroes and allow pasting the complete value."},
       "category": "Form Controls",
       "priority": "P1",
       "phase": 3,
@@ -850,6 +867,7 @@
     {
       "id": "file-input",
       "name": "FileInput",
+      "documentation": {"summary": "Opens the native file chooser.", "usage": "Use accept to guide file selection. Validate type and size again on the server before processing."},
       "category": "Form Controls",
       "priority": "P1",
       "phase": 3,
@@ -918,6 +936,7 @@
     {
       "id": "label",
       "name": "Label",
+      "documentation": {"summary": "Provides a visible name for a form control.", "usage": "Match htmlFor to the input id so clicking the label focuses the control."},
       "category": "Form Utilities",
       "priority": "P0",
       "phase": 3,
@@ -952,6 +971,7 @@
     {
       "id": "field",
       "name": "Field",
+      "documentation": {"summary": "Connects a label and supporting text to a control.", "usage": "Pass one control as the child. Explain how to correct a value when supplying an error."},
       "category": "Form Utilities",
       "priority": "P0",
       "phase": 3,
@@ -986,6 +1006,7 @@
     {
       "id": "form-message",
       "name": "FormMessage",
+      "documentation": {"summary": "Shows feedback about a field value.", "usage": "Associate the message with its control through aria-describedby and state the next step in words."},
       "category": "Form Utilities",
       "priority": "P0",
       "phase": 3,
@@ -1020,6 +1041,7 @@
     {
       "id": "form-description",
       "name": "FormDescription",
+      "documentation": {"summary": "Adds persistent guidance to a field.", "usage": "Explain the expected format before entry. Connect the description to the input by id."},
       "category": "Form Utilities",
       "priority": "P0",
       "phase": 3,
@@ -1054,6 +1076,7 @@
     {
       "id": "input-group",
       "name": "InputGroup",
+      "documentation": {"summary": "Places fixed context beside an input.", "usage": "Use adornments for units or prefixes while keeping the editable value separate."},
       "category": "Form Utilities",
       "priority": "P0",
       "phase": 3,
@@ -1088,6 +1111,7 @@
     {
       "id": "fieldset",
       "name": "Fieldset",
+      "documentation": {"summary": "Groups related form controls under a native legend.", "usage": "Keep the legend short because screen readers may repeat it for each control."},
       "category": "Form Utilities",
       "priority": "P1",
       "phase": 3,
@@ -1122,6 +1146,7 @@
     {
       "id": "card",
       "name": "Card",
+      "documentation": {"summary": "Groups content about one subject into a single surface.", "usage": "Let the content determine height. Use the header for identity and footer for related actions."},
       "category": "Data Display",
       "priority": "P0",
       "phase": 4,
@@ -1156,6 +1181,7 @@
     {
       "id": "badge",
       "name": "Badge",
+      "documentation": {"summary": "Highlights a short label or status.", "usage": "Include text that conveys the meaning of the color. Use a domain status component for payment states."},
       "category": "Data Display",
       "priority": "P0",
       "phase": 4,
@@ -1190,6 +1216,7 @@
     {
       "id": "avatar",
       "name": "Avatar",
+      "documentation": {"summary": "Represents a person or team with a photo or initials.", "usage": "Supply alt text for meaningful images. Provide initials for missing images and use shape for square marks."},
       "category": "Data Display",
       "priority": "P0",
       "phase": 4,
@@ -1224,6 +1251,7 @@
     {
       "id": "table",
       "name": "Table",
+      "documentation": {"summary": "Displays comparable values in rows and columns.", "usage": "Use a caption to name the table and scoped header cells to identify columns."},
       "category": "Data Display",
       "priority": "P0",
       "phase": 4,
@@ -1258,6 +1286,7 @@
     {
       "id": "statistic",
       "name": "Statistic",
+      "documentation": {"summary": "Pairs a metric with its label and optional context.", "usage": "Add a unit when the number alone is ambiguous and explain the comparison period."},
       "category": "Data Display",
       "priority": "P0",
       "phase": 4,
@@ -1292,6 +1321,7 @@
     {
       "id": "avatar-group",
       "name": "AvatarGroup",
+      "documentation": {"summary": "Shows the members of a group in limited space.", "usage": "Give each member a stable id and set maxVisible to reserve room for overflow."},
       "category": "Data Display",
       "priority": "P1",
       "phase": 4,
@@ -1326,6 +1356,7 @@
     {
       "id": "description-list",
       "name": "DescriptionList",
+      "documentation": {"summary": "Pairs descriptive terms with their values.", "usage": "Use a separate DescriptionListItem for each fact. Prefer a table when multiple rows share columns."},
       "category": "Data Display",
       "priority": "P1",
       "phase": 4,
@@ -1360,6 +1391,7 @@
     {
       "id": "list",
       "name": "List",
+      "documentation": {"summary": "Groups related items in a semantic list.", "usage": "Use an ordered list when the sequence matters. Keep actions inside their corresponding items."},
       "category": "Data Display",
       "priority": "P1",
       "phase": 4,
@@ -1394,6 +1426,7 @@
     {
       "id": "tag",
       "name": "Tag",
+      "documentation": {"summary": "Labels an item with a short category.", "usage": "Keep the vocabulary consistent so readers can compare labels at a glance."},
       "category": "Data Display",
       "priority": "P1",
       "phase": 4,
@@ -1428,6 +1461,7 @@
     {
       "id": "timeline",
       "name": "Timeline",
+      "documentation": {"summary": "Arranges events in a meaningful sequence.", "usage": "Use stable event ids, include time context in the copy and keep ordering consistent."},
       "category": "Data Display",
       "priority": "P1",
       "phase": 4,
@@ -1462,6 +1496,7 @@
     {
       "id": "code-block",
       "name": "CodeBlock",
+      "documentation": {"summary": "Preserves formatting for a multi-line code example.", "usage": "Supply a filename or accessible name to distinguish nearby examples."},
       "category": "Data Display",
       "priority": "P1",
       "phase": 4,
@@ -1496,6 +1531,7 @@
     {
       "id": "copy-button",
       "name": "CopyButton",
+      "documentation": {"summary": "Copies a supplied string to the clipboard.", "usage": "Describe the copied value in the label and announce both success and failure."},
       "category": "Data Display",
       "priority": "P1",
       "phase": 4,
@@ -1530,6 +1566,7 @@
     {
       "id": "alert",
       "name": "Alert",
+      "documentation": {"summary": "Draws attention to information within a page.", "usage": "Place the message near the relevant content. Reserve urgent announcements for time-sensitive changes."},
       "category": "Feedback",
       "priority": "P0",
       "phase": 4,
@@ -1564,6 +1601,7 @@
     {
       "id": "toast",
       "name": "Toast",
+      "documentation": {"summary": "Announces a short outcome without moving focus.", "usage": "Let long messages wrap. Keep important information available elsewhere after dismissal."},
       "category": "Feedback",
       "priority": "P0",
       "phase": 4,
@@ -1598,6 +1636,7 @@
     {
       "id": "progress",
       "name": "Progress",
+      "documentation": {"summary": "Shows how much of a task is complete.", "usage": "Use a known maximum for measured progress. Use Spinner for a wait of unknown duration."},
       "category": "Feedback",
       "priority": "P0",
       "phase": 4,
@@ -1632,6 +1671,7 @@
     {
       "id": "spinner",
       "name": "Spinner",
+      "documentation": {"summary": "Indicates that work is still in progress.", "usage": "Give standalone indicators a meaningful label. Mark them decorative if nearby text already announces the wait."},
       "category": "Feedback",
       "priority": "P0",
       "phase": 4,
@@ -1666,6 +1706,7 @@
     {
       "id": "skeleton",
       "name": "Skeleton",
+      "documentation": {"summary": "Reserves space while the next piece of content loads.", "usage": "Match the shape of the expected content and mark the containing region busy until it arrives."},
       "category": "Feedback",
       "priority": "P0",
       "phase": 4,
@@ -1700,6 +1741,7 @@
     {
       "id": "empty-state",
       "name": "EmptyState",
+      "documentation": {"summary": "Explains why a collection has no items.", "usage": "Distinguish a new collection from a search with no matches and suggest a next step."},
       "category": "Feedback",
       "priority": "P0",
       "phase": 4,
@@ -1734,6 +1776,7 @@
     {
       "id": "error-state",
       "name": "ErrorState",
+      "documentation": {"summary": "Explains when a view cannot load.", "usage": "Describe a safe recovery step without exposing raw technical details."},
       "category": "Feedback",
       "priority": "P1",
       "phase": 4,
@@ -1768,6 +1811,7 @@
     {
       "id": "banner",
       "name": "Banner",
+      "documentation": {"summary": "Communicates information relevant across a whole view.", "usage": "Place it above the affected area and keep the message short enough to scan."},
       "category": "Feedback",
       "priority": "P1",
       "phase": 4,
@@ -1802,6 +1846,7 @@
     {
       "id": "result",
       "name": "Result",
+      "documentation": {"summary": "Summarizes the outcome of a completed flow.", "usage": "State the outcome clearly and explain what the user can do next."},
       "category": "Feedback",
       "priority": "P1",
       "phase": 4,
@@ -1836,6 +1881,7 @@
     {
       "id": "dialog",
       "name": "Dialog",
+      "documentation": {"summary": "Opens a focused task above the current view.", "usage": "Give the dialog a title. Press Escape to close and return focus to the trigger."},
       "category": "Overlays",
       "priority": "P0",
       "phase": 5,
@@ -1870,6 +1916,7 @@
     {
       "id": "alert-dialog",
       "name": "AlertDialog",
+      "documentation": {"summary": "Asks for an explicit decision before a consequential action.", "usage": "Name the action in the confirmation label and make cancellation easy to find."},
       "category": "Overlays",
       "priority": "P0",
       "phase": 5,
@@ -1904,6 +1951,7 @@
     {
       "id": "drawer",
       "name": "Drawer",
+      "documentation": {"summary": "Shows a task in a panel along the viewport edge.", "usage": "Choose a logical side so the panel follows the reading direction. Provide a clear close label."},
       "category": "Overlays",
       "priority": "P0",
       "phase": 5,
@@ -1938,6 +1986,7 @@
     {
       "id": "popover",
       "name": "Popover",
+      "documentation": {"summary": "Opens supporting information beside its trigger.", "usage": "Give the panel a title and use a focusable trigger. Press Escape to dismiss it."},
       "category": "Overlays",
       "priority": "P0",
       "phase": 5,
@@ -1972,6 +2021,7 @@
     {
       "id": "tooltip",
       "name": "Tooltip",
+      "documentation": {"summary": "Reveals a short hint on hover or keyboard focus.", "usage": "Keep essential instructions visible and avoid placing interactive controls inside the hint."},
       "category": "Overlays",
       "priority": "P0",
       "phase": 5,
@@ -2006,6 +2056,7 @@
     {
       "id": "dropdown-menu",
       "name": "DropdownMenu",
+      "documentation": {"summary": "Presents actions attached to a trigger.", "usage": "Use arrow keys to navigate and Enter to select. Identify each command with a stable id."},
       "category": "Overlays",
       "priority": "P0",
       "phase": 5,
@@ -2040,6 +2091,7 @@
     {
       "id": "context-menu",
       "name": "ContextMenu",
+      "documentation": {"summary": "Shows actions for a specific target.", "usage": "Right-click the target or use its keyboard menu shortcut. Offer another visible route to essential actions."},
       "category": "Overlays",
       "priority": "P1",
       "phase": 5,
@@ -2074,6 +2126,7 @@
     {
       "id": "hover-card",
       "name": "HoverCard",
+      "documentation": {"summary": "Previews related information without opening a new page.", "usage": "Make the trigger keyboard accessible and keep the full information available at the destination."},
       "category": "Overlays",
       "priority": "P1",
       "phase": 5,
@@ -2142,6 +2195,7 @@
     {
       "id": "tabs",
       "name": "Tabs",
+      "documentation": {"summary": "Switches between related panels in the same view.", "usage": "Use short labels and a unique value for each panel. Move between tabs with arrow keys."},
       "category": "Navigation",
       "priority": "P0",
       "phase": 5,
@@ -2176,6 +2230,7 @@
     {
       "id": "breadcrumb",
       "name": "Breadcrumb",
+      "documentation": {"summary": "Shows the current page within a hierarchy.", "usage": "Link ancestor pages and keep the final item as the current location."},
       "category": "Navigation",
       "priority": "P0",
       "phase": 5,
@@ -2210,6 +2265,7 @@
     {
       "id": "pagination",
       "name": "Pagination",
+      "documentation": {"summary": "Navigates a collection one page at a time.", "usage": "Use real page URLs so visitors can bookmark their position. Label previous and next actions explicitly."},
       "category": "Navigation",
       "priority": "P0",
       "phase": 5,
@@ -2244,6 +2300,7 @@
     {
       "id": "sidebar",
       "name": "Sidebar",
+      "documentation": {"summary": "Organizes navigation into persistent groups.", "usage": "Give each destination an icon and a clear label so collapsed navigation remains understandable."},
       "category": "Navigation",
       "priority": "P0",
       "phase": 5,
@@ -2278,6 +2335,7 @@
     {
       "id": "navigation-menu",
       "name": "NavigationMenu",
+      "documentation": {"summary": "Links the main destinations in a product.", "usage": "Use descriptive labels and reserve the current marker for the active destination."},
       "category": "Navigation",
       "priority": "P1",
       "phase": 5,
@@ -2312,6 +2370,7 @@
     {
       "id": "stepper",
       "name": "Stepper",
+      "documentation": {"summary": "Shows progress through a sequence of steps.", "usage": "Use a stable id for the current step and localize the labels for completed, current and upcoming steps."},
       "category": "Navigation",
       "priority": "P1",
       "phase": 5,
@@ -2346,6 +2405,7 @@
     {
       "id": "segmented-control",
       "name": "SegmentedControl",
+      "documentation": {"summary": "Switches between a few mutually exclusive values.", "usage": "Keep options short and comparable. Use tabs when each choice reveals a separate panel."},
       "category": "Navigation",
       "priority": "P1",
       "phase": 5,
@@ -2482,6 +2542,7 @@
     {
       "id": "box",
       "name": "Box",
+      "documentation": {"summary": "Applies spacing and a surface to a semantic element.", "usage": "Choose the element for its meaning and apply padding from the spacing scale."},
       "category": "Layout",
       "priority": "P0",
       "phase": 2,
@@ -2516,6 +2577,7 @@
     {
       "id": "container",
       "name": "Container",
+      "documentation": {"summary": "Constrains page content to a readable width.", "usage": "Use the available width and gutter options to keep sections aligned across screen sizes."},
       "category": "Layout",
       "priority": "P0",
       "phase": 2,
@@ -2550,6 +2612,7 @@
     {
       "id": "stack",
       "name": "Stack",
+      "documentation": {"summary": "Arranges children vertically.", "usage": "The default gap is zero. Choose a gap explicitly to separate related items."},
       "category": "Layout",
       "priority": "P0",
       "phase": 2,
@@ -2584,6 +2647,7 @@
     {
       "id": "inline",
       "name": "Inline",
+      "documentation": {"summary": "Places items side by side.", "usage": "Spacing starts at zero. Choose a gap and enable wrapping for narrow containers."},
       "category": "Layout",
       "priority": "P0",
       "phase": 2,
@@ -2618,6 +2682,7 @@
     {
       "id": "grid",
       "name": "Grid",
+      "documentation": {"summary": "Aligns children in columns.", "usage": "Set a column count for a fixed structure or a minimum column size for a flowing layout. Gap defaults to zero."},
       "category": "Layout",
       "priority": "P0",
       "phase": 2,
@@ -2652,6 +2717,7 @@
     {
       "id": "separator",
       "name": "Separator",
+      "documentation": {"summary": "Divides neighboring content into distinct sections.", "usage": "Choose the orientation that matches the layout. Mark purely visual rules as decorative."},
       "category": "Layout",
       "priority": "P0",
       "phase": 2,
@@ -2686,6 +2752,7 @@
     {
       "id": "scroll-area",
       "name": "ScrollArea",
+      "documentation": {"summary": "Contains scrolling within a named region.", "usage": "Give the area a unique accessible name and make sure its contents remain reachable by keyboard."},
       "category": "Layout",
       "priority": "P1",
       "phase": 2,
@@ -2720,6 +2787,7 @@
     {
       "id": "aspect-ratio",
       "name": "AspectRatio",
+      "documentation": {"summary": "Reserves a proportional area for media.", "usage": "Set the ratio to the expected width divided by height to avoid layout shifts."},
       "category": "Layout",
       "priority": "P1",
       "phase": 2,
@@ -2754,6 +2822,7 @@
     {
       "id": "spacer",
       "name": "Spacer",
+      "documentation": {"summary": "Fills unused space between elements in a flexible layout.", "usage": "Use a gap for fixed spacing. Place a spacer between groups that should move to opposite edges."},
       "category": "Layout",
       "priority": "P1",
       "phase": 2,
@@ -2822,6 +2891,7 @@
     {
       "id": "text",
       "name": "Text",
+      "documentation": {"summary": "Renders body copy with the Suna type scale.", "usage": "Choose the semantic element independently of text size. Keep long copy readable at high zoom."},
       "category": "Typography",
       "priority": "P0",
       "phase": 2,
@@ -2856,6 +2926,7 @@
     {
       "id": "heading",
       "name": "Heading",
+      "documentation": {"summary": "Introduces a section in the document outline.", "usage": "Choose the heading level for the surrounding structure before adjusting its visual size."},
       "category": "Typography",
       "priority": "P0",
       "phase": 2,
@@ -2890,6 +2961,7 @@
     {
       "id": "caption",
       "name": "Caption",
+      "documentation": {"summary": "Provides supporting text for nearby content.", "usage": "Use a caption for short context such as units or a timestamp. Keep critical instructions in body text."},
       "category": "Typography",
       "priority": "P0",
       "phase": 2,
@@ -2924,6 +2996,7 @@
     {
       "id": "code",
       "name": "Code",
+      "documentation": {"summary": "Marks a short code fragment within a sentence.", "usage": "Use CodeBlock for longer examples that need preserved line breaks."},
       "category": "Typography",
       "priority": "P1",
       "phase": 2,
@@ -2958,6 +3031,7 @@
     {
       "id": "strong",
       "name": "Strong",
+      "documentation": {"summary": "Marks text as especially important.", "usage": "Use native strong semantics for important words. The canonical weight is 600."},
       "category": "Typography",
       "priority": "P1",
       "phase": 2,
@@ -2992,6 +3066,7 @@
     {
       "id": "emphasis",
       "name": "Emphasis",
+      "documentation": {"summary": "Adds stress to a phrase using native emphasis.", "usage": "Emphasize only the words that change the meaning of the sentence."},
       "category": "Typography",
       "priority": "P1",
       "phase": 2,
@@ -3026,6 +3101,7 @@
     {
       "id": "accordion",
       "name": "Accordion",
+      "documentation": {"summary": "Expands details beneath a sequence of headings.", "usage": "Choose a heading level that fits the page and use a unique value per item."},
       "category": "Advanced",
       "priority": "P0",
       "phase": 6,
@@ -3060,6 +3136,7 @@
     {
       "id": "combobox",
       "name": "Combobox",
+      "documentation": {"summary": "Filters available options as the user types.", "usage": "Give the input an accessible name. Keep typed text separate from the selected value."},
       "category": "Advanced",
       "priority": "P1",
       "phase": 6,
@@ -3094,6 +3171,7 @@
     {
       "id": "command",
       "name": "Command",
+      "documentation": {"summary": "Finds and runs actions from a searchable palette.", "usage": "Use concise action names. Open the palette and type to narrow the list."},
       "category": "Advanced",
       "priority": "P1",
       "phase": 6,
@@ -3128,6 +3206,7 @@
     {
       "id": "calendar",
       "name": "Calendar",
+      "documentation": {"summary": "Selects a calendar day with localized labels.", "usage": "Use calendar date strings without time zones. Pass an explicit locale for weekday ordering."},
       "category": "Advanced",
       "priority": "P1",
       "phase": 6,
@@ -3162,6 +3241,7 @@
     {
       "id": "date-picker",
       "name": "DatePicker",
+      "documentation": {"summary": "Combines date entry with a calendar.", "usage": "Provide localized field, trigger and error labels. Store the selected day as a calendar date."},
       "category": "Advanced",
       "priority": "P1",
       "phase": 6,
@@ -3196,6 +3276,7 @@
     {
       "id": "date-range-picker",
       "name": "DateRangePicker",
+      "documentation": {"summary": "Collects the start and end of a date interval.", "usage": "Label both boundaries and distinguish an incomplete range from an invalid date."},
       "category": "Advanced",
       "priority": "P1",
       "phase": 6,
@@ -3230,6 +3311,7 @@
     {
       "id": "data-table",
       "name": "DataTable",
+      "documentation": {"summary": "Maps structured rows to named columns.", "usage": "Use stable row ids and an accessible caption. Supply a cell renderer for each column."},
       "category": "Advanced",
       "priority": "P1",
       "phase": 6,
@@ -3298,6 +3380,7 @@
     {
       "id": "amount",
       "name": "Amount",
+      "documentation": {"summary": "Formats an exact amount in a specified currency.", "usage": "Pass integer minor units as a string. Supply the currency exponent used by your data source and avoid floating-point conversions."},
       "category": "Financial",
       "priority": "P0",
       "phase": 7,
@@ -3332,6 +3415,7 @@
     {
       "id": "payment-status",
       "name": "PaymentStatus",
+      "documentation": {"summary": "Displays the payment lifecycle state.", "usage": "Pass the payment state from the service. Authorization alone does not mean funds have been captured."},
       "category": "Financial",
       "priority": "P0",
       "phase": 7,
@@ -3366,6 +3450,7 @@
     {
       "id": "transaction-status",
       "name": "TransactionStatus",
+      "documentation": {"summary": "Displays the outcome of an individual transaction.", "usage": "Keep unknown outcomes distinct from failure. Never trigger a retry from a displayed status."},
       "category": "Financial",
       "priority": "P0",
       "phase": 7,
@@ -3400,6 +3485,7 @@
     {
       "id": "currency-input",
       "name": "CurrencyInput",
+      "documentation": {"summary": "Edits an amount with its currency in view.", "usage": "Keep the editable string separate from posted minor units. Validate scale before submitting."},
       "category": "Financial",
       "priority": "P1",
       "phase": 7,
@@ -3434,6 +3520,7 @@
     {
       "id": "currency-select",
       "name": "CurrencySelect",
+      "documentation": {"summary": "Offers the currencies allowed for an operation.", "usage": "Supply eligible ISO currency codes from the application. Changing a selection does not convert the amount."},
       "category": "Financial",
       "priority": "P1",
       "phase": 7,
@@ -3468,6 +3555,7 @@
     {
       "id": "payment-method",
       "name": "PaymentMethod",
+      "documentation": {"summary": "Identifies a payment method using a brand and masked digits.", "usage": "Provide only the final four digits. Never pass full card numbers or security codes to this view."},
       "category": "Financial",
       "priority": "P1",
       "phase": 7,
@@ -3502,6 +3590,7 @@
     {
       "id": "transaction-id",
       "name": "TransactionId",
+      "documentation": {"summary": "Presents an opaque transaction reference.", "usage": "Preserve the exact identifier including case and leading zeroes. Enable copying only for authorized viewers."},
       "category": "Financial",
       "priority": "P1",
       "phase": 7,
@@ -3536,6 +3625,7 @@
     {
       "id": "balance-display",
       "name": "BalanceDisplay",
+      "documentation": {"summary": "Pairs a balance label with an exact monetary value.", "usage": "Use the balance returned by the service and its authoritative exponent. Keep available and pending balances separate."},
       "category": "Financial",
       "priority": "P1",
       "phase": 7,

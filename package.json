@@ -11,7 +11,6 @@
     "typecheck": "turbo run typecheck",
     "test:unit": "turbo run test:built",
     "lint": "turbo run lint",
-    "test:docs": "node --test apps/suna/test/*.test.mjs",
     "spec:verify": "python3 -B tooling/development/quality/verify_specifications.py",
     "test:pack": "python3 -B -m unittest discover -s tooling/development/suna -p test_artifacts.py",
     "suna:pack": "python3 -B tooling/development/suna/pack.py",
