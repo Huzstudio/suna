@@ -2,6 +2,7 @@ import type { ComponentPropsWithRef, ReactElement, ReactNode } from "react";
 import { Link } from "./link.js";
 
 export type PaginationSize = "sm" | "md" | "lg";
+export type PaginationVariant = "default" | "numbers" | "controls";
 
 type PageItem = number | "start-ellipsis" | "end-ellipsis";
 
@@ -17,6 +18,8 @@ export type PaginationProps = Omit<ComponentPropsWithRef<"nav">, "aria-label" | 
   previousLabel: string;
   nextLabel: string;
   size?: PaginationSize;
+  /** Choose numbered pages, directional links, or both. */
+  variant?: PaginationVariant;
   /** Optional caller-provided range summary, such as “1–20 of 84”. */
   rangeSummary?: ReactNode;
 };
@@ -60,6 +63,7 @@ export function Pagination({
   previousLabel,
   nextLabel,
   size = "md",
+  variant = "default",
   rangeSummary,
   ...navProps
 }: PaginationProps): ReactElement {
@@ -79,27 +83,28 @@ export function Pagination({
     throw new TypeError("Pagination requires non-empty previous and next labels");
   }
 
-  const pageItems = getPageItems(currentPage, pageCount);
+  const pageItems = variant === "controls" ? [] : getPageItems(currentPage, pageCount);
+  function direction(slot: "previous" | "next", name: string, page: number) {
+    return (
+      <li>
+        {page >= 1 && page <= pageCount ? (
+          <Link href={getPageHref(page)} aria-label={name} data-slot={slot}>
+            {name}
+          </Link>
+        ) : (
+          <span aria-disabled="true" data-disabled="true" data-slot={slot}>
+            {name}
+          </span>
+        )}
+      </li>
+    );
+  }
 
   return (
     <nav {...navProps} aria-label={label} data-suna-component="pagination" data-size={size}>
       {rangeSummary != null && <p data-slot="range-summary">{rangeSummary}</p>}
       <ul data-slot="pages">
-        <li>
-          {currentPage > 1 ? (
-            <Link
-              href={getPageHref(currentPage - 1)}
-              aria-label={previousLabel}
-              data-slot="previous"
-            >
-              {previousLabel}
-            </Link>
-          ) : (
-            <span aria-disabled="true" data-disabled="true" data-slot="previous">
-              {previousLabel}
-            </span>
-          )}
-        </li>
+        {variant !== "numbers" && direction("previous", previousLabel, currentPage - 1)}
         {pageItems.map((item) => {
           if (typeof item === "string") {
             return (
@@ -130,17 +135,7 @@ export function Pagination({
             </li>
           );
         })}
-        <li>
-          {currentPage < pageCount ? (
-            <Link href={getPageHref(currentPage + 1)} aria-label={nextLabel} data-slot="next">
-              {nextLabel}
-            </Link>
-          ) : (
-            <span aria-disabled="true" data-disabled="true" data-slot="next">
-              {nextLabel}
-            </span>
-          )}
-        </li>
+        {variant !== "numbers" && direction("next", nextLabel, currentPage + 1)}
       </ul>
     </nav>
   );

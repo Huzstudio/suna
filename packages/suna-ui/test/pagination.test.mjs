@@ -96,6 +96,17 @@ test("Pagination renders all pages for a short range and disables both ends on o
   );
 });
 
+test("Pagination supports numbered and directional layouts", () => {
+  const numbers = renderPagination({ variant: "numbers" });
+  assert.doesNotMatch(numbers, /data-slot="(?:previous|next)"/);
+  assert.match(numbers, /aria-current="page"/);
+
+  const controls = renderPagination({ variant: "controls" });
+  assert.match(controls, /<a(?=[^>]*href="\/payments\?page=2")(?=[^>]*data-slot="previous")/);
+  assert.match(controls, /<a(?=[^>]*href="\/payments\?page=4")(?=[^>]*data-slot="next")/);
+  assert.doesNotMatch(controls, /data-slot="(?:page|current-page|ellipsis)"/);
+});
+
 test("Pagination rejects invalid ranges and unlabeled landmarks", () => {
   assert.throws(() => renderPagination({ currentPage: 0 }), /within a positive page count/);
   assert.throws(
