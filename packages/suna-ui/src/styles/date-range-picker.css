@@ -12,9 +12,11 @@
 }
 @layer suna.components {
   [data-suna-component="popover"]:has([data-suna-range-months]) {
+    --_range-inset: var(--suna-semantic-spacing-space-xs-px);
+    padding: var(--_range-inset);
     inline-size: calc(
       2 * var(--suna-component-sizing-date-picker-width-value) + 2 *
-        var(--suna-semantic-spacing-space-md-px) + 2 *
+        var(--_range-inset) + 2 *
         var(--suna-primitive-border-di-er-bile-enler-popover-width-px)
     );
   }
@@ -26,6 +28,7 @@
 
 @layer suna.components {
   [data-suna-range-months] > [data-suna-component="calendar"] {
+    padding: var(--suna-semantic-spacing-space-xs-px);
     border: 0;
     background: transparent;
   }
