@@ -27,8 +27,8 @@ function forwardRefValue(ref: Ref<HTMLElement> | undefined, node: HTMLElement | 
 type RefElementProps = { readonly ref?: Ref<HTMLElement> };
 
 function getRunningFiniteAnimations(element: HTMLElement): Animation[] {
-  return element.getAnimations().filter((animation) => {
-    if (animation.playState === "finished" || animation.playState === "idle") return false;
+  return (element.getAnimations?.() ?? []).filter((animation) => {
+    if (animation.playState !== "running" || animation.playbackRate === 0) return false;
     return animation.effect?.getTiming().iterations !== Number.POSITIVE_INFINITY;
   });
 }

@@ -48,6 +48,44 @@ test("DataTable renders the supplied sorted order and announces the active sort 
   assert.match(html, /aria-label="Sort by Name descending"/);
 });
 
+test("DataTable computes an exact sort key once per row and identifies one sorted header", () => {
+  const values = [];
+  const data = [
+    { id: "large", name: "Large", amount: "9007199254740993" },
+    { id: "small", name: "Small", amount: "9007199254740992" },
+    { id: "middle", name: "Middle", amount: "9007199254740993" },
+    { id: "largest", name: "Largest", amount: "9007199254740994" },
+  ];
+  const amount = {
+    ...columns[1],
+    sort: {
+      value(row) {
+        values.push(row.id);
+        return BigInt(row.amount);
+      },
+    },
+  };
+  const props = {
+    data,
+    columns: [columns[0], amount],
+    sort: {
+      columnId: "amount",
+      direction: "ascending",
+    },
+  };
+  const html = renderToStaticMarkup(table(props));
+  assert.deepEqual(
+    values,
+    data.map(({ id }) => id),
+  );
+  assert.deepEqual(html.match(/aria-sort="[^"]+"/g), ['aria-sort="ascending"']);
+  assert.ok(html.indexOf(">Small<") < html.indexOf(">Large<"));
+  assert.ok(html.indexOf(">Large<") < html.indexOf(">Middle<"));
+  values.length = 0;
+  renderToStaticMarkup(table({ ...props, loading: true }));
+  assert.deepEqual(values, []);
+});
+
 test("DataTable renders explicit loading and empty states as status text", () => {
   const loading = renderToStaticMarkup(
     table({ loading: true, loadingMessage: "Loading transactions" }),
@@ -88,7 +126,10 @@ test("DataTable rejects duplicate row and column identities", () => {
 
 test("DataTable styles use only canonical Suna variables and preserve visible keyboard focus", () => {
   const css = readFileSync(new URL("../src/styles/data-table.css", import.meta.url), "utf8");
-  const tokens = readFileSync(requireThemesTool.resolve("@huzstudio/suna-tokens/tokens.css"), "utf8");
+  const tokens = readFileSync(
+    requireThemesTool.resolve("@huzstudio/suna-tokens/tokens.css"),
+    "utf8",
+  );
   const theme = readFileSync(
     new URL(import.meta.resolve("@huzstudio/suna-themes/css"), import.meta.url),
     "utf8",

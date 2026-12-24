@@ -22,12 +22,27 @@ test("Amount preserves currency-specific exponents and negative sub-unit values"
 
 test("Amount returns an explicit unavailable value for invalid scale or currency", () => {
   assert.equal(formatMinorAmount("12.3", "USD", 2, "en-US"), null);
+  assert.equal(formatMinorAmount(Number("900719925474099400"), "USD", 2, "en-US"), null);
   assert.equal(formatMinorAmount("123", "USD", 0, "en-US"), null);
   assert.equal(formatMinorAmount("123", "ZZZ", 2, "en-US"), null);
   const html = renderToStaticMarkup(
     h(Amount, { amountMinor: "12.3", currency: "USD", exponent: 2 }),
   );
   assert.match(html, /data-invalid="" aria-label="Amount unavailable">—<\/span>/);
+});
+
+test("Amount preserves localized fraction digits, separators and sign placement", () => {
+  for (const [minor, currency, exponent, locale, reference] of [
+    ["-1", "USD", 2, "ar-EG", -0.01],
+    ["-12000", "KWD", 3, "fr-FR", -12],
+    ["10002", "TRY", 2, "tr-TR", 100.02],
+  ]) {
+    const expected = new Intl.NumberFormat(locale, { style: "currency", currency }).format(
+      reference,
+    );
+    assert.equal(formatMinorAmount(minor, currency, exponent, locale), expected);
+  }
+  assert.equal(formatMinorAmount("-0", "USD", 2, "en-US"), "$0.00");
 });
 
 test("Amount refuses an invalid locale without a fallback currency conversion", () => {

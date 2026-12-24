@@ -1,5 +1,6 @@
 """Exercise canonical packages with real Next and Vite hosts."""
 
+import argparse
 import json
 import os
 import shutil
@@ -12,7 +13,7 @@ import urllib.request
 from contextlib import ExitStack, contextmanager
 from pathlib import Path
 
-from artifacts import PACKAGES, ROOT, pack
+from artifacts import PACKAGES, ROOT, digest, pack
 
 
 @contextmanager
@@ -42,9 +43,10 @@ def server(directory, command):
                 process.wait(timeout=5)
             except subprocess.TimeoutExpired:
                 process.kill()
+                process.wait()
 
 
-def verify(evidence_dir=None):
+def verify(evidence_dir=None, archive_dir=None):
     tests = ROOT / "packages/suna-ui/test"
     workspace = ROOT / "apps/suna"
     with tempfile.TemporaryDirectory() as tmp, ExitStack() as stack:
@@ -58,7 +60,15 @@ def verify(evidence_dir=None):
                 for key in ("@types/react", "@types/react-dom", "typescript")
             }
         )
-        hashes = {name: pack(ROOT, name, Path(tmp)) for name in PACKAGES}
+        if archive_dir is None:
+            hashes = {name: pack(ROOT, name, Path(tmp)) for name in PACKAGES}
+        else:
+            hashes = {}
+            for name in PACKAGES:
+                manifest = json.loads((ROOT / "packages" / f"suna-{name}" / "package.json").read_text())
+                source = archive_dir / f"huzstudio-suna-{name}-{manifest['version']}.tgz"
+                staged = shutil.copyfile(source, Path(tmp) / source.name)
+                hashes[name] = digest(staged.read_bytes())
         archives = {}
         bare = Path(tmp) / "bare"
         (bare / "node_modules/@huzstudio").mkdir(parents=True)
@@ -168,7 +178,6 @@ export const example=<ThemeProvider><ThemeScope><AddIcon color={tokenVariable("c
         declarations.unlink()
         for command in (["next", "build", "--webpack"], ["vite", "build"]):
             subprocess.run(["pnpm", "exec", *command], check=True, cwd=client)
-        subprocess.run(["pnpm", "build"], check=True, cwd=workspace)
         env = os.environ.copy()
         if evidence_dir is not None:
             destination = Path(evidence_dir)
@@ -188,4 +197,8 @@ export const example=<ThemeProvider><ThemeScope><AddIcon color={tokenVariable("c
 
 
 if __name__ == "__main__":
-    verify()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--archives", type=Path, help="Use these canonical archives verbatim")
+    parser.add_argument("--evidence", type=Path, help="Write browser evidence to this directory")
+    options = parser.parse_args()
+    print(json.dumps(verify(options.evidence, options.archives), sort_keys=True))

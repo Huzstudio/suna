@@ -1,0 +1,631 @@
+{
+  "families": [
+    {
+      "checks": {
+        "allSourceSupportedRequestedCodepoints": {
+          "missingFromSubset": [],
+          "sourceSupported": 250,
+          "subsetPreserved": 250
+        },
+        "combiningMarks": {
+          "range": "U+0300-U+036F",
+          "requiredAcute": {
+            "source": {
+              "missing": [],
+              "present": 1,
+              "required": 1
+            },
+            "subset": {
+              "missing": [],
+              "present": 1,
+              "required": 1
+            }
+          },
+          "sourceSupported": 21,
+          "subsetSupported": 21
+        },
+        "englishAndDigits": {
+          "source": {
+            "missing": [],
+            "present": 62,
+            "required": 62
+          },
+          "subset": {
+            "missing": [],
+            "present": 62,
+            "required": 62
+          }
+        },
+        "nativeFinancialSymbols": {
+          "source": {
+            "missing": [],
+            "present": 7,
+            "required": 7
+          },
+          "subset": {
+            "missing": [],
+            "present": 7,
+            "required": 7
+          }
+        },
+        "russianCyrillic": {
+          "source": {
+            "missing": [
+              "U+0401",
+              "U+0410",
+              "U+0411",
+              "U+0412",
+              "U+0413",
+              "U+0414",
+              "U+0415",
+              "U+0416",
+              "U+0417",
+              "U+0418",
+              "U+0419",
+              "U+041A",
+              "U+041B",
+              "U+041C",
+              "U+041D",
+              "U+041E",
+              "U+041F",
+              "U+0420",
+              "U+0421",
+              "U+0422",
+              "U+0423",
+              "U+0424",
+              "U+0425",
+              "U+0426",
+              "U+0427",
+              "U+0428",
+              "U+0429",
+              "U+042A",
+              "U+042B",
+              "U+042C",
+              "U+042D",
+              "U+042E",
+              "U+042F",
+              "U+0430",
+              "U+0431",
+              "U+0432",
+              "U+0433",
+              "U+0434",
+              "U+0435",
+              "U+0436",
+              "U+0437",
+              "U+0438",
+              "U+0439",
+              "U+043A",
+              "U+043B",
+              "U+043C",
+              "U+043D",
+              "U+043E",
+              "U+043F",
+              "U+0440",
+              "U+0441",
+              "U+0442",
+              "U+0443",
+              "U+0444",
+              "U+0445",
+              "U+0446",
+              "U+0447",
+              "U+0448",
+              "U+0449",
+              "U+044A",
+              "U+044B",
+              "U+044C",
+              "U+044D",
+              "U+044E",
+              "U+044F",
+              "U+0451"
+            ],
+            "present": 0,
+            "required": 66
+          },
+          "subset": {
+            "missing": [
+              "U+0401",
+              "U+0410",
+              "U+0411",
+              "U+0412",
+              "U+0413",
+              "U+0414",
+              "U+0415",
+              "U+0416",
+              "U+0417",
+              "U+0418",
+              "U+0419",
+              "U+041A",
+              "U+041B",
+              "U+041C",
+              "U+041D",
+              "U+041E",
+              "U+041F",
+              "U+0420",
+              "U+0421",
+              "U+0422",
+              "U+0423",
+              "U+0424",
+              "U+0425",
+              "U+0426",
+              "U+0427",
+              "U+0428",
+              "U+0429",
+              "U+042A",
+              "U+042B",
+              "U+042C",
+              "U+042D",
+              "U+042E",
+              "U+042F",
+              "U+0430",
+              "U+0431",
+              "U+0432",
+              "U+0433",
+              "U+0434",
+              "U+0435",
+              "U+0436",
+              "U+0437",
+              "U+0438",
+              "U+0439",
+              "U+043A",
+              "U+043B",
+              "U+043C",
+              "U+043D",
+              "U+043E",
+              "U+043F",
+              "U+0440",
+              "U+0441",
+              "U+0442",
+              "U+0443",
+              "U+0444",
+              "U+0445",
+              "U+0446",
+              "U+0447",
+              "U+0448",
+              "U+0449",
+              "U+044A",
+              "U+044B",
+              "U+044C",
+              "U+044D",
+              "U+044E",
+              "U+044F",
+              "U+0451"
+            ],
+            "present": 0,
+            "required": 66
+          }
+        },
+        "systemFallbackFinancialSymbols": {
+          "source": {
+            "missing": [
+              "U+20BA",
+              "U+20BD"
+            ],
+            "present": 0,
+            "required": 2
+          },
+          "subset": {
+            "missing": [
+              "U+20BA",
+              "U+20BD"
+            ],
+            "present": 0,
+            "required": 2
+          }
+        },
+        "turkish": {
+          "source": {
+            "missing": [],
+            "present": 14,
+            "required": 14
+          },
+          "subset": {
+            "missing": [],
+            "present": 14,
+            "required": 14
+          }
+        }
+      },
+      "fallback": "Unsupported Cyrillic, TRY and RUB characters are delegated to the CSS system-family fallback.",
+      "family": "Google Sans Flex",
+      "source": {
+        "archiveSha256": "41495334d1b91f928519fb60be24b08226ad7f6432e4e6dba2c890cba2eded8c",
+        "axes": [
+          {
+            "default": 18.0,
+            "maximum": 144.0,
+            "minimum": 1.0,
+            "tag": "opsz"
+          },
+          {
+            "default": 100.0,
+            "maximum": 151.0,
+            "minimum": 25.0,
+            "tag": "wdth"
+          },
+          {
+            "default": 400.0,
+            "maximum": 1000.0,
+            "minimum": 1.0,
+            "tag": "wght"
+          },
+          {
+            "default": 0.0,
+            "maximum": 100.0,
+            "minimum": 0.0,
+            "tag": "ROND"
+          },
+          {
+            "default": 0.0,
+            "maximum": 0.0,
+            "minimum": -10.0,
+            "tag": "slnt"
+          },
+          {
+            "default": 0.0,
+            "maximum": 100.0,
+            "minimum": 0.0,
+            "tag": "SPAC"
+          }
+        ],
+        "commit": "5d9c9bc687190eefd49a8b0c268ef881be0843f7",
+        "features": [
+          "aalt",
+          "calt",
+          "ccmp",
+          "dlig",
+          "dnom",
+          "frac",
+          "kern",
+          "liga",
+          "lnum",
+          "locl",
+          "mark",
+          "mkmk",
+          "numr",
+          "ordn",
+          "pnum",
+          "sinf",
+          "ss01",
+          "ss02",
+          "ss09",
+          "subs",
+          "sups",
+          "tnum",
+          "zero"
+        ],
+        "fontSha256": "91991e6a1bd26b78e40d3b9e10983754f57c321482d32dfe5068f3c6c1e33146",
+        "glyphCount": 541,
+        "release": "v6.000"
+      },
+      "subset": {
+        "axes": [
+          {
+            "default": 400.0,
+            "maximum": 1000.0,
+            "minimum": 1.0,
+            "tag": "wght"
+          }
+        ],
+        "bytes": 55544,
+        "features": [
+          "aalt",
+          "calt",
+          "ccmp",
+          "dlig",
+          "dnom",
+          "frac",
+          "kern",
+          "liga",
+          "lnum",
+          "locl",
+          "mark",
+          "mkmk",
+          "numr",
+          "ordn",
+          "pnum",
+          "sinf",
+          "ss01",
+          "ss02",
+          "ss09",
+          "subs",
+          "sups",
+          "tnum",
+          "zero"
+        ],
+        "file": "google-sans-flex-latin-variable.woff2",
+        "glyphCount": 250,
+        "sha256": "63626a4a23f2966347a21a45c563d732434427a970ce7b8a627d70fb0ca3b5c9"
+      }
+    },
+    {
+      "checks": {
+        "allSourceSupportedRequestedCodepoints": {
+          "missingFromSubset": [],
+          "sourceSupported": 243,
+          "subsetPreserved": 243
+        },
+        "combiningMarks": {
+          "range": "U+0300-U+036F",
+          "requiredAcute": {
+            "source": {
+              "missing": [],
+              "present": 1,
+              "required": 1
+            },
+            "subset": {
+              "missing": [],
+              "present": 1,
+              "required": 1
+            }
+          },
+          "sourceSupported": 19,
+          "subsetSupported": 19
+        },
+        "englishAndDigits": {
+          "source": {
+            "missing": [],
+            "present": 62,
+            "required": 62
+          },
+          "subset": {
+            "missing": [],
+            "present": 62,
+            "required": 62
+          }
+        },
+        "nativeFinancialSymbols": {
+          "source": {
+            "missing": [],
+            "present": 7,
+            "required": 7
+          },
+          "subset": {
+            "missing": [],
+            "present": 7,
+            "required": 7
+          }
+        },
+        "russianCyrillic": {
+          "source": {
+            "missing": [
+              "U+0401",
+              "U+0410",
+              "U+0411",
+              "U+0412",
+              "U+0413",
+              "U+0414",
+              "U+0415",
+              "U+0416",
+              "U+0417",
+              "U+0418",
+              "U+0419",
+              "U+041A",
+              "U+041B",
+              "U+041C",
+              "U+041D",
+              "U+041E",
+              "U+041F",
+              "U+0420",
+              "U+0421",
+              "U+0422",
+              "U+0423",
+              "U+0424",
+              "U+0425",
+              "U+0426",
+              "U+0427",
+              "U+0428",
+              "U+0429",
+              "U+042A",
+              "U+042B",
+              "U+042C",
+              "U+042D",
+              "U+042E",
+              "U+042F",
+              "U+0430",
+              "U+0431",
+              "U+0432",
+              "U+0433",
+              "U+0434",
+              "U+0435",
+              "U+0436",
+              "U+0437",
+              "U+0438",
+              "U+0439",
+              "U+043A",
+              "U+043B",
+              "U+043C",
+              "U+043D",
+              "U+043E",
+              "U+043F",
+              "U+0440",
+              "U+0441",
+              "U+0442",
+              "U+0443",
+              "U+0444",
+              "U+0445",
+              "U+0446",
+              "U+0447",
+              "U+0448",
+              "U+0449",
+              "U+044A",
+              "U+044B",
+              "U+044C",
+              "U+044D",
+              "U+044E",
+              "U+044F",
+              "U+0451"
+            ],
+            "present": 0,
+            "required": 66
+          },
+          "subset": {
+            "missing": [
+              "U+0401",
+              "U+0410",
+              "U+0411",
+              "U+0412",
+              "U+0413",
+              "U+0414",
+              "U+0415",
+              "U+0416",
+              "U+0417",
+              "U+0418",
+              "U+0419",
+              "U+041A",
+              "U+041B",
+              "U+041C",
+              "U+041D",
+              "U+041E",
+              "U+041F",
+              "U+0420",
+              "U+0421",
+              "U+0422",
+              "U+0423",
+              "U+0424",
+              "U+0425",
+              "U+0426",
+              "U+0427",
+              "U+0428",
+              "U+0429",
+              "U+042A",
+              "U+042B",
+              "U+042C",
+              "U+042D",
+              "U+042E",
+              "U+042F",
+              "U+0430",
+              "U+0431",
+              "U+0432",
+              "U+0433",
+              "U+0434",
+              "U+0435",
+              "U+0436",
+              "U+0437",
+              "U+0438",
+              "U+0439",
+              "U+043A",
+              "U+043B",
+              "U+043C",
+              "U+043D",
+              "U+043E",
+              "U+043F",
+              "U+0440",
+              "U+0441",
+              "U+0442",
+              "U+0443",
+              "U+0444",
+              "U+0445",
+              "U+0446",
+              "U+0447",
+              "U+0448",
+              "U+0449",
+              "U+044A",
+              "U+044B",
+              "U+044C",
+              "U+044D",
+              "U+044E",
+              "U+044F",
+              "U+0451"
+            ],
+            "present": 0,
+            "required": 66
+          }
+        },
+        "systemFallbackFinancialSymbols": {
+          "source": {
+            "missing": [
+              "U+20BA",
+              "U+20BD"
+            ],
+            "present": 0,
+            "required": 2
+          },
+          "subset": {
+            "missing": [
+              "U+20BA",
+              "U+20BD"
+            ],
+            "present": 0,
+            "required": 2
+          }
+        },
+        "turkish": {
+          "source": {
+            "missing": [],
+            "present": 14,
+            "required": 14
+          },
+          "subset": {
+            "missing": [],
+            "present": 14,
+            "required": 14
+          }
+        }
+      },
+      "fallback": "Unsupported Cyrillic, TRY and RUB characters are delegated to the CSS system-family fallback.",
+      "family": "Google Sans Code",
+      "source": {
+        "archiveSha256": "eebba2a438882396e8530cad6d6cb80182b0afb6e9e0ad07b7340359a53ba2e9",
+        "axes": [
+          {
+            "default": 400.0,
+            "maximum": 800.0,
+            "minimum": 300.0,
+            "tag": "wght"
+          },
+          {
+            "default": 1.0,
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "tag": "MONO"
+          }
+        ],
+        "commit": "f9e36cea20d34ecc9b61c09609fe02e1438364fc",
+        "features": [
+          "aalt",
+          "ccmp",
+          "frac",
+          "kern",
+          "locl",
+          "mark",
+          "ordn",
+          "ss01",
+          "sups"
+        ],
+        "fontSha256": "74642762fae66d5883077794a763e1086394b8cb72f2623e456e06359dc5c64b",
+        "glyphCount": 674,
+        "release": "v7.001"
+      },
+      "subset": {
+        "axes": [
+          {
+            "default": 400.0,
+            "maximum": 800.0,
+            "minimum": 300.0,
+            "tag": "wght"
+          }
+        ],
+        "bytes": 41800,
+        "features": [
+          "aalt",
+          "ccmp",
+          "frac",
+          "kern",
+          "locl",
+          "mark",
+          "ordn",
+          "ss01",
+          "sups"
+        ],
+        "file": "google-sans-code-latin-variable.woff2",
+        "glyphCount": 243,
+        "sha256": "c2aca1f5c29d888af5eaa74ff783607a05dc8eb9da450ff527ebb9925d4ef3da"
+      }
+    }
+  ],
+  "method": "Independent cmap, fvar and GSUB/GPOS inspection of the SHA-256-pinned upstream TTF and generated WOFF2 subset with FontTools TTFont.",
+  "schemaVersion": 1,
+  "tooling": {
+    "fonttools": "4.60.2"
+  }
+}

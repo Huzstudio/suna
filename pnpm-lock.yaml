@@ -175,6 +175,9 @@ importers:
       '@huzstudio/suna-themes':
         specifier: workspace:*
         version: link:../suna-themes
+      react-dom:
+        specifier: ^19.3.1
+        version: 19.3.1(react@19.3.1)
     devDependencies:
       '@huzstudio/eslint-config':
         specifier: workspace:*

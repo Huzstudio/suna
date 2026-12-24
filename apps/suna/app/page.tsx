@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Article } from "./article";
 import { FirstButton } from "./controls";
-import { guides } from "./navigation";
+import { componentCount, guides } from "./navigation";
 
 export default function Page() {
   return (
@@ -14,8 +14,8 @@ export default function Page() {
           "What is Suna?",
           <>
             <p>
-              Suna is the design system by Payhuz, bringing design tokens, themes, icons, and
-              reusable UI components together in one cohesive ecosystem.
+              Suna is an independent React design system with design tokens, themes, icons, and
+              reusable UI components.
             </p>
             <p>
               Start with a familiar control, try it with your keyboard, and copy the example into
@@ -29,7 +29,7 @@ export default function Page() {
             <p>
               Explore the <Link href="/foundations">foundations</Link> to see how colors,
               typography, and spacing work together. Browse{" "}
-              <Link href="/components">all 90 components</Link> or start with a{" "}
+              <Link href="/components">all {componentCount} components</Link> or start with a{" "}
               <Link href="/components/button">Button</Link>.
             </p>
             <FirstButton />

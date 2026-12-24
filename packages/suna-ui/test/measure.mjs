@@ -1,4 +1,4 @@
-import { wasExecuted } from "./coverage-ranges.mjs";
+import { measureStatements } from "../../../tooling/development/suna/statement-coverage.mjs";
 import assert from "node:assert/strict";
 import { readdir, readFile } from "node:fs/promises";
 import { createRequire } from "node:module";
@@ -204,15 +204,6 @@ for (const { id, acceptance } of candidateComponents) {
 
 let statements;
 if (process.argv[2]) {
-  const requireUI = createRequire(pkg);
-  const espree = createRequire(requireUI.resolve("eslint"))("espree");
-  const dir = process.argv[2];
-  const files = await Promise.all(
-    (await readdir(dir))
-      .filter((name) => name.endsWith(".json"))
-      .map(async (name) => JSON.parse(await readFile(`${dir}/${name}`, "utf8"))),
-  );
-  statements = {};
   const statementFiles = [
     ...(await readdir(new URL("dist/", pkg), { recursive: true }))
       .filter((name) => name.endsWith(".js"))
@@ -229,44 +220,7 @@ if (process.argv[2]) {
       ),
     ),
   ];
-  for (const path of statementFiles) {
-    const name = path;
-    const url = new URL(path, pkg);
-    const source = await readFile(url, "utf8");
-    const ast = espree.parse(source, {
-      ecmaVersion: "latest",
-      sourceType: "module",
-      range: true,
-    });
-    const sessions = files.flatMap(({ result }) =>
-      result
-        .filter((s) => s.url === url.href)
-        .map(({ functions }) => functions.flatMap(({ ranges }) => ranges)),
-    );
-    const missing = [];
-    const covered = [];
-    const kinds = new Set([
-      "ImportDeclaration",
-      "ExportNamedDeclaration",
-      "FunctionDeclaration",
-      "VariableDeclaration",
-      "ReturnStatement",
-    ]);
-    function visit(node) {
-      if (kinds.has(node.type)) {
-        const [start] = node.range;
-        const hit = wasExecuted(sessions, start);
-        covered.push(hit);
-        if (!hit) missing.push(source.slice(0, start).split("\n").length);
-      }
-      for (const child of Object.values(node).flat()) {
-        if (child?.type && Array.isArray(child.range)) visit(child);
-      }
-    }
-    visit(ast);
-    if (missing.length > covered.length * 0.05) console.error(name, missing.join(","));
-    statements[name] = { covered: covered.filter(Boolean).length, total: covered.length };
-  }
+  statements = await measureStatements(pkg, process.argv[2], statementFiles);
   const belowFloor = Object.entries(statements)
     .filter(([, row]) => !row.total || row.covered / row.total < 0.95)
     .map(([file, row]) => file + " " + row.covered + "/" + row.total);

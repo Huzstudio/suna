@@ -1,4 +1,6 @@
-import { createElement, useState } from "react";
+"use client";
+
+import { useRef, useState } from "react";
 import type { ChangeEventHandler, ReactElement } from "react";
 import { InputGroup } from "./input-group.js";
 import { Input } from "./input.js";
@@ -49,6 +51,7 @@ export function SearchInput({
   value,
   ...inputProps
 }: SearchInputProps): ReactElement {
+  const rootRef = useRef<HTMLDivElement>(null);
   const [uncontrolledValue, setUncontrolledValue] = useState(defaultValue ?? "");
   const currentValue = value ?? uncontrolledValue;
   const canClear = Boolean(clearLabel && currentValue.length > 0 && !disabled && !readOnly);
@@ -61,52 +64,50 @@ export function SearchInput({
   };
 
   const handleClear = () => {
+    rootRef.current?.querySelector<HTMLInputElement>('input[type="search"]')?.focus();
     if (value === undefined) setUncontrolledValue("");
     onValueChange?.("");
     onClear?.();
   };
 
   const actions =
-    canClear || submitAction
-      ? createElement(
-          "span",
-          { "data-slot": "actions" },
-          canClear
-            ? createElement(
-                "button",
-                {
-                  type: "button",
-                  "aria-label": clearLabel,
-                  "data-slot": "clear",
-                  onClick: handleClear,
-                },
-                createElement("span", { "aria-hidden": true }, "×"),
-              )
-            : null,
-          submitAction,
-        )
-      : null;
+    canClear || submitAction ? (
+      <span data-slot="actions">
+        {canClear && (
+          <button type="button" aria-label={clearLabel} data-slot="clear" onClick={handleClear}>
+            <span aria-hidden="true">×</span>
+          </button>
+        )}
+        {submitAction}
+      </span>
+    ) : null;
 
-  return createElement(
-    "div",
-    {
-      "data-suna-component": "search-input",
-      "data-custom-clear": clearLabel ? "" : undefined,
-    },
-    createElement(InputGroup, {
-      dir,
-      size,
-      children: createElement(Input, {
-        ...inputProps,
-        dir,
-        disabled,
-        readOnly,
-        type: "search",
-        value: currentValue,
-        onChange: handleChange,
-      }),
-      startAdornment: createElement("span", { "aria-hidden": true, inert: true }, searchIcon),
-      endAdornment: actions,
-    }),
+  return (
+    <div
+      ref={rootRef}
+      data-suna-component="search-input"
+      data-custom-clear={clearLabel ? "" : undefined}
+    >
+      <InputGroup
+        dir={dir}
+        size={size}
+        startAdornment={
+          <span aria-hidden="true" inert>
+            {searchIcon}
+          </span>
+        }
+        endAdornment={actions}
+      >
+        <Input
+          {...inputProps}
+          dir={dir}
+          disabled={disabled}
+          readOnly={readOnly}
+          type="search"
+          value={currentValue}
+          onChange={handleChange}
+        />
+      </InputGroup>
+    </div>
   );
 }

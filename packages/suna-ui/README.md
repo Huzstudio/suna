@@ -1,14 +1,15 @@
 # Suna UI
 
-`@huzstudio/suna-ui` is a React 19 ESM package with native HTML controls, TypeScript declarations and explicit CSS.
+`@huzstudio/suna-ui` is a React 19 ESM package with native HTML controls, TypeScript declarations and explicit CSS. Install matching React and React DOM 19.3.1 or later within the React 19 major version. Overlay portals use React DOM.
 
 ```tsx
 import { Button, IconButton, Separator, Text } from "@huzstudio/suna-ui";
+import { AddIcon, SettingsIcon } from "@huzstudio/suna-icons";
 import "@huzstudio/suna-tokens/tokens.css";
 import "@huzstudio/suna-themes/css";
 import "@huzstudio/suna-ui/styles.css";
 
-<Button leadingIcon={<AddIcon />}>Create payment</Button>;
+<Button leadingIcon={<AddIcon />}>Create item</Button>;
 <IconButton icon={<SettingsIcon />} aria-label="Settings" />;
 <Text as="p" size="md">
   Supporting copy

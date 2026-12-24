@@ -149,12 +149,12 @@ test("DOM controller owns document attributes, mirrors token compatibility and r
   assert.throws(() => acquireThemeDomController(document, owner), /cannot be acquired twice/);
   lease.apply(
     { theme: "light", resolvedTheme: "light", systemTheme: { status: "unavailable" } },
-    { brand: "payhuz" },
+    { brand: "fixture-brand" },
   );
   lease.setTransition(true);
   assert.equal(document.values.get("data-theme"), "light");
   assert.equal(document.values.get("data-suna-theme"), "light");
-  assert.equal(document.values.get("data-brand"), "payhuz");
+  assert.equal(document.values.get("data-brand"), "fixture-brand");
   assert.equal(document.values.get("data-theme-transition"), "enabled");
   assert.throws(() => acquireThemeDomController(document, {}), /Only one ThemeProvider/);
   lease.release();
@@ -214,6 +214,14 @@ test("build-time theme definitions accept semantic and typed overrides while pro
   assert.equal(validateThemeDefinition(definition), true);
   assert.equal(validateThemeDefinition(null), false);
   assert.throws(() => defineTheme({ id: "bad id", name: "Invalid", overrides: {} }));
+  assert.equal(validateThemeDefinition({ id: ["brand"], name: "Invalid", overrides: {} }), false);
+  assert.equal(validateThemeDefinition({ id: "brand", name: "Invalid", overrides: [] }), false);
+  for (const shared of [null, 1, []]) {
+    assert.equal(
+      validateThemeDefinition({ id: "brand", name: "Invalid", overrides: { shared } }),
+      false,
+    );
+  }
   assert.throws(() => defineTheme("not an object"));
   assert.throws(() => defineTheme({ id: "invalid-name", name: 12, overrides: {} }));
   assert.throws(() => defineTheme({ id: "missing-overrides", name: "Missing" }));

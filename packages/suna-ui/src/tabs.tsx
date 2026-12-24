@@ -128,10 +128,11 @@ export function Tabs<Value extends string = string>({
     if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
       setFocusedValue(undefined);
     }
-    onBlurCapture?.(event);
   }
 
-  const activeId = focusedValue ?? selectedValue;
+  const activeId = enabledTabs.some((tab) => tab.value === focusedValue)
+    ? focusedValue
+    : selectedValue;
 
   return (
     <div
@@ -141,7 +142,7 @@ export function Tabs<Value extends string = string>({
       data-suna-component="tabs"
       data-orientation={orientation}
       data-size={size}
-      onBlurCapture={handleBlurCapture}
+      onBlurCapture={onBlurCapture}
     >
       <RovingFocusProvider
         activeId={activeId}
@@ -151,7 +152,13 @@ export function Tabs<Value extends string = string>({
         loop
         homeEnd
       >
-        <div role="tablist" aria-label={label} aria-orientation={orientation} data-slot="tab-list">
+        <div
+          role="tablist"
+          aria-label={label}
+          aria-orientation={orientation}
+          data-slot="tab-list"
+          onBlurCapture={handleBlurCapture}
+        >
           {tabs.map((tab, index) => {
             const tabId = `${rootId}-tab-${index}`;
             const panelId = `${rootId}-panel-${index}`;

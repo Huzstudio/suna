@@ -18,7 +18,6 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
   const initialState = resolveServerTheme({
     cookiePreference: cookieStore.get("suna-theme")?.value,
     defaultTheme: "system",
-    brand: "payhuz",
   });
   const htmlAttributes = getThemeAttributes(initialState);
   const bootstrap = getThemeBootstrapScript({ defaultTheme: "system" });

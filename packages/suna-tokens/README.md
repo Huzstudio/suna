@@ -6,7 +6,7 @@ Framework-independent Suna design tokens for TypeScript, CSS, DTCG JSON and desi
 
 The DTCG Format Module 2025.10 source files under `tokens/` are the single source of truth. Primitive tokens are theme-independent; semantic tokens carry approved Light/Dark mappings; component tokens record specified component values without implementing component behavior. Deprecated pre-existing public values live in a separate legacy source.
 
-The canonical JSON stores typed token records. The versioned Payhuz extension preserves the source table crosswalk, responsive matrices and guidance. Validation compares the records with that embedded crosswalk. Original owner-authored design references are kept in `specifications/`. See the [specification decisions](specifications/SPECIFICATION_DECISIONS.md) for normalization decisions.
+The canonical JSON stores typed token records. Its versioned `$extensions.payhuz` namespace and the `payhuz-resolved-tokens-v1` JSON format identifier are retained for compatibility with existing token consumers. The source extension preserves the design-specification crosswalk, responsive matrices, and guidance. Validation compares the records with that embedded crosswalk. See the [specification decisions](specifications/SPECIFICATION_DECISIONS.md) for normalization decisions.
 
 ### Format support
 

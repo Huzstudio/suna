@@ -2,7 +2,6 @@
 **/obj/
 **/node_modules/
 **/.next/
-apps/dashboard/next-env.d.ts
 **/TestResults/
 **/playwright-report/
 **/test-results/
@@ -24,6 +23,7 @@ apps/dashboard/next-env.d.ts
 **/secrets/
 **/__pycache__/
 apps/*/next-env.d.ts
+/packages/suna-themes/test/browser/next-fixture/AGENTS.md
 .turbo/
 
 **/dist/

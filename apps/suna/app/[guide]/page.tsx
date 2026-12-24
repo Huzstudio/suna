@@ -26,8 +26,9 @@ export default async function Guide({ params }: Props) {
             "Workspace",
             <>
               <p>
-                Use Node.js 24.24.0 and pnpm 10.32.1 from the repository root. Python 3 is used to
-                generate icons. The documentation app already declares all four Suna packages.
+                Use Node.js 24.24.0 and pnpm 10.32.1 from the repository root. Python 3.12 or newer
+                is used to generate icons. The documentation app already declares all four Suna
+                packages.
               </p>
               <Snippet code="pnpm install --frozen-lockfile" />
             </>,
@@ -47,8 +48,8 @@ export default async function Guide({ params }: Props) {
             "Global styles",
             <>
               <p>
-                Import styles once in the root layout. Load token values first, then the theme and
-                local fonts, followed by component styles.
+                Import styles once in the root layout. Load token values first, then the theme,
+                followed by component styles.
               </p>
               <Snippet
                 code={
@@ -60,7 +61,7 @@ export default async function Guide({ params }: Props) {
           [
             "Fonts and theme provider",
             <>
-              <p>Load the local fonts at the beginning of your global CSS.</p>
+              <p>To use the optional self-hosted fonts, load them from your global CSS.</p>
               <Snippet code={'@import "@huzstudio/suna-themes/css/fonts";'} />
               <p>
                 Wrap the application in a theme provider so overlays such as Combobox can inherit
@@ -124,9 +125,10 @@ export default async function Guide({ params }: Props) {
         [
           "Tokens and themes",
           <p>
-            <code>@huzstudio/suna-tokens</code> defines the scales. <code>@huzstudio/suna-themes</code>{" "}
-            maps them to roles such as text, surface, and border. Set <code>data-theme="dark"</code>{" "}
-            or <code>data-theme="light"</code> on the document root.
+            <code>@huzstudio/suna-tokens</code> defines the scales.{" "}
+            <code>@huzstudio/suna-themes</code> maps them to roles such as text, surface, and
+            border. Set <code>data-theme="dark"</code> or <code>data-theme="light"</code> on the
+            document root.
           </p>,
         ],
         [

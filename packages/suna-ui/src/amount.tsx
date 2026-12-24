@@ -17,9 +17,9 @@ export interface AmountProps extends Omit<
 > {
   /** Integer minor units encoded as a decimal string. */
   amountMinor: string;
-  /** ISO-4217 code supported by the current Payhuz Money.Exponent registry. */
+  /** Supported ISO 4217 code: USD, EUR, TRY, JPY or KWD. */
   currency: string;
-  /** Authoritative scale returned by the Payhuz financial contract. */
+  /** Number of minor-unit decimal places for the supplied currency. */
   exponent: number;
   locale?: string;
   size?: AmountSize;
@@ -37,7 +37,7 @@ export function formatMinorAmount(
   locale?: string,
   currencyDisplay: AmountCurrencyDisplay = "symbol",
 ): string | null {
-  if (!/^-?\d+$/.test(amountMinor)) return null;
+  if (typeof amountMinor !== "string" || !/^-?\d+$/.test(amountMinor)) return null;
   if (!Object.hasOwn(currencyExponent, currency) || currencyExponent[currency] !== exponent) {
     return null;
   }
@@ -49,53 +49,27 @@ export function formatMinorAmount(
     const whole = absolute / scale;
     const fraction = absolute % scale;
     const negative = minor < 0n;
-    const displayedWhole = negative && whole === 0n ? -1n : negative ? -whole : whole;
+    // Negative zero gives Intl the correct sign and currency placement for sub-unit amounts.
+    const displayedWhole = negative && whole === 0n ? -0 : negative ? -whole : whole;
     const formatter = new Intl.NumberFormat(locale, {
       style: "currency",
       currency,
       currencyDisplay,
-      minimumFractionDigits: 0,
-      maximumFractionDigits: 0,
+      minimumFractionDigits: exponent,
+      maximumFractionDigits: exponent,
     });
-    const parts = formatter.formatToParts(displayedWhole);
+    if (fraction === 0n) return formatter.format(displayedWhole);
 
-    if (negative && whole === 0n) {
-      const zero = new Intl.NumberFormat(locale, {
-        useGrouping: false,
-        maximumFractionDigits: 0,
-      }).format(0n);
-      for (const part of parts) {
-        if (part.type === "integer") part.value = zero;
-      }
-    }
+    const fractionText = new Intl.NumberFormat(locale, {
+      useGrouping: false,
+      minimumIntegerDigits: exponent,
+      maximumFractionDigits: 0,
+    }).format(fraction);
 
-    if (exponent > 0) {
-      const decimal = new Intl.NumberFormat(locale, {
-        useGrouping: false,
-        minimumFractionDigits: 1,
-        maximumFractionDigits: 1,
-      })
-        .formatToParts(11n)
-        .find((part) => part.type === "decimal")?.value;
-      const fractionText = new Intl.NumberFormat(locale, {
-        useGrouping: false,
-        minimumIntegerDigits: exponent,
-        maximumFractionDigits: 0,
-      }).format(fraction);
-      let lastInteger = -1;
-      for (let index = 0; index < parts.length; index += 1) {
-        if (parts[index]?.type === "integer") lastInteger = index;
-      }
-      if (!decimal || lastInteger < 0) return null;
-      parts.splice(
-        lastInteger + 1,
-        0,
-        { type: "decimal", value: decimal },
-        { type: "fraction", value: fractionText },
-      );
-    }
-
-    return parts.map((part) => part.value).join("");
+    return formatter
+      .formatToParts(displayedWhole)
+      .map(({ type, value }) => (type === "fraction" ? fractionText : value))
+      .join("");
   } catch {
     return null;
   }

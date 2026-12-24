@@ -28,9 +28,12 @@ test("SearchInput edits and clears its uncontrolled search value", async () => {
 
     await ui.input(input, "Books and records");
     assert.equal(input.value, "Books and records");
-    await ui.click(ui.get('[data-slot="clear"]'));
+    const clear = ui.get('[data-slot="clear"]');
+    await ui.fire(clear, "focusin");
+    await ui.click(clear);
     assert.equal(input.value, "");
     assert.equal(ui.get('[data-slot="clear"]'), null);
+    assert.ok(document.activeElement === input, "Clearing returns focus to the search input");
   });
 });
 

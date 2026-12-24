@@ -53,7 +53,7 @@ The UI package uses Themes, which maps Tokens to semantic roles such as text, su
 
 ### Run Suna from source
 
-Use Node.js **24.24.0**, pnpm **10.32.1**, and Python 3.12 or newer for icon generation and verification.
+Use Node.js **24.24.0**, pnpm **10.34.10**, and Python 3.12 or newer for icon generation and verification.
 
 ```sh
 git clone https://github.com/Huzstudio/suna.git
@@ -112,6 +112,8 @@ import "@huzstudio/suna-ui/button.css";
 - [Component specifications](./packages/suna-ui/specifications) explain component behavior, variants, accessibility, and composition.
 - [Release criteria](./docs/RELEASE.md) tracks package verification and the checks required before npm publication.
 
+The checksummed design specifications and historical acceptance records preserve their original names and examples. Use the live documentation and package READMEs for current Suna installation and API usage.
+
 ## Development
 
 Run the following from the repository root after installing workspace dependencies.
@@ -125,7 +127,7 @@ pnpm test:docs
 pnpm spec:verify
 ```
 
-To test the packed packages in Next.js and Vite, install Playwright's Chromium, Firefox, and WebKit browsers and run `pnpm suna:compatibility` after the workspace build. The [CI workflow](./.github/workflows/ci.yml) checks the lockfile, build, package contracts, protected specifications, tests, and package archives.
+To test the packed packages in Next.js and Vite, install Chromium, Firefox, and WebKit with `pnpm --filter @huzstudio/suna-themes exec playwright install chromium firefox webkit` and run `pnpm suna:compatibility` after the workspace build. Pass `--archives <directory>` to verify the exact output of `pnpm suna:pack`. The [CI workflow](./.github/workflows/ci.yml) checks the lockfile, dependencies, build, package contracts, protected specifications, tests, and package archives.
 
 When reporting a component issue, include the component name, theme, browser, and a minimal reproduction. For a contribution, keep the change focused and update the relevant examples and tests.
 

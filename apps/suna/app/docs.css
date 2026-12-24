@@ -457,7 +457,6 @@ body:has(dialog[open]) {
 .query input {
   flex: 1;
   min-width: 0;
-  outline: none;
   color: inherit;
   border: 0;
   background: transparent;

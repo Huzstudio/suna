@@ -1,4 +1,4 @@
-import { Button, Separator, Text } from "@huzstudio/suna-ui";
+import { Button, SearchInput, Separator, Text } from "@huzstudio/suna-ui";
 import { Control } from "./control";
 
 export default function Page() {
@@ -12,6 +12,12 @@ export default function Page() {
       <aside>
         <Button>RSC static</Button>
       </aside>
+      <SearchInput
+        aria-label="RSC search"
+        defaultValue="Example query"
+        clearLabel="Clear RSC search"
+        searchIcon={<svg viewBox="0 0 16 16" aria-hidden="true" />}
+      />
     </>
   );
 }

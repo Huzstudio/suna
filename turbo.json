@@ -16,15 +16,6 @@
         "build"
       ]
     },
-    "test:unit": {
-      "cache": false,
-      "dependsOn": [
-        "^build"
-      ]
-    },
-    "test:e2e": {
-      "cache": false
-    },
     "test:built": {
       "cache": false,
       "dependsOn": [

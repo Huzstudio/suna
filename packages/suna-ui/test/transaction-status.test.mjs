@@ -28,3 +28,10 @@ test("TransactionStatus renders unrecognized values neutrally", () => {
     /data-intent="neutral"><span aria-hidden="true" data-slot="dot"><\/span>Future State/,
   );
 });
+
+test("TransactionStatus treats inherited property names as unknown values", () => {
+  const html = renderToStaticMarkup(h(TransactionStatus, { status: "toString" }));
+  assert.match(html, /data-status="unknown"/);
+  assert.match(html, /data-intent="neutral"/);
+  assert.match(html, /<\/span>to String<\/span>/);
+});

@@ -4,7 +4,7 @@
 
 ## Install and use
 
-From the workspace root, add the package to the consumer and build its exports.
+The first npm release is pending release verification. Once published, install the package with `pnpm add @huzstudio/suna-icons`. To use it from this workspace before publication, add the package to the consumer and build its exports.
 
 ```sh
 pnpm --filter <consumer> add '@huzstudio/suna-icons@workspace:*'
@@ -37,7 +37,7 @@ Named imports support tree shaking. Use a named import for each icon a module ne
 - `sources/custom/` holds reviewed Suna geometry. The existing `ArrowRightIcon` default keeps its original 20 × 20 viewBox and path.
 - `providers/mapping.json` owns the public catalog. `providers/ionicons.json` pins the release, immutable commit and archive digest. `providers/ionicons.SHA256SUMS` covers each original SVG and the upstream MIT text in `licenses/`.
 - `scripts/` validates SVGs and generates static TSX, declarations through TypeScript, and an export per canonical name. `.optimized/` contains normalized SVGs and the verified mapping for inspection. `src/generated/` contains the TSX and type source. Both directories are reproducible local build output.
-- `dist/` contains ESM and declarations. The package payload includes `dist/`, the MIT notice and this README. Payhuz distribution follows repository policy.
+- `dist/` contains ESM and declarations. The package payload includes `dist/`, the Suna license, the upstream MIT notice and this README.
 
 Ionicons separately notes that its brand icons are trademarks of their respective owners and do not imply endorsement. The included MIT notice covers the upstream copyright license; follow each brand owner's terms when using a logo. [Pinned upstream notice](https://github.com/ionic-team/ionicons/blob/89cba595a74a36596b7e3a461474bb517a9685a1/README.md).
 

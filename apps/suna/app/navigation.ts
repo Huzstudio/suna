@@ -1,5 +1,6 @@
 import catalog from "./catalog.json";
 
+export const componentCount = catalog.length;
 export const guides = [
   { title: "Introduction", href: "/" },
   { title: "Installation", href: "/installation" },
@@ -22,7 +23,15 @@ export const index = [
   ...guides.map((item) => ({ ...item, section: "Getting Started" })),
   ...foundations.map((item) => ({ ...item, section: "Foundations" })),
   ...groups.flatMap((group) => group.items.map((item) => ({ ...item, section: group.title }))),
-];
+].map((item) => {
+  const words = item.title
+    .replace(/([a-z0-9])([A-Z])/g, "$1 $2")
+    .replace(/([A-Z])([A-Z][a-z])/g, "$1 $2");
+  const searchText = [item.title, words, item.section, "summary" in item ? item.summary : ""]
+    .join(" ")
+    .toLowerCase();
+  return { ...item, searchText };
+});
 export const slug = (title: string) =>
   title
     .toLowerCase()

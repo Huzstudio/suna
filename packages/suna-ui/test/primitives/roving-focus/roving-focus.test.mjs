@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { createRequire } from "node:module";
 import { test } from "node:test";
 import { createElement } from "react";
+import { mount } from "../../client.mjs";
 import {
   createRovingFocusRegistry,
   getRovingFocusTarget,
@@ -106,4 +107,20 @@ test("RovingFocus has no navigation target for an entirely disabled group", () =
     }),
     null,
   );
+});
+
+test("RovingFocus reports one active item change per keyboard move", async (t) => {
+  const changes = [];
+  const client = await mount(
+    createElement(
+      RovingFocusProvider,
+      { onActiveIdChange: (id) => changes.push(id) },
+      createElement(RovingButton, { id: "first", order: 0 }),
+      createElement(RovingButton, { id: "last", order: 1 }),
+    ),
+  );
+  t.after(client.unmount);
+  await client.key(client.get("#first"), "ArrowRight");
+  assert.equal(document.activeElement.id, "last");
+  assert.deepEqual(changes, ["last"]);
 });

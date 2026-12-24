@@ -578,7 +578,7 @@
     "id": "amount",
     "category": "Financial",
     "summary": "Formats an exact amount in a specified currency.",
-    "usage": "Pass integer minor units as a string. Use the exponent from Payhuz Money and avoid floating-point conversions."
+    "usage": "Pass integer minor units as a string. Supply the currency exponent used by your data source and avoid floating-point conversions."
   },
   {
     "name": "PaymentStatus",
