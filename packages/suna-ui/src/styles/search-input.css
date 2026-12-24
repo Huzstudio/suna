@@ -27,7 +27,7 @@
     min-inline-size: 44px;
     min-block-size: 44px;
     place-items: center;
-    padding-inline: var(--suna-semantic-spacing-space-2xs-px);
+    padding: 0;
     border: 0;
     border-radius: var(--suna-component-radius-radius-component-input-sm-px);
     background: transparent;
@@ -39,11 +39,20 @@
     cursor: pointer;
   }
 
-  :where([data-suna-component="search-input"] button[data-slot="clear"]:hover) {
-    background: light-dark(
-      var(--suna-semantic-color-light-surface-hover),
-      var(--suna-semantic-color-dark-surface-hover)
-    );
+  :where([data-suna-component="search-input"] [data-slot="clear-icon"]) {
+    display: grid;
+    place-items: center;
+    inline-size: var(--suna-primitive-sizing-size-7-px);
+    block-size: var(--suna-primitive-sizing-size-7-px);
+    border-radius: var(--suna-component-radius-radius-component-input-sm-px);
+  }
+
+  @media (hover: hover) {
+    :where([data-suna-component="search-input"] button[data-slot="clear"]:hover)
+      > :where([data-slot="clear-icon"]) {
+      background-color: var(--suna-color-surface-hover);
+      color: var(--suna-color-foreground-primary);
+    }
   }
 
   :where([data-suna-component="search-input"] button[data-slot="clear"]:focus-visible) {
@@ -52,14 +61,15 @@
         var(--suna-semantic-color-light-border-interactive),
         var(--suna-semantic-color-dark-border-interactive)
       );
-    outline-offset: var(--suna-primitive-shadow-shadow-focus-offset-de-er);
+    outline-offset: calc(-1 * var(--suna-primitive-shadow-shadow-focus-offset-de-er));
   }
 
   :where(
-    [data-suna-component="search-input"][data-custom-clear]
-      input[type="search"]::-webkit-search-cancel-button
-  ) {
+    [data-suna-component="search-input"][data-custom-clear] input[type="search"]
+  )::-webkit-search-cancel-button {
+    -webkit-appearance: none;
     appearance: none;
+    display: none;
   }
 
   @media (forced-colors: active) {
