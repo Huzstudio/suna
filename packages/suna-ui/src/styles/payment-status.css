@@ -4,18 +4,6 @@
     max-inline-size: 100%;
   }
 
-  [data-suna-component="payment-status"][data-status="authorization-pending"]
-    [data-suna-component="badge"],
-  [data-suna-component="payment-status"][data-status="capture-pending"]
-    [data-suna-component="badge"],
-  [data-suna-component="payment-status"][data-status="cancel-pending"]
-    [data-suna-component="badge"] {
-    --badge-foreground: light-dark(
-      var(--suna-semantic-color-light-payment-pending),
-      var(--suna-semantic-color-dark-payment-pending)
-    );
-  }
-
   [data-suna-component="payment-status"][data-status="authorized"] [data-suna-component="badge"] {
     --badge-foreground: light-dark(
       var(--suna-semantic-color-light-payment-authorized),

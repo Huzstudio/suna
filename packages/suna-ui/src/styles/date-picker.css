@@ -10,3 +10,15 @@
     min-block-size: var(--suna-component-sizing-input-height-md);
   }
 }
+
+@layer suna.components {
+  [data-suna-component="popover"]:has([data-suna-picker-calendar]) {
+    inline-size: min(calc(100vw - 16px), var(--suna-component-sizing-date-picker-width-value));
+    padding: 0;
+  }
+
+  [data-suna-picker-calendar] {
+    border: 0;
+    background: transparent;
+  }
+}

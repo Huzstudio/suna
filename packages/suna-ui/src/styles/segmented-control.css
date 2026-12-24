@@ -162,3 +162,23 @@
     }
   }
 }
+
+@layer suna.components {
+  :where(
+    [data-suna-component="segmented-control"]
+      :is([data-slot="options"], [data-suna-component="radio"])
+  ) {
+    border-radius: 999px;
+  }
+
+  :where([data-suna-component="segmented-control"] [data-suna-component="radio"]) {
+    padding-inline: var(--suna-semantic-spacing-space-md-px);
+  }
+
+  :where(
+    [data-suna-component="segmented-control"] [data-suna-component="radio"]:has(> input:checked)
+  ) {
+    background: var(--suna-color-foreground-primary);
+    color: var(--suna-color-surface-default);
+  }
+}

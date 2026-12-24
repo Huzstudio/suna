@@ -4,7 +4,8 @@
     box-sizing: border-box;
     min-inline-size: 0;
     gap: var(--suna-primitive-spacing-stack-xs-px);
-    padding: var(--suna-component-sizing-card-padding-default-value);
+    --_card-inset: var(--suna-component-sizing-card-padding-default-value);
+    padding: var(--suna-card-spacing, var(--_card-inset));
     border: var(--suna-primitive-border-card-default-width-px) solid
       light-dark(
         var(--suna-semantic-color-light-border-default),
@@ -22,12 +23,12 @@
   }
 
   :where([data-suna-component="card"][data-density="compact"]) {
-    padding: var(--suna-component-sizing-card-padding-compact-value);
+    --_card-inset: var(--suna-component-sizing-card-padding-compact-value);
     border-radius: var(--suna-component-radius-radius-component-card-compact-px);
   }
 
   :where([data-suna-component="card"][data-density="spacious"]) {
-    padding: var(--suna-component-sizing-card-padding-spacious-value);
+    --_card-inset: var(--suna-component-sizing-card-padding-spacious-value);
     border-radius: var(--suna-component-radius-radius-component-card-large-px);
   }
 
@@ -71,5 +72,29 @@
         border-color var(--suna-semantic-motion-hover),
         box-shadow var(--suna-semantic-motion-hover);
     }
+  }
+}
+
+@layer suna.components {
+  :where([data-suna-component="card"] > [data-slot="media"]) {
+    margin: calc(-1 * var(--suna-card-spacing, var(--_card-inset)));
+    margin-block-end: 0;
+    border-start-start-radius: inherit;
+    border-start-end-radius: inherit;
+    overflow: clip;
+  }
+
+  :where([data-suna-component="card"] > [data-slot="media"] > img) {
+    display: block;
+    inline-size: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+  }
+
+  :where([data-suna-component="card"][data-divided-footer] > [data-slot="footer"]) {
+    margin-inline: calc(-1 * var(--suna-card-spacing, var(--_card-inset)));
+    margin-block-end: calc(-1 * var(--suna-card-spacing, var(--_card-inset)));
+    padding: var(--suna-card-spacing, var(--_card-inset));
+    border-block-start: 1px solid var(--suna-color-border-subtle);
   }
 }

@@ -105,6 +105,7 @@ export function DatePicker({
       >
         <Calendar
           {...calendar}
+          data-suna-picker-calendar=""
           value={selected}
           onValueChange={(date) => {
             commit(date);

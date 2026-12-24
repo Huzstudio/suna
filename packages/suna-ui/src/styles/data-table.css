@@ -6,6 +6,18 @@
     gap: var(--suna-semantic-spacing-space-xs-px);
   }
 
+  :where([data-suna-component="data-table"] > [data-suna-component="table-scroll"]) {
+    border: 1px solid var(--suna-color-border-subtle);
+    border-radius: 10px;
+  }
+
+  :where([data-suna-component="data-table"] [data-slot="sort-control"]):hover {
+    background: light-dark(
+      var(--suna-semantic-color-light-surface-hover),
+      var(--suna-semantic-color-dark-surface-hover)
+    );
+  }
+
   :where(
     [data-suna-component="data-table"] [data-slot="selection-header"],
     [data-suna-component="data-table"] [data-slot="selection-cell"]

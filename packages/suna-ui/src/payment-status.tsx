@@ -23,11 +23,11 @@ const paymentStates: Readonly<Record<PaymentState, PaymentPresentation>> = {
   Created: { label: "Created", intent: "neutral", tokenState: "created" },
   AuthorizationPending: {
     label: "Authorization pending",
-    intent: "warning",
+    intent: "info",
     tokenState: "authorization-pending",
   },
   Authorized: { label: "Authorized", intent: "info", tokenState: "authorized" },
-  CapturePending: { label: "Capture pending", intent: "warning", tokenState: "capture-pending" },
+  CapturePending: { label: "Capture pending", intent: "info", tokenState: "capture-pending" },
   Captured: { label: "Captured", intent: "success", tokenState: "captured" },
   PartiallyRefunded: {
     label: "Partially refunded",
@@ -35,7 +35,7 @@ const paymentStates: Readonly<Record<PaymentState, PaymentPresentation>> = {
     tokenState: "partially-refunded",
   },
   Refunded: { label: "Refunded", intent: "info", tokenState: "refunded" },
-  CancelPending: { label: "Cancellation pending", intent: "warning", tokenState: "cancel-pending" },
+  CancelPending: { label: "Cancellation pending", intent: "info", tokenState: "cancel-pending" },
   Cancelled: { label: "Cancelled", intent: "neutral", tokenState: "cancelled" },
   Failed: { label: "Failed", intent: "error", tokenState: "failed" },
 };
