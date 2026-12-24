@@ -293,6 +293,8 @@ const view = Object.assign(new Target(), {
   HTMLInputElement: Host,
   HTMLIFrameElement: class {},
   CompositionEvent: class {},
+  setTimeout,
+  clearTimeout: globalThis.clearTimeout,
   getSelection: () => ({
     anchorNode: doc.activeElement,
     anchorOffset: doc.activeElement?.selectionStart,

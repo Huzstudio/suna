@@ -56,4 +56,15 @@
       var(--suna-semantic-color-dark-border-strong)
     );
   }
+
+  :where([data-suna-component="separator"][role="separator"]) {
+    border-block-start-color: light-dark(
+      var(--suna-semantic-color-light-border-interactive),
+      var(--suna-semantic-color-dark-border-interactive)
+    );
+    border-inline-start-color: light-dark(
+      var(--suna-semantic-color-light-border-interactive),
+      var(--suna-semantic-color-dark-border-interactive)
+    );
+  }
 }
