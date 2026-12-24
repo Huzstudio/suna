@@ -34,9 +34,14 @@
     flex: none;
     inline-size: var(--_spinner-diameter);
     block-size: var(--_spinner-diameter);
-    border: var(--_spinner-stroke) solid currentColor;
-    border-inline-end-style: none;
-    border-radius: 50%;
+  }
+
+  :where([data-suna-component="spinner"] > [data-slot="indicator"] > circle) {
+    r: calc(50% - var(--_spinner-stroke) / 2);
+    fill: none;
+    stroke: currentColor;
+    stroke-width: var(--_spinner-stroke);
+    stroke-linecap: round;
   }
 
   :where([data-suna-component="spinner"] > [data-slot="label"]) {
