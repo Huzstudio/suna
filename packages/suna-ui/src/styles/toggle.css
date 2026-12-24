@@ -14,9 +14,4 @@
         var(--suna-semantic-color-dark-foreground-link)
       );
   }
-
-  :where([data-suna-component="button"][data-suna-toggle][aria-pressed="true"]:not(:disabled))
-    > :where([data-slot="label"]) {
-    text-decoration: underline;
-  }
 }
