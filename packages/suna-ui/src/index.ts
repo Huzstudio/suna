@@ -139,7 +139,9 @@ export {
 } from "./pagination.js";
 export { type SidebarItem, type SidebarGroup, type SidebarProps, Sidebar } from "./sidebar.js";
 export {
+  type NavigationMenuGroup,
   type NavigationMenuItem,
+  type NavigationMenuLink,
   type NavigationMenuProps,
   NavigationMenu,
 } from "./navigation-menu.js";

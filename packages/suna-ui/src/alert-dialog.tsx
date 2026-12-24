@@ -39,6 +39,9 @@ export function AlertDialog({
         <>
           <Button
             ref={cancel}
+            data-initial-focus=""
+            onBlur={(event) => event.currentTarget.removeAttribute("data-initial-focus")}
+            onKeyDown={(event) => event.currentTarget.removeAttribute("data-initial-focus")}
             variant="secondary"
             onClick={() => {
               onCancel?.();

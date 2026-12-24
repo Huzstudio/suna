@@ -4,10 +4,7 @@
     min-inline-size: 0;
     max-inline-size: 100%;
     overflow-x: auto;
-    border: var(--suna-primitive-border-di-er-bile-enler-table-width-px) solid
-      var(--suna-color-border-default);
-    border-radius: var(--suna-component-radius-radius-component-table-px);
-    background-color: var(--suna-color-surface-default);
+    background-color: transparent;
   }
 
   :where([data-suna-component="table-scroll"]):focus-visible {
@@ -45,13 +42,23 @@
   }
 
   :where(table[data-suna-component="table"] > caption) {
-    caption-side: top;
+    caption-side: bottom;
     padding-block: var(--_suna-table-padding-block);
     padding-inline: var(--_suna-table-padding-inline);
     color: var(--suna-color-foreground-secondary);
     font: var(--suna-semantic-typography-caption-md);
     letter-spacing: var(--suna-theme-typography-caption-md-letter-spacing);
-    text-align: start;
+    text-align: center;
+  }
+
+  :where(
+    table[data-suna-component="table"] > tbody > tr:is(:hover, :focus-within),
+    table[data-suna-component="table"] > tfoot
+  ) {
+    background: light-dark(
+      var(--suna-semantic-color-light-surface-hover),
+      var(--suna-semantic-color-dark-surface-hover)
+    );
   }
 
   /* A native row can grow past its specified height to fit its cells. */

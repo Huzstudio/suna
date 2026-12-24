@@ -85,6 +85,7 @@ function PopoverContent({
     placement,
     direction,
     collisionPadding: 8,
+    offset: 8,
   });
 
   return (

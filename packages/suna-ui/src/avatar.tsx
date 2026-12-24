@@ -1,5 +1,7 @@
+"use client";
+
 /* eslint-disable @next/next/no-img-element -- the package accepts consumer URLs without requiring Next.js image configuration. */
-import type { ComponentPropsWithRef, ReactNode } from "react";
+import { useState, type ComponentPropsWithRef, type ReactNode } from "react";
 
 export type AvatarSize = "sm" | "md" | "lg" | "xl";
 export type AvatarShape = "circle" | "square";
@@ -29,12 +31,13 @@ export function Avatar({
   status,
   ...props
 }: AvatarProps) {
+  const [failedSource, setFailedSource] = useState<string>();
   const fallbackContent = fallback ?? initials ?? alt;
 
   return (
     <span {...props} data-suna-component="avatar" data-size={size} data-shape={shape}>
-      {src ? (
-        <img src={src} alt={alt} data-slot="image" />
+      {src && src !== failedSource ? (
+        <img src={src} alt={alt} data-slot="image" onError={() => setFailedSource(src)} />
       ) : (
         <span aria-label={alt} role="img" data-slot="fallback">
           <span aria-hidden="true">{fallbackContent}</span>

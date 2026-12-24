@@ -2,8 +2,8 @@
   :where([data-suna-component="progress"]) {
     --_progress-height: var(--suna-component-sizing-progress-height-md);
     --_progress-fill: light-dark(
-      var(--suna-semantic-color-light-status-info-foreground),
-      var(--suna-semantic-color-dark-status-info-foreground)
+      var(--suna-semantic-color-light-foreground-primary),
+      var(--suna-semantic-color-dark-foreground-primary)
     );
     position: relative;
     display: grid;
@@ -43,6 +43,7 @@
 
   :where([data-suna-component="progress"] > [data-slot="labels"] > [data-slot="value"]) {
     font-variant-numeric: tabular-nums;
+    color: var(--suna-color-foreground-secondary);
   }
 
   /* Native progress supplies the accessible value; the visual rail is styleable across engines. */
@@ -55,6 +56,7 @@
 
   :where([data-suna-component="progress"] > [data-slot="track"]) {
     display: flex;
+    overflow: hidden;
     block-size: var(--_progress-height);
     border-radius: var(--suna-component-radius-radius-component-progress-px);
     background: light-dark(
@@ -65,7 +67,7 @@
 
   :where([data-suna-component="progress"] > [data-slot="track"] > [data-slot="fill"]) {
     box-sizing: border-box;
-    border-radius: inherit;
+    border-radius: 0;
     background: var(--_progress-fill);
   }
 

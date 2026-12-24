@@ -1,5 +1,6 @@
 @layer suna.components {
   :where([data-suna-component="timeline"]) {
+    --_timeline-marker-offset: calc((1lh - var(--suna-semantic-spacing-space-xs-px)) / 2);
     --_timeline-gap: var(--suna-semantic-spacing-space-sm-px);
     min-inline-size: 0;
     color: light-dark(
@@ -56,8 +57,10 @@
 
   [data-suna-component="timeline"] [data-slot="item"]:not(:last-child) [data-slot="marker"]::after {
     position: absolute;
-    inset-block-start: var(--suna-semantic-spacing-space-xs-px);
-    inset-block-end: calc(-1 * var(--_timeline-gap) - var(--suna-semantic-spacing-space-2xs-px));
+    inset-block-start: calc(
+      var(--_timeline-marker-offset) + var(--suna-semantic-spacing-space-xs-px)
+    );
+    inset-block-end: calc(-1 * (var(--_timeline-gap) + var(--_timeline-marker-offset)));
     inline-size: 0;
     border-inline-start: var(--suna-primitive-border-divider-default-width-px) solid
       light-dark(
@@ -74,7 +77,7 @@
     flex: none;
     inline-size: var(--suna-semantic-spacing-space-xs-px);
     block-size: var(--suna-semantic-spacing-space-xs-px);
-    margin-block-start: 0;
+    margin-block-start: var(--_timeline-marker-offset);
     border-radius: var(--suna-component-radius-radius-component-avatar-px);
     background-color: light-dark(
       var(--suna-semantic-color-light-status-neutral-foreground),

@@ -69,6 +69,12 @@ function NativeSurface({
     // to the top layer without reparenting its children or replacing their IDs.
     dialog.removeAttribute("open");
     dialog.showModal();
+    const focused = dialog.ownerDocument.activeElement;
+    if (focused?.matches('[data-slot="close"]')) {
+      dialog
+        .querySelector<HTMLElement>('[data-slot="header"] > h2')
+        ?.focus({ preventScroll: true });
+    }
     const release = acquireScrollLock(dialog.ownerDocument);
     return () => {
       try {
@@ -135,7 +141,9 @@ function NativeSurface({
       >
         <PortalContainerContext value={portalContainer}>
           <header data-slot="header">
-            <h2 id={titleId}>{title}</h2>
+            <h2 id={titleId} tabIndex={-1}>
+              {title}
+            </h2>
             {!alert && (
               <button type="button" data-slot="close" aria-label={closeLabel} onClick={cancel}>
                 <span aria-hidden="true">×</span>

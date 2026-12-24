@@ -54,7 +54,7 @@ export function Progress({
 
   return (
     <div className={className} data-suna-component="progress" data-size={size}>
-      {(label !== undefined || displayValue !== undefined) && (
+      {(label !== undefined || statusId !== undefined) && (
         <div data-slot="labels">
           {label !== undefined && <label htmlFor={progressId}>{label}</label>}
           {displayValue !== undefined && (

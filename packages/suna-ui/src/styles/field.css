@@ -2,7 +2,7 @@
   :where([data-suna-component="field"]) {
     display: grid;
     min-inline-size: 0;
-    gap: var(--suna-semantic-spacing-space-xs-px);
+    gap: var(--suna-semantic-spacing-space-2xs-px);
   }
 
   :where([data-suna-component="field"] > [data-slot="supporting"]) {
