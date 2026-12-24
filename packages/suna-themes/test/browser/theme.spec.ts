@@ -438,33 +438,43 @@ test("static HTML remains readable when the CSP blocks bootstrap", async ({ page
   expect(dark).not.toBe("rgba(0, 0, 0, 0)");
 });
 
-test("Next App Router static, Pages Router and Edge Runtime fixtures render", async ({
-  browser,
-}) => {
-  const routes = [
-    { path: "/static", selector: "h1", expected: "Suna Themes browser fixture" },
-    { path: "/legacy", selector: "#pages-theme", expected: /light|dark/ },
-    { path: "/edge", selector: "#edge-theme", expected: "dark" },
-  ] as const;
-  for (const route of routes) {
-    const context = await browser.newContext();
-    try {
-      const routePage = await context.newPage();
-      await routePage.goto(route.path, { waitUntil: "domcontentloaded" });
-      await expect(routePage.locator(route.selector)).toHaveText(route.expected);
-    } finally {
-      await context.close();
-    }
-  }
-});
+for (const route of [
+  { path: "/static", selector: "h1", expected: "Suna Themes browser fixture" },
+  { path: "/legacy", selector: "#pages-theme", expected: /light|dark/ },
+  { path: "/edge", selector: "#edge-theme", expected: "dark" },
+] as const) {
+  test(`Next route ${route.path} renders a theme in an isolated context`, async ({ page }) => {
+    await page.goto(route.path, { waitUntil: "domcontentloaded" });
+    await expect(page.locator(route.selector)).toHaveText(route.expected);
+  });
+}
 
 test("streaming SSR keeps the bootstrap and fallback readable through Suspense", async ({
   page,
 }) => {
   await page.emulateMedia({ colorScheme: "dark" });
+  // Capture short-lived fallback markup even when automation resumes after the stream completes.
+  await page.addInitScript(() => {
+    const observer = new MutationObserver((records) => {
+      for (const record of records) {
+        for (const node of record.addedNodes) {
+          if (!(node instanceof Element)) continue;
+          const fallback =
+            node.id === "streaming-fallback" ? node : node.querySelector("#streaming-fallback");
+          if (fallback) {
+            document.documentElement.dataset.sunaStreamingFallback = fallback.textContent ?? "";
+            observer.disconnect();
+            return;
+          }
+        }
+      }
+    });
+    observer.observe(document, { childList: true, subtree: true });
+  });
   await page.goto("/streaming", { waitUntil: "commit" });
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
-  await expect(page.locator("#streaming-fallback")).toHaveText(
+  await expect(page.locator("html")).toHaveAttribute(
+    "data-suna-streaming-fallback",
     "Streaming fallback stays readable.",
   );
   await expect(page.locator("#state")).toContainText("resolved: dark", { timeout: 10_000 });
