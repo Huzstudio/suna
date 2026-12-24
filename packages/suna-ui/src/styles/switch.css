@@ -155,6 +155,20 @@
     background: currentColor;
   }
 
+  @media (prefers-reduced-motion: no-preference) {
+    :where([data-suna-component="switch"]) > :where([data-suna-part="track"]) {
+      transition:
+        background-color var(--suna-semantic-motion-hover),
+        border-color var(--suna-semantic-motion-hover);
+    }
+
+    :where([data-suna-component="switch"]) > :where([data-suna-part="track"])::before {
+      transition:
+        inset-inline-start var(--suna-semantic-motion-hover),
+        background-color var(--suna-semantic-motion-hover);
+    }
+  }
+
   @media (forced-colors: active) {
     /* Keep decorative marks visible with the user's system palette. */
     :where([data-suna-component="switch"]) > :where([data-suna-part="track"]) {
