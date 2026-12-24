@@ -193,4 +193,28 @@
       outline-color: Highlight;
     }
   }
+
+  @media (prefers-reduced-motion: no-preference) {
+    :where([data-suna-component="checkbox"] [data-suna-part="indicator"]) {
+      transition:
+        background-color var(--suna-semantic-motion-hover),
+        border-color var(--suna-semantic-motion-hover),
+        color var(--suna-semantic-motion-hover);
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    :where(
+      [data-suna-component="checkbox"] > input:checked + [data-suna-part="indicator"]
+    )::before {
+      animation: suna-checkbox-mark-enter var(--suna-semantic-motion-hover);
+    }
+
+    @keyframes suna-checkbox-mark-enter {
+      from {
+        opacity: 0;
+        scale: 0.8;
+      }
+    }
+  }
 }

@@ -18,20 +18,14 @@
 
   @media (hover: hover) {
     :where([data-suna-component="link"][href]:hover) {
-      color: light-dark(
-        var(--suna-primitive-color-blue-700),
-        var(--suna-primitive-color-blue-300)
-      );
+      color: light-dark(var(--suna-primitive-color-blue-700), var(--suna-primitive-color-blue-300));
       text-decoration-line: underline;
       text-decoration-thickness: var(--suna-primitive-border-divider-strong-width-px);
     }
   }
 
   :where([data-suna-component="link"][href]:active) {
-    color: light-dark(
-      var(--suna-primitive-color-blue-800),
-      var(--suna-primitive-color-blue-200)
-    );
+    color: light-dark(var(--suna-primitive-color-blue-800), var(--suna-primitive-color-blue-200));
     text-decoration-line: underline;
     text-decoration-thickness: var(--suna-primitive-border-divider-strong-width-px);
   }
@@ -83,6 +77,14 @@
 
     :where([data-suna-component="link"][aria-disabled="true"]) {
       color: GrayText;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    :where([data-suna-component="link"]) {
+      transition:
+        color var(--suna-semantic-motion-hover),
+        text-decoration-color var(--suna-semantic-motion-hover);
     }
   }
 }

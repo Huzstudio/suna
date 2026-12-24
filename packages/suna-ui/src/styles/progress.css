@@ -102,4 +102,46 @@
       background: transparent;
     }
   }
+
+  @media (prefers-reduced-motion: no-preference) {
+    :where(
+      [data-suna-component="progress"]
+        [data-slot="track"]:not([data-indeterminate])
+        > [data-slot="fill"]
+    ) {
+      transition: inline-size var(--suna-semantic-motion-standard);
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+    :where(
+      [data-suna-component="progress"]
+        > [data-slot="track"][data-indeterminate]
+        > [data-slot="fill"]
+    ) {
+      align-self: stretch;
+      flex: none;
+      inline-size: 35%;
+      border: 0;
+      background: linear-gradient(90deg, transparent, var(--_progress-fill), transparent);
+      animation: suna-progress-sweep 1.65s cubic-bezier(0.35, 0, 0.55, 1) infinite;
+    }
+
+    :where(
+      [data-suna-component="progress"]:dir(rtl)
+        > [data-slot="track"][data-indeterminate]
+        > [data-slot="fill"]
+    ) {
+      --_progress-sweep-direction: -1;
+    }
+
+    @keyframes suna-progress-sweep {
+      from {
+        translate: calc(-100% * var(--_progress-sweep-direction, 1));
+      }
+      to {
+        translate: calc(286% * var(--_progress-sweep-direction, 1));
+      }
+    }
+  }
 }

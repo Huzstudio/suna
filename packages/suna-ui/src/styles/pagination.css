@@ -177,4 +177,13 @@
       color: GrayText;
     }
   }
+
+  @media (prefers-reduced-motion: no-preference) {
+    :where([data-suna-component="pagination"] a[data-slot]) {
+      transition:
+        background-color var(--suna-semantic-motion-hover),
+        border-color var(--suna-semantic-motion-hover),
+        color var(--suna-semantic-motion-hover);
+    }
+  }
 }

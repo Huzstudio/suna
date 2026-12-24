@@ -231,4 +231,12 @@
       }
     }
   }
+
+  @media (prefers-reduced-motion: no-preference) {
+    :where([data-suna-component="toast"] [data-slot="dismiss"]) {
+      transition:
+        background-color var(--suna-semantic-motion-hover),
+        color var(--suna-semantic-motion-hover);
+    }
+  }
 }

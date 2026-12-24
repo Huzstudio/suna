@@ -77,4 +77,15 @@
       outline-color: Highlight;
     }
   }
+
+  @media (prefers-reduced-motion: no-preference) {
+    :where([data-suna-component="search-input"]),
+    :where([data-suna-component="search-input"] button) {
+      transition:
+        background-color var(--suna-semantic-motion-hover),
+        border-color var(--suna-semantic-motion-hover),
+        color var(--suna-semantic-motion-hover),
+        box-shadow var(--suna-semantic-motion-hover);
+    }
+  }
 }
