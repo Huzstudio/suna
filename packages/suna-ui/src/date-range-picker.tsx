@@ -1,5 +1,6 @@
 "use client";
 import { useRef, useState, useEffect } from "react";
+import { Action } from "./action.js";
 import {
   Calendar,
   addCalendarMonths,
@@ -175,18 +176,28 @@ export function DateRangePicker({
         onOpenChange={setOpen}
         aria-label={openLabel}
         trigger={
-          <button type="button" ref={trigger} disabled={disabled}>
-            {openLabel}
-          </button>
+          <Action
+            data-suna-component="button"
+            ref={trigger}
+            disabled={disabled}
+            variant="secondary"
+          >
+            <span data-slot="label">{openLabel}</span>
+          </Action>
         }
       >
         <Months selection={selection} onSelect={select} calendar={calendar} />
         {invalid && <span role="alert">{invalidLabel}</span>}
       </Popover>
       {clearLabel && (
-        <button type="button" disabled={disabled} onClick={() => commit(null)}>
-          {clearLabel}
-        </button>
+        <Action
+          data-suna-component="button"
+          variant="ghost"
+          disabled={disabled}
+          onClick={() => commit(null)}
+        >
+          <span data-slot="label">{clearLabel}</span>
+        </Action>
       )}
       <span role="status">
         {invalid ? invalidLabel : selection && !selection.end ? incompleteLabel : null}

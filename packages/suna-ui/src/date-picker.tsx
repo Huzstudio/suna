@@ -1,5 +1,6 @@
 "use client";
 import { useRef, useState } from "react";
+import { Action } from "./action.js";
 import {
   Calendar,
   formatCalendarInput,
@@ -92,9 +93,14 @@ export function DatePicker({
         onOpenChange={setOpen}
         aria-label={openLabel}
         trigger={
-          <button ref={trigger} disabled={disabled} type="button">
-            {openLabel}
-          </button>
+          <Action
+            data-suna-component="button"
+            ref={trigger}
+            disabled={disabled}
+            variant="secondary"
+          >
+            <span data-slot="label">{openLabel}</span>
+          </Action>
         }
       >
         <Calendar
@@ -108,9 +114,14 @@ export function DatePicker({
         />
       </Popover>
       {clearLabel && (
-        <button type="button" disabled={disabled} onClick={() => commit(null)}>
-          {clearLabel}
-        </button>
+        <Action
+          data-suna-component="button"
+          variant="ghost"
+          disabled={disabled}
+          onClick={() => commit(null)}
+        >
+          <span data-slot="label">{clearLabel}</span>
+        </Action>
       )}
       {invalid && <span role="alert">{invalidLabel}</span>}
     </div>

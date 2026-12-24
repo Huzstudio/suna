@@ -11,6 +11,7 @@ test("date picker keeps the form date separate from localized display", () => {
     h(DatePicker, {
       label: "Day",
       openLabel: "Choose",
+      clearLabel: "Clear",
       invalidLabel: "Invalid",
       locale: "en-US",
       name: "date",
@@ -19,5 +20,13 @@ test("date picker keeps the form date separate from localized display", () => {
   );
   assert.match(html, /03\/10\/2024/);
   assert.match(html, /value="2024-03-10"/);
+  assert.match(
+    html,
+    /data-suna-component="button"[^>]*data-variant="secondary"[^>]*><span data-slot="label">Choose/,
+  );
+  assert.match(
+    html,
+    /data-suna-component="button"[^>]*data-variant="ghost"[^>]*><span data-slot="label">Clear/,
+  );
   assert.doesNotMatch(html, /role="grid"/);
 });
