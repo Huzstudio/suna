@@ -99,6 +99,7 @@
 
     :where([data-suna-component="select"]) {
       align-items: center;
+      padding-block: 0;
       gap: var(--suna-semantic-spacing-space-xs-px);
       cursor: pointer;
     }
@@ -134,8 +135,8 @@
       display: flex;
       align-items: center;
       font: inherit;
-      min-block-size: var(--suna-primitive-sizing-size-8-px);
-      padding-block: var(--suna-semantic-spacing-space-2xs-px);
+      min-block-size: var(--_suna-select-height);
+      padding-block: 0;
       padding-inline: var(--suna-primitive-sizing-size-8-px)
         var(--suna-semantic-spacing-space-xs-px);
       border-radius: var(--suna-component-radius-radius-component-input-sm-px);
