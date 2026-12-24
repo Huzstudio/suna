@@ -42,10 +42,36 @@ test("Breadcrumb keeps separator decoration out of the accessibility tree and pr
 
   assert.match(html, /dir="rtl" lang="tr" class="path"/);
   assert.equal(
-    [...html.matchAll(/data-slot="separator" aria-hidden="true">\/<\/span>/g)].length,
+    [...html.matchAll(/data-slot="separator" aria-hidden="true" data-chevron="true"><\/span>/g)]
+      .length,
     2,
   );
   assert.doesNotMatch(html, /<button\b|tabindex=/i);
+});
+
+test("Breadcrumb supports collapsed ancestors, custom separators and rendered links", () => {
+  const html = renderToStaticMarkup(
+    createElement(Breadcrumb, {
+      label: "Location",
+      separator: "·",
+      items: [
+        { label: "More levels", collapsed: true },
+        {
+          label: "Components",
+          href: "/components",
+          render: (props) => createElement("a", { ...props, "data-custom-link": "true" }),
+        },
+        { label: "Breadcrumb" },
+      ],
+    }),
+  );
+  assert.match(html, /data-slot="collapsed-label">More levels<\/span>/);
+  assert.match(html, /data-slot="separator" aria-hidden="true">·<\/span>/);
+  assert.match(
+    html,
+    /<a href="\/components" data-slot="link" data-custom-link="true">Components<\/a>/,
+  );
+  assert.doesNotMatch(html, /data-chevron/);
 });
 
 test("Breadcrumb rejects empty names, labels and ancestor destinations", () => {

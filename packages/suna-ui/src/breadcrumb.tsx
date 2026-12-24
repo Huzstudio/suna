@@ -1,9 +1,24 @@
-import type { ComponentPropsWithRef, ReactElement } from "react";
+import type { ComponentPropsWithRef, ReactElement, ReactNode } from "react";
 import { Link } from "./link.js";
+
+type BreadcrumbLinkRenderProps = {
+  href: string;
+  children: string;
+  "data-slot": "link";
+};
 
 export type BreadcrumbLinkItem = {
   label: string;
   href: string;
+  /** Render a router link or an interactive ancestor. */
+  render?: (props: BreadcrumbLinkRenderProps) => ReactNode;
+};
+
+export type BreadcrumbCollapsedItem = {
+  /** Accessible description of the omitted levels. */
+  label: string;
+  collapsed: true;
+  href?: never;
 };
 
 export type BreadcrumbCurrentItem = {
@@ -11,27 +26,28 @@ export type BreadcrumbCurrentItem = {
   href?: never;
 };
 
-export type BreadcrumbItems = readonly [...BreadcrumbLinkItem[], BreadcrumbCurrentItem];
+export type BreadcrumbItems = readonly [
+  ...(BreadcrumbLinkItem | BreadcrumbCollapsedItem)[],
+  BreadcrumbCurrentItem,
+];
 
 export type BreadcrumbProps = Omit<ComponentPropsWithRef<"nav">, "aria-label" | "children"> & {
   /** Localized accessible name for the navigation landmark. */
   label: string;
-  /** Ancestor links followed by the current page. */
+  /** Ancestors followed by the current page. */
   items: BreadcrumbItems;
+  /** Decorative separator. Defaults to a chevron. */
+  separator?: ReactNode;
 };
 
-export function Breadcrumb({ label, items, ...navProps }: BreadcrumbProps): ReactElement {
+export function Breadcrumb({
+  label,
+  items,
+  separator,
+  ...navProps
+}: BreadcrumbProps): ReactElement {
   if (!label.trim()) {
     throw new TypeError("Breadcrumb requires a non-empty accessible label");
-  }
-
-  for (const [index, item] of items.entries()) {
-    if (!item.label.trim()) {
-      throw new TypeError("Breadcrumb items require non-empty labels");
-    }
-    if (index < items.length - 1 && !item.href?.trim()) {
-      throw new TypeError("Breadcrumb ancestor items require a non-empty href");
-    }
   }
 
   if (items.length === 0) {
@@ -42,36 +58,48 @@ export function Breadcrumb({ label, items, ...navProps }: BreadcrumbProps): Reac
     <nav {...navProps} aria-label={label} data-suna-component="breadcrumb">
       <ol data-slot="items">
         {items.map((item, index) => {
-          const current = index === items.length - 1;
-          const separator =
-            index > 0 ? (
-              <span data-slot="separator" aria-hidden="true">
-                /
-              </span>
-            ) : null;
-
-          if (current) {
-            return (
-              <li key={`${item.label}:${index}`}>
-                {separator}
-                <span aria-current="page" data-slot="current">
-                  {item.label}
-                </span>
-              </li>
-            );
+          if (!item.label.trim()) {
+            throw new TypeError("Breadcrumb items require non-empty labels");
           }
 
-          const href = item.href;
-          if (!href?.trim()) {
-            throw new TypeError("Breadcrumb ancestor items require a non-empty href");
+          let content: ReactNode;
+          if (index === items.length - 1) {
+            content = (
+              <span aria-current="page" data-slot="current">
+                {item.label}
+              </span>
+            );
+          } else if ("collapsed" in item && item.collapsed) {
+            content = (
+              <span data-slot="collapsed">
+                <span aria-hidden="true">…</span>
+                <span data-slot="collapsed-label">{item.label}</span>
+              </span>
+            );
+          } else {
+            if (!item.href?.trim()) {
+              throw new TypeError("Breadcrumb ancestor items require a non-empty href");
+            }
+            const props: BreadcrumbLinkRenderProps = {
+              href: item.href,
+              children: item.label,
+              "data-slot": "link",
+            };
+            content = "render" in item && item.render ? item.render(props) : <Link {...props} />;
           }
 
           return (
-            <li key={`${href}:${item.label}:${index}`}>
-              {separator}
-              <Link href={href} data-slot="link">
-                {item.label}
-              </Link>
+            <li key={`${item.href ?? ""}:${item.label}:${index}`}>
+              {index > 0 && (
+                <span
+                  data-slot="separator"
+                  aria-hidden="true"
+                  data-chevron={separator === undefined || undefined}
+                >
+                  {separator}
+                </span>
+              )}
+              {content}
             </li>
           );
         })}

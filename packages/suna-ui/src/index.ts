@@ -125,6 +125,7 @@ export {
 } from "./tabs.js";
 export {
   type BreadcrumbLinkItem,
+  type BreadcrumbCollapsedItem,
   type BreadcrumbCurrentItem,
   type BreadcrumbItems,
   type BreadcrumbProps,
