@@ -17,6 +17,8 @@ export type CheckboxProps = Omit<
   size?: CheckboxSize;
   label?: string;
   invalid?: boolean;
+  /** Uses the brand accent for the checkbox border and selected state. */
+  emphasized?: boolean;
   /** Controls the mixed indicator independently of checked, which determines form submission. */
   indeterminate?: boolean;
   onCheckedChange?: (checked: boolean) => void;
@@ -26,6 +28,7 @@ export function Checkbox({
   size = "md",
   label,
   invalid,
+  emphasized = false,
   indeterminate = false,
   ref,
   onChange,
@@ -44,7 +47,7 @@ export function Checkbox({
   }, [indeterminate]);
 
   return (
-    <Root data-suna-component="checkbox" data-size={size}>
+    <Root data-suna-component="checkbox" data-size={size} data-emphasized={emphasized || undefined}>
       <input
         {...nativeProps}
         aria-invalid={invalid || nativeProps["aria-invalid"]}
