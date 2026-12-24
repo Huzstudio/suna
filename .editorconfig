@@ -1,0 +1,63 @@
+root = true
+
+# UTF-8 text and two-space indentation are the defaults for frontend,
+# data, documentation, and infrastructure configuration files.
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+indent_style = space
+indent_size = 2
+
+# .NET
+[*.cs]
+indent_size = 4
+csharp_new_line_before_open_brace = all
+csharp_indent_case_contents = true
+csharp_indent_switch_labels = true
+csharp_style_namespace_declarations = file_scoped:warning
+
+# The more specific static rule also covers constants.
+dotnet_naming_rule.private_static_fields.symbols = private_static_fields
+dotnet_naming_rule.private_static_fields.style = pascal_case
+dotnet_naming_rule.private_static_fields.severity = warning
+dotnet_naming_symbols.private_static_fields.applicable_kinds = field
+dotnet_naming_symbols.private_static_fields.applicable_accessibilities = private
+dotnet_naming_symbols.private_static_fields.required_modifiers = static
+dotnet_naming_style.pascal_case.capitalization = pascal_case
+
+dotnet_naming_rule.private_fields.symbols = private_fields
+dotnet_naming_rule.private_fields.style = underscore_camel_case
+dotnet_naming_rule.private_fields.severity = warning
+dotnet_naming_symbols.private_fields.applicable_kinds = field
+dotnet_naming_symbols.private_fields.applicable_accessibilities = private
+dotnet_naming_style.underscore_camel_case.required_prefix = _
+dotnet_naming_style.underscore_camel_case.capitalization = camel_case
+
+# MSBuild project files, solution XML, and NuGet configuration use the defaults.
+
+# Python, SQL, and Dockerfile continuations.
+[*.{py,pyi,sql,Dockerfile}]
+indent_size = 4
+
+[Dockerfile]
+indent_size = 4
+
+# Shell formatting uses the two-space default and each script's shebang.
+
+[*.{md,mdx}]
+trim_trailing_whitespace = false
+
+[{Makefile,GNUmakefile,*.mk}]
+indent_style = tab
+indent_size = tab
+
+# The audit package and the verified NuGet feed have pinned byte identities.
+[{tooling/security/evidence/postgres-native,services/financial/dependencies/netmetric}/**]
+charset = unset
+end_of_line = unset
+insert_final_newline = unset
+trim_trailing_whitespace = unset
+indent_style = unset
+indent_size = unset

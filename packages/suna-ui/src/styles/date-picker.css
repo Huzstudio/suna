@@ -1,0 +1,15 @@
+@layer suna.components {
+  :where([data-suna-component="date-picker"]) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--suna-semantic-spacing-space-sm-px);
+    align-items: center;
+  }
+  :where([data-suna-component="date-picker"]) button {
+    min-block-size: var(--suna-component-sizing-date-picker-day-size-value);
+    font: var(--suna-semantic-typography-body-md);
+    color: inherit;
+    background: transparent;
+    border: thin solid currentColor;
+  }
+}

@@ -1,0 +1,41 @@
+@layer suna.components {
+  :where([data-suna-component="navigation-menu"]) ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  :where([data-suna-component="navigation-menu"]) > ul {
+    display: flex;
+    overflow-x: auto;
+  }
+  :where([data-suna-component="navigation-menu"]) li {
+    display: flex;
+    align-items: center;
+    min-block-size: var(--suna-component-sizing-navigation-item-height-desktop);
+    padding-inline: var(--suna-primitive-spacing-stack-xs-px);
+  }
+  :where([data-suna-component="navigation-menu"]) :is(button, a) {
+    font: var(--suna-semantic-typography-label-md);
+    white-space: nowrap;
+  }
+  :where([data-suna-component="navigation-menu"]) button {
+    min-inline-size: var(--suna-component-sizing-navigation-item-height-desktop);
+    min-block-size: var(--suna-component-sizing-navigation-item-height-desktop);
+    color: inherit;
+    background: transparent;
+    border: none;
+  }
+  :where([data-suna-component="navigation-menu"]) [aria-current] {
+    text-decoration: underline;
+  }
+  :where([data-suna-component="navigation-menu"]) li ul {
+    width: max-content;
+    max-width: 100vw;
+    max-height: 100dvh;
+    overflow: auto;
+    background: light-dark(
+      var(--suna-semantic-color-light-surface-default),
+      var(--suna-semantic-color-dark-surface-default)
+    );
+  }
+}

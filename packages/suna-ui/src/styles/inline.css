@@ -1,0 +1,46 @@
+@layer suna.components {
+  :where([data-suna-component="inline"]) {
+    --suna-inline-gap: initial;
+
+    display: flex;
+    flex-direction: row;
+    gap: var(--suna-inline-gap, 0);
+  }
+
+  :where([data-suna-component="inline"][data-wrap]) {
+    flex-wrap: wrap;
+  }
+
+  :where([data-suna-component="inline"]) > * {
+    min-inline-size: 0;
+    max-inline-size: 100%;
+  }
+
+  :where([data-suna-component="inline"][data-align="start"]) {
+    align-items: start;
+  }
+  :where([data-suna-component="inline"][data-align="center"]) {
+    align-items: center;
+  }
+  :where([data-suna-component="inline"][data-align="end"]) {
+    align-items: end;
+  }
+  :where([data-suna-component="inline"][data-align="stretch"]) {
+    align-items: stretch;
+  }
+  :where([data-suna-component="inline"][data-align="baseline"]) {
+    align-items: baseline;
+  }
+  :where([data-suna-component="inline"][data-justify="start"]) {
+    justify-content: start;
+  }
+  :where([data-suna-component="inline"][data-justify="center"]) {
+    justify-content: center;
+  }
+  :where([data-suna-component="inline"][data-justify="end"]) {
+    justify-content: end;
+  }
+  :where([data-suna-component="inline"][data-justify="space-between"]) {
+    justify-content: space-between;
+  }
+}

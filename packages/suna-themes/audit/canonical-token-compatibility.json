@@ -1,0 +1,1393 @@
+{
+  "schemaVersion": 1,
+  "sourcePackage": "@huzstudio/suna-tokens",
+  "sourceFiles": ["dist/tokens.light.css", "dist/tokens.dark.css", "dist/tokens.css"],
+  "modeCounts": { "light": 92, "dark": 92, "sharedBrand": 8 },
+  "mappings": [
+    {
+      "mode": "light",
+      "semanticPath": "amount-negative",
+      "canonicalVariable": "--suna-semantic-color-light-amount-negative",
+      "aliasVariable": "--suna-color-amount-negative"
+    },
+    {
+      "mode": "light",
+      "semanticPath": "amount-neutral",
+      "canonicalVariable": "--suna-semantic-color-light-amount-neutral",
+      "aliasVariable": "--suna-color-amount-neutral"
+    },
+    {
+      "mode": "light",
+      "semanticPath": "amount-positive",
+      "canonicalVariable": "--suna-semantic-color-light-amount-positive",
+      "aliasVariable": "--suna-color-amount-positive"
+    },
+    {
+      "mode": "light",
+      "semanticPath": "background-canvas",
+      "canonicalVariable": "--suna-semantic-color-light-background-canvas",
+      "aliasVariable": "--suna-color-background-canvas"
+    },
+    {
+      "mode": "light",
+      "semanticPath": "background-default",
+      "canonicalVariable": "--suna-semantic-color-light-background-default",
+      "aliasVariable": "--suna-color-background-default"
+    },
+    {
+      "mode": "light",
+      "semanticPath": "background-elevated",
+      "canonicalVariable": "--suna-semantic-color-light-background-elevated",
+      "aliasVariable": "--suna-color-background-elevated"
+    },
+    {
+      "mode": "light",
+      "semanticPath": "background-inverse",
+      "canonicalVariable": "--suna-semantic-color-light-background-inverse",
+      "aliasVariable": "--suna-color-background-inverse"
+    },
+    {
+      "mode": "light",
+      "semanticPath": "background-muted",
+      "canonicalVariable": "--suna-semantic-color-light-background-muted",
+      "aliasVariable": "--suna-color-background-muted"
+    },
+    {
+      "mode": "light",
+      "semanticPath": "background-overlay",
+      "canonicalVariable": "--suna-semantic-color-light-background-overlay",
+      "aliasVariable": "--suna-color-background-overlay"
+    },
+    {
+      "mode": "light",
+      "semanticPath": "background-subtle",
+      "canonicalVariable": "--suna-semantic-color-light-background-subtle",
+      "aliasVariable": "--suna-color-background-subtle"
+    },
+    {
+      "mode": "light",
+      "semanticPath": "border-default",
+      "canonicalVariable": "--suna-semantic-color-light-border-default",
+      "aliasVariable": "--suna-color-border-default"
+    },
+    {
+      "mode": "light",
+      "semanticPath": "border-disabled",
+      "canonicalVariable": "--suna-semantic-color-light-border-disabled",
+      "aliasVariable": "--suna-color-border-disabled"
+    },
+    {
+      "mode": "light",
+      "semanticPath": "border-focus",
+      "canonicalVariable": "--suna-semantic-color-light-border-focus",
+      "aliasVariable": "--suna-color-border-focus"
+    },
+    {
+      "mode": "light",
+      "semanticPath": "border-hover",
+      "canonicalVariable": "--suna-semantic-color-light-border-hover",
+      "aliasVariable": "--suna-color-border-hover"
+    },
+    {
+      "mode": "light",
+      "semanticPath": "border-interactive",
+      "canonicalVariable": "--suna-semantic-color-light-border-interactive",
+      "aliasVariable": "--suna-color-border-interactive"
+    },
+    {
+      "mode": "light",
+      "semanticPath": "border-inverse",
+      "canonicalVariable": "--suna-semantic-color-light-border-inverse",
+      "aliasVariable": "--suna-color-border-inverse"
+    },
+    {
+      "mode": "light",
+      "semanticPath": "border-strong",
+      "canonicalVariable": "--suna-semantic-color-light-border-strong",
+      "aliasVariable": "--suna-color-border-strong"
+    },
+    {
+      "mode": "light",
+      "semanticPath": "border-subtle",
+      "canonicalVariable": "--suna-semantic-color-light-border-subtle",
+      "aliasVariable": "--suna-color-border-subtle"
+    },
+    {
+      "mode": "light",
+      "semanticPath": "chart-01",
+      "canonicalVariable": "--suna-semantic-color-light-chart-01",
+      "aliasVariable": "--suna-color-chart-01"
+    },
+    {
+      "mode": "light",
+      "semanticPath": "chart-02",
+      "canonicalVariable": "--suna-semantic-color-light-chart-02",
+      "aliasVariable": "--suna-color-chart-02"
+    },
+    {
+      "mode": "light",
+      "semanticPath": "chart-03",
+      "canonicalVariable": "--suna-semantic-color-light-chart-03",
+      "aliasVariable": "--suna-color-chart-03"
+    },
+    {
+      "mode": "light",
+      "semanticPath": "chart-04",
+      "canonicalVariable": "--suna-semantic-color-light-chart-04",
+      "aliasVariable": "--suna-color-chart-04"
+    },
+    {
+      "mode": "light",
+      "semanticPath": "chart-05",
+      "canonicalVariable": "--suna-semantic-color-light-chart-05",
+      "aliasVariable": "--suna-color-chart-05"
+    },
+    {
+      "mode": "light",
+      "semanticPath": "chart-06",
+      "canonicalVariable": "--suna-semantic-color-light-chart-06",
+      "aliasVariable": "--suna-color-chart-06"
+    },
+    {
+      "mode": "light",
+      "semanticPath": "chart-07",
+      "canonicalVariable": "--suna-semantic-color-light-chart-07",
+      "aliasVariable": "--suna-color-chart-07"
+    },
+    {
+      "mode": "light",
+      "semanticPath": "chart-08",
+      "canonicalVariable": "--suna-semantic-color-light-chart-08",
+      "aliasVariable": "--suna-color-chart-08"
+    },
+    {
+      "mode": "light",
+      "semanticPath": "chart-axis",
+      "canonicalVariable": "--suna-semantic-color-light-chart-axis",
+      "aliasVariable": "--suna-color-chart-axis"
+    },
+    {
+      "mode": "light",
+      "semanticPath": "chart-grid",
+      "canonicalVariable": "--suna-semantic-color-light-chart-grid",
+      "aliasVariable": "--suna-color-chart-grid"
+    },
+    {
+      "mode": "light",
+      "semanticPath": "chart-label",
+      "canonicalVariable": "--suna-semantic-color-light-chart-label",
+      "aliasVariable": "--suna-color-chart-label"
+    },
+    {
+      "mode": "light",
+      "semanticPath": "chart-negative",
+      "canonicalVariable": "--suna-semantic-color-light-chart-negative",
+      "aliasVariable": "--suna-color-chart-negative"
+    },
+    {
+      "mode": "light",
+      "semanticPath": "chart-positive",
+      "canonicalVariable": "--suna-semantic-color-light-chart-positive",
+      "aliasVariable": "--suna-color-chart-positive"
+    },
+    {
+      "mode": "light",
+      "semanticPath": "chart-tooltip",
+      "canonicalVariable": "--suna-semantic-color-light-chart-tooltip",
+      "aliasVariable": "--suna-color-chart-tooltip"
+    },
+    {
+      "mode": "light",
+      "semanticPath": "foreground-disabled",
+      "canonicalVariable": "--suna-semantic-color-light-foreground-disabled",
+      "aliasVariable": "--suna-color-foreground-disabled"
+    },
+    {
+      "mode": "light",
+      "semanticPath": "foreground-inverse",
+      "canonicalVariable": "--suna-semantic-color-light-foreground-inverse",
+      "aliasVariable": "--suna-color-foreground-inverse"
+    },
+    {
+      "mode": "light",
+      "semanticPath": "foreground-link",
+      "canonicalVariable": "--suna-semantic-color-light-foreground-link",
+      "aliasVariable": "--suna-color-foreground-link"
+    },
+    {
+      "mode": "light",
+      "semanticPath": "foreground-on-brand",
+      "canonicalVariable": "--suna-semantic-color-light-foreground-on-brand",
+      "aliasVariable": "--suna-color-foreground-on-brand"
+    },
+    {
+      "mode": "light",
+      "semanticPath": "foreground-placeholder",
+      "canonicalVariable": "--suna-semantic-color-light-foreground-placeholder",
+      "aliasVariable": "--suna-color-foreground-placeholder"
+    },
+    {
+      "mode": "light",
+      "semanticPath": "foreground-primary",
+      "canonicalVariable": "--suna-semantic-color-light-foreground-primary",
+      "aliasVariable": "--suna-color-foreground-primary"
+    },
+    {
+      "mode": "light",
+      "semanticPath": "foreground-secondary",
+      "canonicalVariable": "--suna-semantic-color-light-foreground-secondary",
+      "aliasVariable": "--suna-color-foreground-secondary"
+    },
+    {
+      "mode": "light",
+      "semanticPath": "foreground-tertiary",
+      "canonicalVariable": "--suna-semantic-color-light-foreground-tertiary",
+      "aliasVariable": "--suna-color-foreground-tertiary"
+    },
+    {
+      "mode": "light",
+      "semanticPath": "icon-brand",
+      "canonicalVariable": "--suna-semantic-color-light-icon-brand",
+      "aliasVariable": "--suna-color-icon-brand"
+    },
+    {
+      "mode": "light",
+      "semanticPath": "icon-disabled",
+      "canonicalVariable": "--suna-semantic-color-light-icon-disabled",
+      "aliasVariable": "--suna-color-icon-disabled"
+    },
+    {
+      "mode": "light",
+      "semanticPath": "icon-inverse",
+      "canonicalVariable": "--suna-semantic-color-light-icon-inverse",
+      "aliasVariable": "--suna-color-icon-inverse"
+    },
+    {
+      "mode": "light",
+      "semanticPath": "icon-primary",
+      "canonicalVariable": "--suna-semantic-color-light-icon-primary",
+      "aliasVariable": "--suna-color-icon-primary"
+    },
+    {
+      "mode": "light",
+      "semanticPath": "icon-secondary",
+      "canonicalVariable": "--suna-semantic-color-light-icon-secondary",
+      "aliasVariable": "--suna-color-icon-secondary"
+    },
+    {
+      "mode": "light",
+      "semanticPath": "icon-tertiary",
+      "canonicalVariable": "--suna-semantic-color-light-icon-tertiary",
+      "aliasVariable": "--suna-color-icon-tertiary"
+    },
+    {
+      "mode": "light",
+      "semanticPath": "payment-authorized",
+      "canonicalVariable": "--suna-semantic-color-light-payment-authorized",
+      "aliasVariable": "--suna-color-payment-authorized"
+    },
+    {
+      "mode": "light",
+      "semanticPath": "payment-canceled",
+      "canonicalVariable": "--suna-semantic-color-light-payment-canceled",
+      "aliasVariable": "--suna-color-payment-canceled"
+    },
+    {
+      "mode": "light",
+      "semanticPath": "payment-disputed",
+      "canonicalVariable": "--suna-semantic-color-light-payment-disputed",
+      "aliasVariable": "--suna-color-payment-disputed"
+    },
+    {
+      "mode": "light",
+      "semanticPath": "payment-expired",
+      "canonicalVariable": "--suna-semantic-color-light-payment-expired",
+      "aliasVariable": "--suna-color-payment-expired"
+    },
+    {
+      "mode": "light",
+      "semanticPath": "payment-failed",
+      "canonicalVariable": "--suna-semantic-color-light-payment-failed",
+      "aliasVariable": "--suna-color-payment-failed"
+    },
+    {
+      "mode": "light",
+      "semanticPath": "payment-partial-refund",
+      "canonicalVariable": "--suna-semantic-color-light-payment-partial-refund",
+      "aliasVariable": "--suna-color-payment-partial-refund"
+    },
+    {
+      "mode": "light",
+      "semanticPath": "payment-pending",
+      "canonicalVariable": "--suna-semantic-color-light-payment-pending",
+      "aliasVariable": "--suna-color-payment-pending"
+    },
+    {
+      "mode": "light",
+      "semanticPath": "payment-processing",
+      "canonicalVariable": "--suna-semantic-color-light-payment-processing",
+      "aliasVariable": "--suna-color-payment-processing"
+    },
+    {
+      "mode": "light",
+      "semanticPath": "payment-refunded",
+      "canonicalVariable": "--suna-semantic-color-light-payment-refunded",
+      "aliasVariable": "--suna-color-payment-refunded"
+    },
+    {
+      "mode": "light",
+      "semanticPath": "payment-succeeded",
+      "canonicalVariable": "--suna-semantic-color-light-payment-succeeded",
+      "aliasVariable": "--suna-color-payment-succeeded"
+    },
+    {
+      "mode": "light",
+      "semanticPath": "state-layer-brand",
+      "canonicalVariable": "--suna-semantic-color-light-state-layer-brand",
+      "aliasVariable": "--suna-color-state-layer-brand"
+    },
+    {
+      "mode": "light",
+      "semanticPath": "status-error-background",
+      "canonicalVariable": "--suna-semantic-color-light-status-error-background",
+      "aliasVariable": "--suna-color-status-error-background"
+    },
+    {
+      "mode": "light",
+      "semanticPath": "status-error-border",
+      "canonicalVariable": "--suna-semantic-color-light-status-error-border",
+      "aliasVariable": "--suna-color-status-error-border"
+    },
+    {
+      "mode": "light",
+      "semanticPath": "status-error-foreground",
+      "canonicalVariable": "--suna-semantic-color-light-status-error-foreground",
+      "aliasVariable": "--suna-color-status-error-foreground"
+    },
+    {
+      "mode": "light",
+      "semanticPath": "status-error-on-solid",
+      "canonicalVariable": "--suna-semantic-color-light-status-error-on-solid",
+      "aliasVariable": "--suna-color-status-error-on-solid"
+    },
+    {
+      "mode": "light",
+      "semanticPath": "status-error-solid",
+      "canonicalVariable": "--suna-semantic-color-light-status-error-solid",
+      "aliasVariable": "--suna-color-status-error-solid"
+    },
+    {
+      "mode": "light",
+      "semanticPath": "status-info-background",
+      "canonicalVariable": "--suna-semantic-color-light-status-info-background",
+      "aliasVariable": "--suna-color-status-info-background"
+    },
+    {
+      "mode": "light",
+      "semanticPath": "status-info-border",
+      "canonicalVariable": "--suna-semantic-color-light-status-info-border",
+      "aliasVariable": "--suna-color-status-info-border"
+    },
+    {
+      "mode": "light",
+      "semanticPath": "status-info-foreground",
+      "canonicalVariable": "--suna-semantic-color-light-status-info-foreground",
+      "aliasVariable": "--suna-color-status-info-foreground"
+    },
+    {
+      "mode": "light",
+      "semanticPath": "status-info-on-solid",
+      "canonicalVariable": "--suna-semantic-color-light-status-info-on-solid",
+      "aliasVariable": "--suna-color-status-info-on-solid"
+    },
+    {
+      "mode": "light",
+      "semanticPath": "status-info-solid",
+      "canonicalVariable": "--suna-semantic-color-light-status-info-solid",
+      "aliasVariable": "--suna-color-status-info-solid"
+    },
+    {
+      "mode": "light",
+      "semanticPath": "status-neutral-background",
+      "canonicalVariable": "--suna-semantic-color-light-status-neutral-background",
+      "aliasVariable": "--suna-color-status-neutral-background"
+    },
+    {
+      "mode": "light",
+      "semanticPath": "status-neutral-border",
+      "canonicalVariable": "--suna-semantic-color-light-status-neutral-border",
+      "aliasVariable": "--suna-color-status-neutral-border"
+    },
+    {
+      "mode": "light",
+      "semanticPath": "status-neutral-foreground",
+      "canonicalVariable": "--suna-semantic-color-light-status-neutral-foreground",
+      "aliasVariable": "--suna-color-status-neutral-foreground"
+    },
+    {
+      "mode": "light",
+      "semanticPath": "status-neutral-on-solid",
+      "canonicalVariable": "--suna-semantic-color-light-status-neutral-on-solid",
+      "aliasVariable": "--suna-color-status-neutral-on-solid"
+    },
+    {
+      "mode": "light",
+      "semanticPath": "status-neutral-solid",
+      "canonicalVariable": "--suna-semantic-color-light-status-neutral-solid",
+      "aliasVariable": "--suna-color-status-neutral-solid"
+    },
+    {
+      "mode": "light",
+      "semanticPath": "status-pending-background",
+      "canonicalVariable": "--suna-semantic-color-light-status-pending-background",
+      "aliasVariable": "--suna-color-status-pending-background"
+    },
+    {
+      "mode": "light",
+      "semanticPath": "status-pending-border",
+      "canonicalVariable": "--suna-semantic-color-light-status-pending-border",
+      "aliasVariable": "--suna-color-status-pending-border"
+    },
+    {
+      "mode": "light",
+      "semanticPath": "status-pending-foreground",
+      "canonicalVariable": "--suna-semantic-color-light-status-pending-foreground",
+      "aliasVariable": "--suna-color-status-pending-foreground"
+    },
+    {
+      "mode": "light",
+      "semanticPath": "status-pending-on-solid",
+      "canonicalVariable": "--suna-semantic-color-light-status-pending-on-solid",
+      "aliasVariable": "--suna-color-status-pending-on-solid"
+    },
+    {
+      "mode": "light",
+      "semanticPath": "status-pending-solid",
+      "canonicalVariable": "--suna-semantic-color-light-status-pending-solid",
+      "aliasVariable": "--suna-color-status-pending-solid"
+    },
+    {
+      "mode": "light",
+      "semanticPath": "status-success-background",
+      "canonicalVariable": "--suna-semantic-color-light-status-success-background",
+      "aliasVariable": "--suna-color-status-success-background"
+    },
+    {
+      "mode": "light",
+      "semanticPath": "status-success-border",
+      "canonicalVariable": "--suna-semantic-color-light-status-success-border",
+      "aliasVariable": "--suna-color-status-success-border"
+    },
+    {
+      "mode": "light",
+      "semanticPath": "status-success-foreground",
+      "canonicalVariable": "--suna-semantic-color-light-status-success-foreground",
+      "aliasVariable": "--suna-color-status-success-foreground"
+    },
+    {
+      "mode": "light",
+      "semanticPath": "status-success-on-solid",
+      "canonicalVariable": "--suna-semantic-color-light-status-success-on-solid",
+      "aliasVariable": "--suna-color-status-success-on-solid"
+    },
+    {
+      "mode": "light",
+      "semanticPath": "status-success-solid",
+      "canonicalVariable": "--suna-semantic-color-light-status-success-solid",
+      "aliasVariable": "--suna-color-status-success-solid"
+    },
+    {
+      "mode": "light",
+      "semanticPath": "status-warning-background",
+      "canonicalVariable": "--suna-semantic-color-light-status-warning-background",
+      "aliasVariable": "--suna-color-status-warning-background"
+    },
+    {
+      "mode": "light",
+      "semanticPath": "status-warning-border",
+      "canonicalVariable": "--suna-semantic-color-light-status-warning-border",
+      "aliasVariable": "--suna-color-status-warning-border"
+    },
+    {
+      "mode": "light",
+      "semanticPath": "status-warning-foreground",
+      "canonicalVariable": "--suna-semantic-color-light-status-warning-foreground",
+      "aliasVariable": "--suna-color-status-warning-foreground"
+    },
+    {
+      "mode": "light",
+      "semanticPath": "status-warning-on-solid",
+      "canonicalVariable": "--suna-semantic-color-light-status-warning-on-solid",
+      "aliasVariable": "--suna-color-status-warning-on-solid"
+    },
+    {
+      "mode": "light",
+      "semanticPath": "status-warning-solid",
+      "canonicalVariable": "--suna-semantic-color-light-status-warning-solid",
+      "aliasVariable": "--suna-color-status-warning-solid"
+    },
+    {
+      "mode": "light",
+      "semanticPath": "surface-default",
+      "canonicalVariable": "--suna-semantic-color-light-surface-default",
+      "aliasVariable": "--suna-color-surface-default"
+    },
+    {
+      "mode": "light",
+      "semanticPath": "surface-disabled",
+      "canonicalVariable": "--suna-semantic-color-light-surface-disabled",
+      "aliasVariable": "--suna-color-surface-disabled"
+    },
+    {
+      "mode": "light",
+      "semanticPath": "surface-hover",
+      "canonicalVariable": "--suna-semantic-color-light-surface-hover",
+      "aliasVariable": "--suna-color-surface-hover"
+    },
+    {
+      "mode": "light",
+      "semanticPath": "surface-pressed",
+      "canonicalVariable": "--suna-semantic-color-light-surface-pressed",
+      "aliasVariable": "--suna-color-surface-pressed"
+    },
+    {
+      "mode": "light",
+      "semanticPath": "surface-selected",
+      "canonicalVariable": "--suna-semantic-color-light-surface-selected",
+      "aliasVariable": "--suna-color-surface-selected"
+    },
+    {
+      "mode": "dark",
+      "semanticPath": "amount-negative",
+      "canonicalVariable": "--suna-semantic-color-dark-amount-negative",
+      "aliasVariable": "--suna-color-amount-negative"
+    },
+    {
+      "mode": "dark",
+      "semanticPath": "amount-neutral",
+      "canonicalVariable": "--suna-semantic-color-dark-amount-neutral",
+      "aliasVariable": "--suna-color-amount-neutral"
+    },
+    {
+      "mode": "dark",
+      "semanticPath": "amount-positive",
+      "canonicalVariable": "--suna-semantic-color-dark-amount-positive",
+      "aliasVariable": "--suna-color-amount-positive"
+    },
+    {
+      "mode": "dark",
+      "semanticPath": "background-canvas",
+      "canonicalVariable": "--suna-semantic-color-dark-background-canvas",
+      "aliasVariable": "--suna-color-background-canvas"
+    },
+    {
+      "mode": "dark",
+      "semanticPath": "background-default",
+      "canonicalVariable": "--suna-semantic-color-dark-background-default",
+      "aliasVariable": "--suna-color-background-default"
+    },
+    {
+      "mode": "dark",
+      "semanticPath": "background-elevated",
+      "canonicalVariable": "--suna-semantic-color-dark-background-elevated",
+      "aliasVariable": "--suna-color-background-elevated"
+    },
+    {
+      "mode": "dark",
+      "semanticPath": "background-inverse",
+      "canonicalVariable": "--suna-semantic-color-dark-background-inverse",
+      "aliasVariable": "--suna-color-background-inverse"
+    },
+    {
+      "mode": "dark",
+      "semanticPath": "background-muted",
+      "canonicalVariable": "--suna-semantic-color-dark-background-muted",
+      "aliasVariable": "--suna-color-background-muted"
+    },
+    {
+      "mode": "dark",
+      "semanticPath": "background-overlay",
+      "canonicalVariable": "--suna-semantic-color-dark-background-overlay",
+      "aliasVariable": "--suna-color-background-overlay"
+    },
+    {
+      "mode": "dark",
+      "semanticPath": "background-subtle",
+      "canonicalVariable": "--suna-semantic-color-dark-background-subtle",
+      "aliasVariable": "--suna-color-background-subtle"
+    },
+    {
+      "mode": "dark",
+      "semanticPath": "border-default",
+      "canonicalVariable": "--suna-semantic-color-dark-border-default",
+      "aliasVariable": "--suna-color-border-default"
+    },
+    {
+      "mode": "dark",
+      "semanticPath": "border-disabled",
+      "canonicalVariable": "--suna-semantic-color-dark-border-disabled",
+      "aliasVariable": "--suna-color-border-disabled"
+    },
+    {
+      "mode": "dark",
+      "semanticPath": "border-focus",
+      "canonicalVariable": "--suna-semantic-color-dark-border-focus",
+      "aliasVariable": "--suna-color-border-focus"
+    },
+    {
+      "mode": "dark",
+      "semanticPath": "border-hover",
+      "canonicalVariable": "--suna-semantic-color-dark-border-hover",
+      "aliasVariable": "--suna-color-border-hover"
+    },
+    {
+      "mode": "dark",
+      "semanticPath": "border-interactive",
+      "canonicalVariable": "--suna-semantic-color-dark-border-interactive",
+      "aliasVariable": "--suna-color-border-interactive"
+    },
+    {
+      "mode": "dark",
+      "semanticPath": "border-inverse",
+      "canonicalVariable": "--suna-semantic-color-dark-border-inverse",
+      "aliasVariable": "--suna-color-border-inverse"
+    },
+    {
+      "mode": "dark",
+      "semanticPath": "border-strong",
+      "canonicalVariable": "--suna-semantic-color-dark-border-strong",
+      "aliasVariable": "--suna-color-border-strong"
+    },
+    {
+      "mode": "dark",
+      "semanticPath": "border-subtle",
+      "canonicalVariable": "--suna-semantic-color-dark-border-subtle",
+      "aliasVariable": "--suna-color-border-subtle"
+    },
+    {
+      "mode": "dark",
+      "semanticPath": "chart-01",
+      "canonicalVariable": "--suna-semantic-color-dark-chart-01",
+      "aliasVariable": "--suna-color-chart-01"
+    },
+    {
+      "mode": "dark",
+      "semanticPath": "chart-02",
+      "canonicalVariable": "--suna-semantic-color-dark-chart-02",
+      "aliasVariable": "--suna-color-chart-02"
+    },
+    {
+      "mode": "dark",
+      "semanticPath": "chart-03",
+      "canonicalVariable": "--suna-semantic-color-dark-chart-03",
+      "aliasVariable": "--suna-color-chart-03"
+    },
+    {
+      "mode": "dark",
+      "semanticPath": "chart-04",
+      "canonicalVariable": "--suna-semantic-color-dark-chart-04",
+      "aliasVariable": "--suna-color-chart-04"
+    },
+    {
+      "mode": "dark",
+      "semanticPath": "chart-05",
+      "canonicalVariable": "--suna-semantic-color-dark-chart-05",
+      "aliasVariable": "--suna-color-chart-05"
+    },
+    {
+      "mode": "dark",
+      "semanticPath": "chart-06",
+      "canonicalVariable": "--suna-semantic-color-dark-chart-06",
+      "aliasVariable": "--suna-color-chart-06"
+    },
+    {
+      "mode": "dark",
+      "semanticPath": "chart-07",
+      "canonicalVariable": "--suna-semantic-color-dark-chart-07",
+      "aliasVariable": "--suna-color-chart-07"
+    },
+    {
+      "mode": "dark",
+      "semanticPath": "chart-08",
+      "canonicalVariable": "--suna-semantic-color-dark-chart-08",
+      "aliasVariable": "--suna-color-chart-08"
+    },
+    {
+      "mode": "dark",
+      "semanticPath": "chart-axis",
+      "canonicalVariable": "--suna-semantic-color-dark-chart-axis",
+      "aliasVariable": "--suna-color-chart-axis"
+    },
+    {
+      "mode": "dark",
+      "semanticPath": "chart-grid",
+      "canonicalVariable": "--suna-semantic-color-dark-chart-grid",
+      "aliasVariable": "--suna-color-chart-grid"
+    },
+    {
+      "mode": "dark",
+      "semanticPath": "chart-label",
+      "canonicalVariable": "--suna-semantic-color-dark-chart-label",
+      "aliasVariable": "--suna-color-chart-label"
+    },
+    {
+      "mode": "dark",
+      "semanticPath": "chart-negative",
+      "canonicalVariable": "--suna-semantic-color-dark-chart-negative",
+      "aliasVariable": "--suna-color-chart-negative"
+    },
+    {
+      "mode": "dark",
+      "semanticPath": "chart-positive",
+      "canonicalVariable": "--suna-semantic-color-dark-chart-positive",
+      "aliasVariable": "--suna-color-chart-positive"
+    },
+    {
+      "mode": "dark",
+      "semanticPath": "chart-tooltip",
+      "canonicalVariable": "--suna-semantic-color-dark-chart-tooltip",
+      "aliasVariable": "--suna-color-chart-tooltip"
+    },
+    {
+      "mode": "dark",
+      "semanticPath": "foreground-disabled",
+      "canonicalVariable": "--suna-semantic-color-dark-foreground-disabled",
+      "aliasVariable": "--suna-color-foreground-disabled"
+    },
+    {
+      "mode": "dark",
+      "semanticPath": "foreground-inverse",
+      "canonicalVariable": "--suna-semantic-color-dark-foreground-inverse",
+      "aliasVariable": "--suna-color-foreground-inverse"
+    },
+    {
+      "mode": "dark",
+      "semanticPath": "foreground-link",
+      "canonicalVariable": "--suna-semantic-color-dark-foreground-link",
+      "aliasVariable": "--suna-color-foreground-link"
+    },
+    {
+      "mode": "dark",
+      "semanticPath": "foreground-on-brand",
+      "canonicalVariable": "--suna-semantic-color-dark-foreground-on-brand",
+      "aliasVariable": "--suna-color-foreground-on-brand"
+    },
+    {
+      "mode": "dark",
+      "semanticPath": "foreground-placeholder",
+      "canonicalVariable": "--suna-semantic-color-dark-foreground-placeholder",
+      "aliasVariable": "--suna-color-foreground-placeholder"
+    },
+    {
+      "mode": "dark",
+      "semanticPath": "foreground-primary",
+      "canonicalVariable": "--suna-semantic-color-dark-foreground-primary",
+      "aliasVariable": "--suna-color-foreground-primary"
+    },
+    {
+      "mode": "dark",
+      "semanticPath": "foreground-secondary",
+      "canonicalVariable": "--suna-semantic-color-dark-foreground-secondary",
+      "aliasVariable": "--suna-color-foreground-secondary"
+    },
+    {
+      "mode": "dark",
+      "semanticPath": "foreground-tertiary",
+      "canonicalVariable": "--suna-semantic-color-dark-foreground-tertiary",
+      "aliasVariable": "--suna-color-foreground-tertiary"
+    },
+    {
+      "mode": "dark",
+      "semanticPath": "icon-brand",
+      "canonicalVariable": "--suna-semantic-color-dark-icon-brand",
+      "aliasVariable": "--suna-color-icon-brand"
+    },
+    {
+      "mode": "dark",
+      "semanticPath": "icon-disabled",
+      "canonicalVariable": "--suna-semantic-color-dark-icon-disabled",
+      "aliasVariable": "--suna-color-icon-disabled"
+    },
+    {
+      "mode": "dark",
+      "semanticPath": "icon-inverse",
+      "canonicalVariable": "--suna-semantic-color-dark-icon-inverse",
+      "aliasVariable": "--suna-color-icon-inverse"
+    },
+    {
+      "mode": "dark",
+      "semanticPath": "icon-primary",
+      "canonicalVariable": "--suna-semantic-color-dark-icon-primary",
+      "aliasVariable": "--suna-color-icon-primary"
+    },
+    {
+      "mode": "dark",
+      "semanticPath": "icon-secondary",
+      "canonicalVariable": "--suna-semantic-color-dark-icon-secondary",
+      "aliasVariable": "--suna-color-icon-secondary"
+    },
+    {
+      "mode": "dark",
+      "semanticPath": "icon-tertiary",
+      "canonicalVariable": "--suna-semantic-color-dark-icon-tertiary",
+      "aliasVariable": "--suna-color-icon-tertiary"
+    },
+    {
+      "mode": "dark",
+      "semanticPath": "payment-authorized",
+      "canonicalVariable": "--suna-semantic-color-dark-payment-authorized",
+      "aliasVariable": "--suna-color-payment-authorized"
+    },
+    {
+      "mode": "dark",
+      "semanticPath": "payment-canceled",
+      "canonicalVariable": "--suna-semantic-color-dark-payment-canceled",
+      "aliasVariable": "--suna-color-payment-canceled"
+    },
+    {
+      "mode": "dark",
+      "semanticPath": "payment-disputed",
+      "canonicalVariable": "--suna-semantic-color-dark-payment-disputed",
+      "aliasVariable": "--suna-color-payment-disputed"
+    },
+    {
+      "mode": "dark",
+      "semanticPath": "payment-expired",
+      "canonicalVariable": "--suna-semantic-color-dark-payment-expired",
+      "aliasVariable": "--suna-color-payment-expired"
+    },
+    {
+      "mode": "dark",
+      "semanticPath": "payment-failed",
+      "canonicalVariable": "--suna-semantic-color-dark-payment-failed",
+      "aliasVariable": "--suna-color-payment-failed"
+    },
+    {
+      "mode": "dark",
+      "semanticPath": "payment-partial-refund",
+      "canonicalVariable": "--suna-semantic-color-dark-payment-partial-refund",
+      "aliasVariable": "--suna-color-payment-partial-refund"
+    },
+    {
+      "mode": "dark",
+      "semanticPath": "payment-pending",
+      "canonicalVariable": "--suna-semantic-color-dark-payment-pending",
+      "aliasVariable": "--suna-color-payment-pending"
+    },
+    {
+      "mode": "dark",
+      "semanticPath": "payment-processing",
+      "canonicalVariable": "--suna-semantic-color-dark-payment-processing",
+      "aliasVariable": "--suna-color-payment-processing"
+    },
+    {
+      "mode": "dark",
+      "semanticPath": "payment-refunded",
+      "canonicalVariable": "--suna-semantic-color-dark-payment-refunded",
+      "aliasVariable": "--suna-color-payment-refunded"
+    },
+    {
+      "mode": "dark",
+      "semanticPath": "payment-succeeded",
+      "canonicalVariable": "--suna-semantic-color-dark-payment-succeeded",
+      "aliasVariable": "--suna-color-payment-succeeded"
+    },
+    {
+      "mode": "dark",
+      "semanticPath": "state-layer-brand",
+      "canonicalVariable": "--suna-semantic-color-dark-state-layer-brand",
+      "aliasVariable": "--suna-color-state-layer-brand"
+    },
+    {
+      "mode": "dark",
+      "semanticPath": "status-error-background",
+      "canonicalVariable": "--suna-semantic-color-dark-status-error-background",
+      "aliasVariable": "--suna-color-status-error-background"
+    },
+    {
+      "mode": "dark",
+      "semanticPath": "status-error-border",
+      "canonicalVariable": "--suna-semantic-color-dark-status-error-border",
+      "aliasVariable": "--suna-color-status-error-border"
+    },
+    {
+      "mode": "dark",
+      "semanticPath": "status-error-foreground",
+      "canonicalVariable": "--suna-semantic-color-dark-status-error-foreground",
+      "aliasVariable": "--suna-color-status-error-foreground"
+    },
+    {
+      "mode": "dark",
+      "semanticPath": "status-error-on-solid",
+      "canonicalVariable": "--suna-semantic-color-dark-status-error-on-solid",
+      "aliasVariable": "--suna-color-status-error-on-solid"
+    },
+    {
+      "mode": "dark",
+      "semanticPath": "status-error-solid",
+      "canonicalVariable": "--suna-semantic-color-dark-status-error-solid",
+      "aliasVariable": "--suna-color-status-error-solid"
+    },
+    {
+      "mode": "dark",
+      "semanticPath": "status-info-background",
+      "canonicalVariable": "--suna-semantic-color-dark-status-info-background",
+      "aliasVariable": "--suna-color-status-info-background"
+    },
+    {
+      "mode": "dark",
+      "semanticPath": "status-info-border",
+      "canonicalVariable": "--suna-semantic-color-dark-status-info-border",
+      "aliasVariable": "--suna-color-status-info-border"
+    },
+    {
+      "mode": "dark",
+      "semanticPath": "status-info-foreground",
+      "canonicalVariable": "--suna-semantic-color-dark-status-info-foreground",
+      "aliasVariable": "--suna-color-status-info-foreground"
+    },
+    {
+      "mode": "dark",
+      "semanticPath": "status-info-on-solid",
+      "canonicalVariable": "--suna-semantic-color-dark-status-info-on-solid",
+      "aliasVariable": "--suna-color-status-info-on-solid"
+    },
+    {
+      "mode": "dark",
+      "semanticPath": "status-info-solid",
+      "canonicalVariable": "--suna-semantic-color-dark-status-info-solid",
+      "aliasVariable": "--suna-color-status-info-solid"
+    },
+    {
+      "mode": "dark",
+      "semanticPath": "status-neutral-background",
+      "canonicalVariable": "--suna-semantic-color-dark-status-neutral-background",
+      "aliasVariable": "--suna-color-status-neutral-background"
+    },
+    {
+      "mode": "dark",
+      "semanticPath": "status-neutral-border",
+      "canonicalVariable": "--suna-semantic-color-dark-status-neutral-border",
+      "aliasVariable": "--suna-color-status-neutral-border"
+    },
+    {
+      "mode": "dark",
+      "semanticPath": "status-neutral-foreground",
+      "canonicalVariable": "--suna-semantic-color-dark-status-neutral-foreground",
+      "aliasVariable": "--suna-color-status-neutral-foreground"
+    },
+    {
+      "mode": "dark",
+      "semanticPath": "status-neutral-on-solid",
+      "canonicalVariable": "--suna-semantic-color-dark-status-neutral-on-solid",
+      "aliasVariable": "--suna-color-status-neutral-on-solid"
+    },
+    {
+      "mode": "dark",
+      "semanticPath": "status-neutral-solid",
+      "canonicalVariable": "--suna-semantic-color-dark-status-neutral-solid",
+      "aliasVariable": "--suna-color-status-neutral-solid"
+    },
+    {
+      "mode": "dark",
+      "semanticPath": "status-pending-background",
+      "canonicalVariable": "--suna-semantic-color-dark-status-pending-background",
+      "aliasVariable": "--suna-color-status-pending-background"
+    },
+    {
+      "mode": "dark",
+      "semanticPath": "status-pending-border",
+      "canonicalVariable": "--suna-semantic-color-dark-status-pending-border",
+      "aliasVariable": "--suna-color-status-pending-border"
+    },
+    {
+      "mode": "dark",
+      "semanticPath": "status-pending-foreground",
+      "canonicalVariable": "--suna-semantic-color-dark-status-pending-foreground",
+      "aliasVariable": "--suna-color-status-pending-foreground"
+    },
+    {
+      "mode": "dark",
+      "semanticPath": "status-pending-on-solid",
+      "canonicalVariable": "--suna-semantic-color-dark-status-pending-on-solid",
+      "aliasVariable": "--suna-color-status-pending-on-solid"
+    },
+    {
+      "mode": "dark",
+      "semanticPath": "status-pending-solid",
+      "canonicalVariable": "--suna-semantic-color-dark-status-pending-solid",
+      "aliasVariable": "--suna-color-status-pending-solid"
+    },
+    {
+      "mode": "dark",
+      "semanticPath": "status-success-background",
+      "canonicalVariable": "--suna-semantic-color-dark-status-success-background",
+      "aliasVariable": "--suna-color-status-success-background"
+    },
+    {
+      "mode": "dark",
+      "semanticPath": "status-success-border",
+      "canonicalVariable": "--suna-semantic-color-dark-status-success-border",
+      "aliasVariable": "--suna-color-status-success-border"
+    },
+    {
+      "mode": "dark",
+      "semanticPath": "status-success-foreground",
+      "canonicalVariable": "--suna-semantic-color-dark-status-success-foreground",
+      "aliasVariable": "--suna-color-status-success-foreground"
+    },
+    {
+      "mode": "dark",
+      "semanticPath": "status-success-on-solid",
+      "canonicalVariable": "--suna-semantic-color-dark-status-success-on-solid",
+      "aliasVariable": "--suna-color-status-success-on-solid"
+    },
+    {
+      "mode": "dark",
+      "semanticPath": "status-success-solid",
+      "canonicalVariable": "--suna-semantic-color-dark-status-success-solid",
+      "aliasVariable": "--suna-color-status-success-solid"
+    },
+    {
+      "mode": "dark",
+      "semanticPath": "status-warning-background",
+      "canonicalVariable": "--suna-semantic-color-dark-status-warning-background",
+      "aliasVariable": "--suna-color-status-warning-background"
+    },
+    {
+      "mode": "dark",
+      "semanticPath": "status-warning-border",
+      "canonicalVariable": "--suna-semantic-color-dark-status-warning-border",
+      "aliasVariable": "--suna-color-status-warning-border"
+    },
+    {
+      "mode": "dark",
+      "semanticPath": "status-warning-foreground",
+      "canonicalVariable": "--suna-semantic-color-dark-status-warning-foreground",
+      "aliasVariable": "--suna-color-status-warning-foreground"
+    },
+    {
+      "mode": "dark",
+      "semanticPath": "status-warning-on-solid",
+      "canonicalVariable": "--suna-semantic-color-dark-status-warning-on-solid",
+      "aliasVariable": "--suna-color-status-warning-on-solid"
+    },
+    {
+      "mode": "dark",
+      "semanticPath": "status-warning-solid",
+      "canonicalVariable": "--suna-semantic-color-dark-status-warning-solid",
+      "aliasVariable": "--suna-color-status-warning-solid"
+    },
+    {
+      "mode": "dark",
+      "semanticPath": "surface-default",
+      "canonicalVariable": "--suna-semantic-color-dark-surface-default",
+      "aliasVariable": "--suna-color-surface-default"
+    },
+    {
+      "mode": "dark",
+      "semanticPath": "surface-disabled",
+      "canonicalVariable": "--suna-semantic-color-dark-surface-disabled",
+      "aliasVariable": "--suna-color-surface-disabled"
+    },
+    {
+      "mode": "dark",
+      "semanticPath": "surface-hover",
+      "canonicalVariable": "--suna-semantic-color-dark-surface-hover",
+      "aliasVariable": "--suna-color-surface-hover"
+    },
+    {
+      "mode": "dark",
+      "semanticPath": "surface-pressed",
+      "canonicalVariable": "--suna-semantic-color-dark-surface-pressed",
+      "aliasVariable": "--suna-color-surface-pressed"
+    },
+    {
+      "mode": "dark",
+      "semanticPath": "surface-selected",
+      "canonicalVariable": "--suna-semantic-color-dark-surface-selected",
+      "aliasVariable": "--suna-color-surface-selected"
+    }
+  ],
+  "sharedMappings": [
+    {
+      "mode": "shared",
+      "semanticPath": "brand.primary",
+      "canonicalVariable": "--suna-semantic-color-brand-primary",
+      "aliasVariable": "--suna-color-brand-primary"
+    },
+    {
+      "mode": "shared",
+      "semanticPath": "brand.hover",
+      "canonicalVariable": "--suna-semantic-color-brand-hover",
+      "aliasVariable": "--suna-color-brand-hover"
+    },
+    {
+      "mode": "shared",
+      "semanticPath": "brand.pressed",
+      "canonicalVariable": "--suna-semantic-color-brand-pressed",
+      "aliasVariable": "--suna-color-brand-pressed"
+    },
+    {
+      "mode": "shared",
+      "semanticPath": "brand.secondary",
+      "canonicalVariable": "--suna-semantic-color-brand-secondary",
+      "aliasVariable": "--suna-color-brand-secondary"
+    },
+    {
+      "mode": "shared",
+      "semanticPath": "brand.subtle",
+      "canonicalVariable": "--suna-semantic-color-brand-subtle",
+      "aliasVariable": "--suna-color-brand-subtle"
+    },
+    {
+      "mode": "shared",
+      "semanticPath": "brand.muted",
+      "canonicalVariable": "--suna-semantic-color-brand-muted",
+      "aliasVariable": "--suna-color-brand-muted"
+    },
+    {
+      "mode": "shared",
+      "semanticPath": "brand.border",
+      "canonicalVariable": "--suna-semantic-color-brand-border",
+      "aliasVariable": "--suna-color-brand-border"
+    },
+    {
+      "mode": "shared",
+      "semanticPath": "brand.foreground",
+      "canonicalVariable": "--suna-semantic-color-brand-foreground",
+      "aliasVariable": "--suna-color-brand-foreground"
+    }
+  ],
+  "typographyMappings": [
+    {
+      "semanticPath": "semantic.typography.body.lg",
+      "canonicalVariable": "--suna-semantic-typography-body-lg",
+      "aliasVariable": "--suna-theme-typography-body-lg",
+      "letterSpacingVariable": "--suna-theme-typography-body-lg-letter-spacing",
+      "letterSpacingValue": "0px"
+    },
+    {
+      "semanticPath": "semantic.typography.body.md",
+      "canonicalVariable": "--suna-semantic-typography-body-md",
+      "aliasVariable": "--suna-theme-typography-body-md",
+      "letterSpacingVariable": "--suna-theme-typography-body-md-letter-spacing",
+      "letterSpacingValue": "0px"
+    },
+    {
+      "semanticPath": "semantic.typography.body.sm",
+      "canonicalVariable": "--suna-semantic-typography-body-sm",
+      "aliasVariable": "--suna-theme-typography-body-sm",
+      "letterSpacingVariable": "--suna-theme-typography-body-sm-letter-spacing",
+      "letterSpacingValue": "0px"
+    },
+    {
+      "semanticPath": "semantic.typography.body.xs",
+      "canonicalVariable": "--suna-semantic-typography-body-xs",
+      "aliasVariable": "--suna-theme-typography-body-xs",
+      "letterSpacingVariable": "--suna-theme-typography-body-xs-letter-spacing",
+      "letterSpacingValue": "0px"
+    },
+    {
+      "semanticPath": "semantic.typography.caption.lg",
+      "canonicalVariable": "--suna-semantic-typography-caption-lg",
+      "aliasVariable": "--suna-theme-typography-caption-lg",
+      "letterSpacingVariable": "--suna-theme-typography-caption-lg-letter-spacing",
+      "letterSpacingValue": "0px"
+    },
+    {
+      "semanticPath": "semantic.typography.caption.md",
+      "canonicalVariable": "--suna-semantic-typography-caption-md",
+      "aliasVariable": "--suna-theme-typography-caption-md",
+      "letterSpacingVariable": "--suna-theme-typography-caption-md-letter-spacing",
+      "letterSpacingValue": "0px"
+    },
+    {
+      "semanticPath": "semantic.typography.caption.sm",
+      "canonicalVariable": "--suna-semantic-typography-caption-sm",
+      "aliasVariable": "--suna-theme-typography-caption-sm",
+      "letterSpacingVariable": "--suna-theme-typography-caption-sm-letter-spacing",
+      "letterSpacingValue": "0.1px"
+    },
+    {
+      "semanticPath": "semantic.typography.code.lg",
+      "canonicalVariable": "--suna-semantic-typography-code-lg",
+      "aliasVariable": "--suna-theme-typography-code-lg",
+      "letterSpacingVariable": "--suna-theme-typography-code-lg-letter-spacing",
+      "letterSpacingValue": "0px"
+    },
+    {
+      "semanticPath": "semantic.typography.code.md",
+      "canonicalVariable": "--suna-semantic-typography-code-md",
+      "aliasVariable": "--suna-theme-typography-code-md",
+      "letterSpacingVariable": "--suna-theme-typography-code-md-letter-spacing",
+      "letterSpacingValue": "0px"
+    },
+    {
+      "semanticPath": "semantic.typography.code.sm",
+      "canonicalVariable": "--suna-semantic-typography-code-sm",
+      "aliasVariable": "--suna-theme-typography-code-sm",
+      "letterSpacingVariable": "--suna-theme-typography-code-sm-letter-spacing",
+      "letterSpacingValue": "0px"
+    },
+    {
+      "semanticPath": "semantic.typography.code.xs",
+      "canonicalVariable": "--suna-semantic-typography-code-xs",
+      "aliasVariable": "--suna-theme-typography-code-xs",
+      "letterSpacingVariable": "--suna-theme-typography-code-xs-letter-spacing",
+      "letterSpacingValue": "0px"
+    },
+    {
+      "semanticPath": "semantic.typography.display.lg",
+      "canonicalVariable": "--suna-semantic-typography-display-lg",
+      "aliasVariable": "--suna-theme-typography-display-lg",
+      "letterSpacingVariable": "--suna-theme-typography-display-lg-letter-spacing",
+      "letterSpacingValue": "-1.44px"
+    },
+    {
+      "semanticPath": "semantic.typography.display.md",
+      "canonicalVariable": "--suna-semantic-typography-display-md",
+      "aliasVariable": "--suna-theme-typography-display-md",
+      "letterSpacingVariable": "--suna-theme-typography-display-md-letter-spacing",
+      "letterSpacingValue": "-0.8px"
+    },
+    {
+      "semanticPath": "semantic.typography.display.sm",
+      "canonicalVariable": "--suna-semantic-typography-display-sm",
+      "aliasVariable": "--suna-theme-typography-display-sm",
+      "letterSpacingVariable": "--suna-theme-typography-display-sm-letter-spacing",
+      "letterSpacingValue": "-0.64px"
+    },
+    {
+      "semanticPath": "semantic.typography.display.xl",
+      "canonicalVariable": "--suna-semantic-typography-display-xl",
+      "aliasVariable": "--suna-theme-typography-display-xl",
+      "letterSpacingVariable": "--suna-theme-typography-display-xl-letter-spacing",
+      "letterSpacingValue": "-2.56px"
+    },
+    {
+      "semanticPath": "semantic.typography.heading.h1",
+      "canonicalVariable": "--suna-semantic-typography-heading-h1",
+      "aliasVariable": "--suna-theme-typography-heading-h1",
+      "letterSpacingVariable": "--suna-theme-typography-heading-h1-letter-spacing",
+      "letterSpacingValue": "-0.64px"
+    },
+    {
+      "semanticPath": "semantic.typography.heading.h2",
+      "canonicalVariable": "--suna-semantic-typography-heading-h2",
+      "aliasVariable": "--suna-theme-typography-heading-h2",
+      "letterSpacingVariable": "--suna-theme-typography-heading-h2-letter-spacing",
+      "letterSpacingValue": "-0.56px"
+    },
+    {
+      "semanticPath": "semantic.typography.heading.h3",
+      "canonicalVariable": "--suna-semantic-typography-heading-h3",
+      "aliasVariable": "--suna-theme-typography-heading-h3",
+      "letterSpacingVariable": "--suna-theme-typography-heading-h3-letter-spacing",
+      "letterSpacingValue": "-0.24px"
+    },
+    {
+      "semanticPath": "semantic.typography.heading.h4",
+      "canonicalVariable": "--suna-semantic-typography-heading-h4",
+      "aliasVariable": "--suna-theme-typography-heading-h4",
+      "letterSpacingVariable": "--suna-theme-typography-heading-h4-letter-spacing",
+      "letterSpacingValue": "-0.2px"
+    },
+    {
+      "semanticPath": "semantic.typography.heading.h5",
+      "canonicalVariable": "--suna-semantic-typography-heading-h5",
+      "aliasVariable": "--suna-theme-typography-heading-h5",
+      "letterSpacingVariable": "--suna-theme-typography-heading-h5-letter-spacing",
+      "letterSpacingValue": "0px"
+    },
+    {
+      "semanticPath": "semantic.typography.heading.h6",
+      "canonicalVariable": "--suna-semantic-typography-heading-h6",
+      "aliasVariable": "--suna-theme-typography-heading-h6",
+      "letterSpacingVariable": "--suna-theme-typography-heading-h6-letter-spacing",
+      "letterSpacingValue": "0px"
+    },
+    {
+      "semanticPath": "semantic.typography.label.lg",
+      "canonicalVariable": "--suna-semantic-typography-label-lg",
+      "aliasVariable": "--suna-theme-typography-label-lg",
+      "letterSpacingVariable": "--suna-theme-typography-label-lg-letter-spacing",
+      "letterSpacingValue": "0px"
+    },
+    {
+      "semanticPath": "semantic.typography.label.md",
+      "canonicalVariable": "--suna-semantic-typography-label-md",
+      "aliasVariable": "--suna-theme-typography-label-md",
+      "letterSpacingVariable": "--suna-theme-typography-label-md-letter-spacing",
+      "letterSpacingValue": "0px"
+    },
+    {
+      "semanticPath": "semantic.typography.label.sm",
+      "canonicalVariable": "--suna-semantic-typography-label-sm",
+      "aliasVariable": "--suna-theme-typography-label-sm",
+      "letterSpacingVariable": "--suna-theme-typography-label-sm-letter-spacing",
+      "letterSpacingValue": "0px"
+    },
+    {
+      "semanticPath": "semantic.typography.label.xs",
+      "canonicalVariable": "--suna-semantic-typography-label-xs",
+      "aliasVariable": "--suna-theme-typography-label-xs",
+      "letterSpacingVariable": "--suna-theme-typography-label-xs-letter-spacing",
+      "letterSpacingValue": "0.1px"
+    }
+  ],
+  "radiusMappings": [
+    {
+      "canonicalVariable": "--suna-primitive-radius-radius-2xl-px",
+      "aliasVariable": "--suna-theme-radius-radius-2xl-px"
+    },
+    {
+      "canonicalVariable": "--suna-primitive-radius-radius-2xs-px",
+      "aliasVariable": "--suna-theme-radius-radius-2xs-px"
+    },
+    {
+      "canonicalVariable": "--suna-primitive-radius-radius-3xl-px",
+      "aliasVariable": "--suna-theme-radius-radius-3xl-px"
+    },
+    {
+      "canonicalVariable": "--suna-primitive-radius-radius-4xl-px",
+      "aliasVariable": "--suna-theme-radius-radius-4xl-px"
+    },
+    {
+      "canonicalVariable": "--suna-primitive-radius-radius-5xl-px",
+      "aliasVariable": "--suna-theme-radius-radius-5xl-px"
+    },
+    {
+      "canonicalVariable": "--suna-primitive-radius-radius-6xl-px",
+      "aliasVariable": "--suna-theme-radius-radius-6xl-px"
+    },
+    {
+      "canonicalVariable": "--suna-primitive-radius-radius-full-px",
+      "aliasVariable": "--suna-theme-radius-radius-full-px"
+    },
+    {
+      "canonicalVariable": "--suna-primitive-radius-radius-lg-px",
+      "aliasVariable": "--suna-theme-radius-radius-lg-px"
+    },
+    {
+      "canonicalVariable": "--suna-primitive-radius-radius-md-px",
+      "aliasVariable": "--suna-theme-radius-radius-md-px"
+    },
+    {
+      "canonicalVariable": "--suna-primitive-radius-radius-none-px",
+      "aliasVariable": "--suna-theme-radius-radius-none-px"
+    },
+    {
+      "canonicalVariable": "--suna-primitive-radius-radius-sm-px",
+      "aliasVariable": "--suna-theme-radius-radius-sm-px"
+    },
+    {
+      "canonicalVariable": "--suna-primitive-radius-radius-xl-px",
+      "aliasVariable": "--suna-theme-radius-radius-xl-px"
+    },
+    {
+      "canonicalVariable": "--suna-primitive-radius-radius-xs-px",
+      "aliasVariable": "--suna-theme-radius-radius-xs-px"
+    }
+  ]
+}

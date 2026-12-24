@@ -1,0 +1,5 @@
+@layer suna.components {
+  :where([data-suna-component="emphasis"]) {
+    font-style: italic;
+  }
+}

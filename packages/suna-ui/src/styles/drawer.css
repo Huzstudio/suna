@@ -1,0 +1,152 @@
+@layer suna.components {
+  :where(dialog[data-suna-component="drawer"]) {
+    --_padding: var(--suna-component-sizing-modal-padding-mobile);
+    --_close: calc(var(--suna-component-sizing-modal-close-button-mobile) * 1px);
+    --_gutter: var(--suna-component-sizing-modal-padding-mobile);
+    --_horizontal-safe: max(env(safe-area-inset-left), env(safe-area-inset-right));
+    --_vertical-safe: max(env(safe-area-inset-top), env(safe-area-inset-bottom));
+    box-sizing: border-box;
+    max-inline-size: calc(100vw - 2 * (var(--_gutter) + var(--_horizontal-safe)));
+    max-block-size: min(
+      var(--suna-component-sizing-modal-max-height-mobile),
+      calc(100dvh - 2 * (var(--_gutter) + var(--_vertical-safe)))
+    );
+    margin: auto;
+    padding: var(--_padding);
+    gap: var(--suna-semantic-spacing-space-md-px);
+    border: var(--suna-primitive-border-di-er-bile-enler-drawer-width-px) solid
+      light-dark(
+        var(--suna-semantic-color-light-border-default),
+        var(--suna-semantic-color-dark-border-default)
+      );
+    border-radius: var(--suna-component-sizing-modal-radius-mobile);
+    color: light-dark(
+      var(--suna-semantic-color-light-foreground-primary),
+      var(--suna-semantic-color-dark-foreground-primary)
+    );
+    background: light-dark(
+      var(--suna-semantic-color-light-surface-default),
+      var(--suna-semantic-color-dark-surface-default)
+    );
+    font: var(--suna-semantic-typography-body-md);
+    overflow: auto;
+    overscroll-behavior: contain;
+    overflow-wrap: anywhere;
+  }
+  :where(dialog[data-suna-component="drawer"])[open] {
+    display: flex;
+    flex-direction: column;
+  }
+  :where(dialog[data-suna-component="drawer"])::backdrop {
+    background-color: light-dark(
+      color-mix(
+        in srgb,
+        var(--suna-primitive-color-black)
+          calc(100% * var(--suna-primitive-opacity-opacity-backdrop-drawer-light)),
+        transparent
+      ),
+      color-mix(
+        in srgb,
+        var(--suna-primitive-color-black)
+          calc(100% * var(--suna-primitive-opacity-opacity-backdrop-drawer-dark)),
+        transparent
+      )
+    );
+  }
+  :where(dialog[data-suna-component="drawer"]) > [data-slot="header"],
+  :where(dialog[data-suna-component="drawer"]) > [data-slot="footer"] {
+    display: flex;
+    gap: var(--suna-semantic-spacing-space-sm-px);
+    align-items: center;
+    flex: none;
+  }
+  :where(dialog[data-suna-component="drawer"]) > [data-slot="header"] {
+    justify-content: space-between;
+  }
+  :where(dialog[data-suna-component="drawer"]) > [data-slot="header"] > h2 {
+    margin: 0;
+    font: var(--suna-semantic-typography-heading-h4);
+    min-inline-size: 0;
+  }
+  :where(dialog[data-suna-component="drawer"]) > [data-slot="body"] {
+    overflow: auto;
+    overscroll-behavior: contain;
+    min-block-size: 0;
+  }
+  :where(dialog[data-suna-component="drawer"]) > [data-slot="body"] > [data-slot="description"] {
+    color: light-dark(
+      var(--suna-semantic-color-light-foreground-secondary),
+      var(--suna-semantic-color-dark-foreground-secondary)
+    );
+  }
+  :where(dialog[data-suna-component="drawer"]) > [data-slot="footer"] {
+    justify-content: flex-end;
+    flex-wrap: wrap;
+  }
+  @media (min-width: 48rem) {
+    :where(dialog[data-suna-component="drawer"]) {
+      --_padding: var(--suna-component-sizing-modal-padding-tablet);
+      --_close: calc(var(--suna-component-sizing-modal-close-button-tablet) * 1px);
+      border-radius: var(--suna-component-sizing-modal-radius-tablet);
+      max-block-size: min(
+        var(--suna-component-sizing-modal-max-height-tablet),
+        calc(100dvh - 2 * (var(--_gutter) + var(--_vertical-safe)))
+      );
+    }
+  }
+
+  :where(dialog[data-suna-component="drawer"]) > [data-slot="header"] > [data-slot="close"] {
+    flex: none;
+    inline-size: var(--_close);
+    block-size: var(--_close);
+    border: none;
+    color: inherit;
+    background: transparent;
+    font: var(--suna-semantic-typography-heading-h4);
+    cursor: pointer;
+  }
+
+  :where(dialog[data-suna-component="drawer"]) {
+    inset: 0;
+    block-size: var(--suna-component-sizing-drawer-height-value);
+    max-block-size: calc(100dvh - 2 * var(--_vertical-safe));
+    max-inline-size: calc(100vw - var(--_gutter) - 2 * var(--_horizontal-safe));
+  }
+  :where(dialog[data-suna-component="drawer"])[data-side="start"] {
+    margin-inline-start: var(--_horizontal-safe);
+    border-start-start-radius: 0;
+    border-end-start-radius: 0;
+  }
+  :where(dialog[data-suna-component="drawer"])[data-side="end"] {
+    margin-inline-end: var(--_horizontal-safe);
+    border-start-end-radius: 0;
+    border-end-end-radius: 0;
+  }
+  :where(dialog[data-suna-component="drawer"]) > [data-slot="body"] {
+    flex: auto;
+  }
+  :where(dialog[data-suna-component="drawer"]) > [data-slot="header"] {
+    min-block-size: var(--suna-component-sizing-drawer-header-height-value);
+  }
+  :where(dialog[data-suna-component="drawer"]) > [data-slot="footer"] {
+    min-block-size: var(--suna-component-sizing-drawer-footer-min-height-value);
+  }
+  :where(dialog[data-suna-component="drawer"])[data-size="xs"] {
+    inline-size: var(--suna-component-sizing-drawer-width-xs-value);
+  }
+  :where(dialog[data-suna-component="drawer"])[data-size="sm"] {
+    inline-size: var(--suna-component-sizing-drawer-width-sm-value);
+  }
+  :where(dialog[data-suna-component="drawer"])[data-size="md"] {
+    inline-size: var(--suna-component-sizing-drawer-width-md-value);
+  }
+  :where(dialog[data-suna-component="drawer"])[data-size="lg"] {
+    inline-size: var(--suna-component-sizing-drawer-width-lg-value);
+  }
+  :where(dialog[data-suna-component="drawer"])[data-size="xl"] {
+    inline-size: var(--suna-component-sizing-drawer-width-xl-value);
+  }
+  :where(dialog[data-suna-component="drawer"])[data-size="2xl"] {
+    inline-size: var(--suna-component-sizing-drawer-width-2xl-value);
+  }
+}

@@ -1,0 +1,5 @@
+@layer suna.components {
+  :where([data-suna-component="strong"]) {
+    font-weight: var(--suna-primitive-typography-font-weight-semibold-weight);
+  }
+}

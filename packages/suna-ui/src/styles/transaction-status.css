@@ -1,0 +1,6 @@
+@layer suna.components {
+  :where([data-suna-component="transaction-status"]) {
+    display: inline-flex;
+    max-inline-size: 100%;
+  }
+}

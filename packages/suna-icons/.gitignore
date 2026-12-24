@@ -1,0 +1,4 @@
+/src/generated/
+/dist/
+/.optimized/
+/scripts/__pycache__/

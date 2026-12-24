@@ -1,0 +1,14 @@
+@layer suna.components {
+  :where([data-suna-component="box"]) {
+    --suna-box-padding: initial;
+
+    padding: var(--suna-box-padding, revert-layer);
+  }
+
+  :where([data-suna-component="box"][data-surface="default"]) {
+    background-color: light-dark(
+      var(--suna-semantic-color-light-surface-default),
+      var(--suna-semantic-color-dark-surface-default)
+    );
+  }
+}

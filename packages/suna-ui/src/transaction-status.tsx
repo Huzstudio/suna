@@ -1,0 +1,48 @@
+import type { BadgeProps } from "./badge.js";
+import { Badge } from "./badge.js";
+
+const transactionStates: Readonly<
+  Record<string, { label: string; intent: NonNullable<BadgeProps["intent"]> } | undefined>
+> = {
+  Pending: { label: "Pending", intent: "warning" },
+  Submitted: { label: "Submitted", intent: "info" },
+  Unknown: { label: "Outcome unknown", intent: "warning" },
+  Succeeded: { label: "Succeeded", intent: "success" },
+  Failed: { label: "Failed", intent: "error" },
+} as const;
+
+function statusLabel(status: string): string {
+  const label = status
+    .replace(/([a-z0-9])([A-Z])/g, "$1 $2")
+    .replace(/[\s_-]+/g, " ")
+    .trim();
+  return label.replace(/[\u0000-\u001f\u007f]/g, " ").trim() || "Unknown status";
+}
+
+export interface TransactionStatusProps extends Omit<BadgeProps, "children" | "intent"> {
+  /** Exact operation status from the Payhuz Payments contract. */
+  status: string;
+  /** Optional application-localized visible label. */
+  label?: string;
+}
+
+export function TransactionStatus({
+  status,
+  label,
+  marker = "dot",
+  ...badgeProps
+}: TransactionStatusProps) {
+  const entry = transactionStates[status];
+  const known = entry !== undefined;
+
+  return (
+    <span
+      data-suna-component="transaction-status"
+      data-status={known ? status.toLowerCase() : "unknown"}
+    >
+      <Badge {...badgeProps} intent={known ? entry.intent : "neutral"} marker={marker}>
+        {label ?? (known ? entry.label : statusLabel(status))}
+      </Badge>
+    </span>
+  );
+}

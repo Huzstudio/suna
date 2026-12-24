@@ -1,0 +1,124 @@
+@layer suna.components {
+  :where(dialog[data-suna-component="alert-dialog"]) {
+    --_padding: var(--suna-component-sizing-modal-padding-mobile);
+    --_close: calc(var(--suna-component-sizing-modal-close-button-mobile) * 1px);
+    --_gutter: var(--suna-component-sizing-modal-padding-mobile);
+    --_horizontal-safe: max(env(safe-area-inset-left), env(safe-area-inset-right));
+    --_vertical-safe: max(env(safe-area-inset-top), env(safe-area-inset-bottom));
+    box-sizing: border-box;
+    max-inline-size: calc(100vw - 2 * (var(--_gutter) + var(--_horizontal-safe)));
+    max-block-size: min(
+      var(--suna-component-sizing-modal-max-height-mobile),
+      calc(100dvh - 2 * (var(--_gutter) + var(--_vertical-safe)))
+    );
+    margin: auto;
+    padding: var(--_padding);
+    gap: var(--suna-semantic-spacing-space-md-px);
+    border: var(--suna-primitive-border-di-er-bile-enler-dialog-width-px) solid
+      light-dark(
+        var(--suna-semantic-color-light-border-default),
+        var(--suna-semantic-color-dark-border-default)
+      );
+    border-radius: var(--suna-component-sizing-modal-radius-mobile);
+    color: light-dark(
+      var(--suna-semantic-color-light-foreground-primary),
+      var(--suna-semantic-color-dark-foreground-primary)
+    );
+    background: light-dark(
+      var(--suna-semantic-color-light-surface-default),
+      var(--suna-semantic-color-dark-surface-default)
+    );
+    font: var(--suna-semantic-typography-body-md);
+    overflow: auto;
+    overscroll-behavior: contain;
+    overflow-wrap: anywhere;
+  }
+  :where(dialog[data-suna-component="alert-dialog"])[open] {
+    display: flex;
+    flex-direction: column;
+  }
+  :where(dialog[data-suna-component="alert-dialog"])::backdrop {
+    background-color: light-dark(
+      color-mix(
+        in srgb,
+        var(--suna-primitive-color-black)
+          calc(100% * var(--suna-primitive-opacity-opacity-backdrop-dialog-light)),
+        transparent
+      ),
+      color-mix(
+        in srgb,
+        var(--suna-primitive-color-black)
+          calc(100% * var(--suna-primitive-opacity-opacity-backdrop-dialog-dark)),
+        transparent
+      )
+    );
+  }
+  :where(dialog[data-suna-component="alert-dialog"]) > [data-slot="header"],
+  :where(dialog[data-suna-component="alert-dialog"]) > [data-slot="footer"] {
+    display: flex;
+    gap: var(--suna-semantic-spacing-space-sm-px);
+    align-items: center;
+    flex: none;
+  }
+  :where(dialog[data-suna-component="alert-dialog"]) > [data-slot="header"] {
+    justify-content: space-between;
+  }
+  :where(dialog[data-suna-component="alert-dialog"]) > [data-slot="header"] > h2 {
+    margin: 0;
+    font: var(--suna-semantic-typography-heading-h4);
+    min-inline-size: 0;
+  }
+  :where(dialog[data-suna-component="alert-dialog"]) > [data-slot="body"] {
+    overflow: auto;
+    overscroll-behavior: contain;
+    min-block-size: 0;
+  }
+  :where(dialog[data-suna-component="alert-dialog"])
+    > [data-slot="body"]
+    > [data-slot="description"] {
+    color: light-dark(
+      var(--suna-semantic-color-light-foreground-secondary),
+      var(--suna-semantic-color-dark-foreground-secondary)
+    );
+  }
+  :where(dialog[data-suna-component="alert-dialog"]) > [data-slot="footer"] {
+    justify-content: flex-end;
+    flex-wrap: wrap;
+  }
+  @media (min-width: 48rem) {
+    :where(dialog[data-suna-component="alert-dialog"]) {
+      --_padding: var(--suna-component-sizing-modal-padding-tablet);
+      --_close: calc(var(--suna-component-sizing-modal-close-button-tablet) * 1px);
+      border-radius: var(--suna-component-sizing-modal-radius-tablet);
+      max-block-size: min(
+        var(--suna-component-sizing-modal-max-height-tablet),
+        calc(100dvh - 2 * (var(--_gutter) + var(--_vertical-safe)))
+      );
+    }
+  }
+  :where(dialog[data-suna-component="alert-dialog"]) {
+    inline-size: var(--suna-component-sizing-modal-width-md-mobile);
+  }
+  @media (min-width: 48rem) {
+    :where(dialog[data-suna-component="alert-dialog"])[data-size="sm"] {
+      inline-size: var(--suna-component-sizing-modal-width-sm-tablet);
+    }
+    :where(dialog[data-suna-component="alert-dialog"])[data-size="md"] {
+      inline-size: var(--suna-component-sizing-modal-width-md-tablet);
+    }
+  }
+  @media (min-width: 64rem) {
+    :where(dialog[data-suna-component="alert-dialog"])[data-size="sm"] {
+      inline-size: var(--suna-component-sizing-modal-width-sm-desktop);
+    }
+    :where(dialog[data-suna-component="alert-dialog"])[data-size="md"] {
+      inline-size: var(--suna-component-sizing-modal-width-md-desktop);
+    }
+  }
+  :where(dialog[data-suna-component="alert-dialog"]) > [data-slot="footer"] > button {
+    flex: 1 1 auto;
+    max-inline-size: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}

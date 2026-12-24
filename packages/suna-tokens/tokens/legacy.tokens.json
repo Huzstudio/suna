@@ -1,0 +1,151 @@
+{
+  "$schema": "https://www.designtokens.org/schemas/2025.10/format.json",
+  "$description": "Deprecated compatibility tokens preserved for existing Suna workspace consumers. These values are not normative tokens in the current Suna specification.",
+  "legacy": {
+    "color-white": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [1, 1, 1],
+        "hex": "#ffffff"
+      },
+      "$deprecated": "Use a canonical semantic color token in new code.",
+      "$extensions": {
+        "payhuz": {
+          "source": "pre-existing @payhuz/suna-tokens public API"
+        }
+      }
+    },
+    "color-gray-100": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.9333333333, 0.9333333333, 0.9333333333],
+        "hex": "#eeeeee"
+      },
+      "$deprecated": "No equivalent exists in the current normative token specification.",
+      "$extensions": {
+        "payhuz": {
+          "source": "pre-existing @payhuz/suna-tokens public API"
+        }
+      }
+    },
+    "color-gray-800": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.1490196078, 0.1490196078, 0.1490196078],
+        "hex": "#262626"
+      },
+      "$deprecated": "Use a canonical semantic color token in new code.",
+      "$extensions": {
+        "payhuz": {
+          "source": "pre-existing @payhuz/suna-tokens public API"
+        }
+      }
+    },
+    "color-gray-950": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.0784313725, 0.0784313725, 0.0784313725],
+        "hex": "#141414"
+      },
+      "$deprecated": "No equivalent exists in the current normative token specification.",
+      "$extensions": {
+        "payhuz": {
+          "source": "pre-existing @payhuz/suna-tokens public API"
+        }
+      }
+    },
+    "font-sans": {
+      "$type": "fontFamily",
+      "$value": ["system-ui", "sans-serif"],
+      "$deprecated": "Use the canonical Google Sans Flex family token when adopting the new typography system.",
+      "$extensions": {
+        "payhuz": {
+          "source": "pre-existing @payhuz/suna-tokens public API"
+        }
+      }
+    },
+    "space-2": {
+      "$type": "dimension",
+      "$value": {
+        "value": 0.5,
+        "unit": "rem"
+      },
+      "$deprecated": "Use a canonical spacing token in new code.",
+      "$extensions": {
+        "payhuz": {
+          "source": "pre-existing @payhuz/suna-tokens public API"
+        }
+      }
+    },
+    "space-4": {
+      "$type": "dimension",
+      "$value": {
+        "value": 1,
+        "unit": "rem"
+      },
+      "$deprecated": "Use a canonical spacing token in new code.",
+      "$extensions": {
+        "payhuz": {
+          "source": "pre-existing @payhuz/suna-tokens public API"
+        }
+      }
+    },
+    "radius-small": {
+      "$type": "dimension",
+      "$value": {
+        "value": 0.25,
+        "unit": "rem"
+      },
+      "$deprecated": "Use a canonical radius token in new code.",
+      "$extensions": {
+        "payhuz": {
+          "source": "pre-existing @payhuz/suna-tokens public API"
+        }
+      }
+    },
+    "motion-fast": {
+      "$type": "duration",
+      "$value": {
+        "value": 120,
+        "unit": "ms"
+      },
+      "$deprecated": "Use a canonical motion duration token in new code.",
+      "$extensions": {
+        "payhuz": {
+          "source": "pre-existing @payhuz/suna-tokens public API"
+        }
+      }
+    },
+    "breakpoint-medium": {
+      "$type": "dimension",
+      "$value": {
+        "value": 48,
+        "unit": "rem"
+      },
+      "$deprecated": "Use a canonical breakpoint token in new code.",
+      "$extensions": {
+        "payhuz": {
+          "source": "pre-existing @payhuz/suna-tokens public API"
+        }
+      }
+    }
+  },
+  "$extensions": {
+    "payhuz": {
+      "compatibilityRecords": {
+        "legacy.elevation-low": {
+          "kind": "string",
+          "value": "0 1px 2px #0003",
+          "deprecated": "No equivalent exists in the current normative token specification.",
+          "provenance": {
+            "source": "pre-existing @payhuz/suna-tokens public API"
+          }
+        }
+      }
+    }
+  }
+}

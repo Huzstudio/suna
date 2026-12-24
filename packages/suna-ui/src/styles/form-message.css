@@ -1,0 +1,32 @@
+@layer suna.components {
+  :where([data-suna-component="form-message"]) {
+    display: flex;
+    align-items: baseline;
+    gap: var(--suna-semantic-spacing-space-2xs-px);
+    font: var(--suna-semantic-typography-body-sm);
+    letter-spacing: var(--suna-theme-typography-body-sm-letter-spacing);
+    color: light-dark(
+      var(--suna-semantic-color-light-foreground-secondary),
+      var(--suna-semantic-color-dark-foreground-secondary)
+    );
+    overflow-wrap: anywhere;
+  }
+
+  :where([data-suna-component="form-message"][data-intent="error"]) {
+    color: light-dark(
+      var(--suna-semantic-color-light-status-error-foreground),
+      var(--suna-semantic-color-dark-status-error-foreground)
+    );
+  }
+
+  :where([data-suna-component="form-message"][data-intent="success"]) {
+    color: light-dark(
+      var(--suna-semantic-color-light-status-success-foreground),
+      var(--suna-semantic-color-dark-status-success-foreground)
+    );
+  }
+
+  :where([data-suna-component="form-message"] > [data-slot="icon"]) {
+    flex-shrink: 0;
+  }
+}

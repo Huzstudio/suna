@@ -1,0 +1,22 @@
+@layer suna.components {
+  :where([data-suna-component="button"][data-suna-toggle][aria-pressed="true"]:not(:disabled)) {
+    background-color: light-dark(
+      var(--suna-semantic-color-light-surface-selected),
+      var(--suna-semantic-color-dark-surface-selected)
+    );
+    color: light-dark(
+      var(--suna-semantic-color-light-foreground-primary),
+      var(--suna-semantic-color-dark-foreground-primary)
+    );
+    box-shadow: inset 0 0 0 var(--suna-component-border-button-secondary-border-width-px)
+      light-dark(
+        var(--suna-semantic-color-light-foreground-link),
+        var(--suna-semantic-color-dark-foreground-link)
+      );
+  }
+
+  :where([data-suna-component="button"][data-suna-toggle][aria-pressed="true"]:not(:disabled))
+    > :where([data-slot="label"]) {
+    text-decoration: underline;
+  }
+}

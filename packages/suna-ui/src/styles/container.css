@@ -1,0 +1,63 @@
+@layer suna.components {
+  :where([data-suna-component="container"]) {
+    box-sizing: border-box;
+    inline-size: 100%;
+    margin-inline: auto;
+  }
+
+  :where([data-suna-component="container"][data-max-width="2xs"]) {
+    max-inline-size: var(--suna-primitive-responsive-container-2xs-max-width-kullan-m);
+  }
+
+  :where([data-suna-component="container"][data-max-width="xs"]) {
+    max-inline-size: var(--suna-primitive-responsive-container-xs-max-width-kullan-m);
+  }
+
+  :where([data-suna-component="container"][data-max-width="sm"]) {
+    max-inline-size: var(--suna-primitive-responsive-container-sm-max-width-kullan-m);
+  }
+
+  :where([data-suna-component="container"][data-max-width="md"]) {
+    max-inline-size: var(--suna-primitive-responsive-container-md-max-width-kullan-m);
+  }
+
+  :where([data-suna-component="container"][data-max-width="lg"]) {
+    max-inline-size: var(--suna-primitive-responsive-container-lg-max-width-kullan-m);
+  }
+
+  :where([data-suna-component="container"][data-max-width="xl"]) {
+    max-inline-size: var(--suna-primitive-responsive-container-xl-max-width-kullan-m);
+  }
+
+  :where([data-suna-component="container"][data-max-width="2xl"]) {
+    max-inline-size: var(--suna-primitive-responsive-container-2xl-max-width-kullan-m);
+  }
+
+  :where([data-suna-component="container"][data-max-width="3xl"]) {
+    max-inline-size: var(--suna-primitive-responsive-container-3xl-max-width-kullan-m);
+  }
+
+  :where([data-suna-component="container"][data-max-width="4xl"]) {
+    max-inline-size: var(--suna-primitive-responsive-container-4xl-max-width-kullan-m);
+  }
+
+  :where([data-suna-component="container"][data-max-width="5xl"]) {
+    max-inline-size: var(--suna-primitive-responsive-container-5xl-max-width-kullan-m);
+  }
+
+  :where([data-suna-component="container"][data-max-width="full"]) {
+    max-inline-size: var(--suna-primitive-responsive-container-full-max-width-kullan-m);
+  }
+
+  :where([data-suna-component="container"][data-gutter="mobile"]) {
+    padding-inline: var(--suna-primitive-responsive-grid-gutter-mobile);
+  }
+
+  :where([data-suna-component="container"][data-gutter="tablet"]) {
+    padding-inline: var(--suna-primitive-responsive-grid-gutter-tablet);
+  }
+
+  :where([data-suna-component="container"][data-gutter="desktop"]) {
+    padding-inline: var(--suna-primitive-responsive-grid-gutter-desktop);
+  }
+}

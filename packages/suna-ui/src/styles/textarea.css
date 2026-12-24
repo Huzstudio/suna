@@ -1,0 +1,121 @@
+@layer suna.components {
+  :where([data-suna-component="textarea"]) {
+    --_textarea-height: var(--suna-primitive-sizing-textarea-min-height-md-value);
+    --_textarea-placeholder: var(--suna-color-foreground-placeholder);
+
+    box-sizing: border-box;
+    display: block;
+    inline-size: var(--suna-primitive-sizing-textarea-width-value);
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    min-block-size: var(--_textarea-height);
+    overflow: auto;
+    padding-block: var(--suna-primitive-sizing-textarea-padding-y-value);
+    padding-inline: var(--suna-primitive-sizing-textarea-padding-x-value);
+    border: var(--suna-primitive-border-di-er-bile-enler-textarea-width-px) solid
+      var(--suna-color-border-interactive);
+    border-radius: var(--suna-component-radius-radius-component-textarea-px);
+    background-color: var(--suna-color-surface-default);
+    color: var(--suna-color-foreground-primary);
+    font: var(--suna-theme-typography-body-md);
+    letter-spacing: var(--suna-theme-typography-body-md-letter-spacing);
+    resize: vertical;
+    resize: block;
+    transition:
+      background-color var(--suna-semantic-motion-hover),
+      border-color var(--suna-semantic-motion-hover);
+  }
+
+  :where([data-suna-component="textarea"][data-size="sm"]) {
+    --_textarea-height: var(--suna-primitive-sizing-textarea-min-height-sm-value);
+  }
+
+  :where([data-suna-component="textarea"][data-size="lg"]) {
+    --_textarea-height: var(--suna-primitive-sizing-textarea-min-height-lg-value);
+  }
+
+  :where([data-suna-component="textarea"][data-size="xl"]) {
+    --_textarea-height: var(--suna-primitive-sizing-textarea-min-height-xl-value);
+  }
+
+  :where(
+    [data-suna-component="textarea"][data-resize="none"],
+    [data-suna-component="textarea"]:disabled
+  ) {
+    resize: none;
+  }
+
+  :where([data-suna-component="textarea"])::placeholder {
+    color: var(--_textarea-placeholder);
+    opacity: 1;
+  }
+
+  :where([data-suna-component="textarea"][readonly]) {
+    --_textarea-placeholder: var(--suna-color-foreground-secondary);
+    background-color: var(--suna-color-background-subtle);
+  }
+
+  @media (hover: hover) {
+    :where([data-suna-component="textarea"]:not(:disabled, [readonly]):hover) {
+      --_textarea-placeholder: var(--suna-color-foreground-secondary);
+      background-color: var(--suna-color-surface-hover);
+    }
+  }
+
+  :where([data-suna-component="textarea"]:focus-visible) {
+    border-color: var(--suna-color-border-focus);
+    outline: var(--suna-primitive-shadow-shadow-focus-width-de-er) solid
+      var(--suna-color-border-focus);
+    outline-offset: var(--suna-primitive-shadow-shadow-focus-offset-de-er);
+  }
+
+  :where([data-suna-component="textarea"]):where(
+    :user-invalid,
+    [aria-invalid="true"],
+    [aria-invalid="grammar"],
+    [aria-invalid="spelling"]
+  ) {
+    border-color: var(--suna-color-status-error-foreground);
+    transition: none;
+  }
+
+  :where([data-suna-component="textarea"]:disabled) {
+    --_textarea-placeholder: currentColor;
+    border-color: var(--suna-color-border-disabled);
+    background-color: var(--suna-color-surface-disabled);
+    color: var(--suna-color-foreground-secondary);
+    opacity: 1;
+    transition: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :where([data-suna-component="textarea"]) {
+      transition: none;
+    }
+  }
+
+  @media (forced-colors: active) {
+    :where([data-suna-component="textarea"]) {
+      border-color: FieldText;
+    }
+
+    :where([data-suna-component="textarea"]):where(
+      :user-invalid,
+      [aria-invalid="true"],
+      [aria-invalid="grammar"],
+      [aria-invalid="spelling"]
+    ) {
+      border-style: dashed;
+    }
+
+    :where([data-suna-component="textarea"]:focus-visible) {
+      outline-color: Highlight;
+    }
+
+    :where([data-suna-component="textarea"]:disabled) {
+      border-color: GrayText;
+      border-style: solid;
+      color: GrayText;
+    }
+  }
+}

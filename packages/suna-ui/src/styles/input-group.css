@@ -1,0 +1,151 @@
+@layer suna.components {
+  :where([data-suna-component="input-group"]) {
+    --suna-input-group-height: var(--suna-component-sizing-input-height-md);
+    --suna-input-group-padding: var(--suna-component-sizing-input-padding-x-md);
+    --suna-input-group-gap: var(--suna-component-sizing-input-icon-gap-md);
+    --suna-input-group-radius: var(--suna-component-radius-radius-component-input-md-px);
+    --suna-input-group-font-size: var(--suna-component-sizing-input-font-size-md);
+
+    display: flex;
+    align-items: center;
+    gap: var(--suna-input-group-gap);
+    box-sizing: border-box;
+    min-inline-size: 0;
+    min-block-size: var(--suna-input-group-height);
+    padding-inline: var(--suna-input-group-padding);
+    border: var(--suna-component-border-input-border-default-width-px) solid
+      light-dark(
+        var(--suna-semantic-color-light-border-interactive),
+        var(--suna-semantic-color-dark-border-interactive)
+      );
+    border-radius: var(--suna-input-group-radius);
+    background-color: light-dark(
+      var(--suna-semantic-color-light-surface-default),
+      var(--suna-semantic-color-dark-surface-default)
+    );
+    color: light-dark(
+      var(--suna-semantic-color-light-foreground-primary),
+      var(--suna-semantic-color-dark-foreground-primary)
+    );
+    font: var(--suna-semantic-typography-body-sm);
+    font-size: var(--suna-input-group-font-size);
+    letter-spacing: var(--suna-theme-typography-body-sm-letter-spacing);
+  }
+
+  :where([data-suna-component="input-group"][data-size="sm"]) {
+    --suna-input-group-height: var(--suna-component-sizing-input-height-sm);
+    --suna-input-group-padding: var(--suna-component-sizing-input-padding-x-sm);
+    --suna-input-group-gap: var(--suna-component-sizing-input-icon-gap-sm);
+    --suna-input-group-radius: var(--suna-component-radius-radius-component-input-sm-px);
+    --suna-input-group-font-size: var(--suna-component-sizing-input-font-size-sm);
+  }
+
+  :where([data-suna-component="input-group"][data-size="lg"]) {
+    --suna-input-group-height: var(--suna-component-sizing-input-height-lg);
+    --suna-input-group-padding: var(--suna-component-sizing-input-padding-x-lg);
+    --suna-input-group-gap: var(--suna-component-sizing-input-icon-gap-lg);
+    --suna-input-group-radius: var(--suna-component-radius-radius-component-input-lg-px);
+    --suna-input-group-font-size: var(--suna-component-sizing-input-font-size-lg);
+  }
+
+  :where([data-suna-component="input-group"][data-size="xl"]) {
+    --suna-input-group-height: var(--suna-component-sizing-input-height-xl);
+    --suna-input-group-padding: var(--suna-component-sizing-input-padding-x-xl);
+    --suna-input-group-gap: var(--suna-component-sizing-input-icon-gap-xl);
+    --suna-input-group-radius: var(--suna-component-radius-radius-component-input-xl-px);
+    --suna-input-group-font-size: var(--suna-component-sizing-input-font-size-xl);
+  }
+
+  :where([data-suna-component="input-group"] > [data-slot="control"]) {
+    display: flex;
+    flex: 1 1 0;
+    align-self: stretch;
+    min-inline-size: 0;
+  }
+
+  :where(
+    [data-suna-component="input-group"] > [data-slot="start-adornment"],
+    [data-suna-component="input-group"] > [data-slot="end-adornment"]
+  ) {
+    flex: 0 0 auto;
+  }
+
+  /* The surrounding frame supplies the border. Only the editable control is reset. */
+  :where([data-suna-component="input-group"]) > [data-slot="control"] input {
+    box-sizing: border-box;
+    inline-size: 100%;
+    min-inline-size: 0;
+    min-block-size: 0;
+    padding-block: var(--suna-semantic-spacing-space-2xs-px);
+    padding-inline: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    letter-spacing: inherit;
+  }
+
+  :where([data-suna-component="input-group"]) > [data-slot="control"] input::placeholder {
+    color: light-dark(
+      var(--suna-semantic-color-light-foreground-placeholder),
+      var(--suna-semantic-color-dark-foreground-placeholder)
+    );
+    opacity: 1;
+  }
+
+  :where(
+    [data-suna-component="input-group"]:has(
+      > [data-slot="control"] input[data-validation="success"]
+    )
+  ) {
+    border-color: light-dark(
+      var(--suna-semantic-color-light-status-success-foreground),
+      var(--suna-semantic-color-dark-status-success-foreground)
+    );
+  }
+
+  :where(
+    [data-suna-component="input-group"]:has(
+      > [data-slot="control"] input[aria-invalid]:not([aria-invalid="false"], [aria-invalid=""])
+    )
+  ) {
+    border-color: light-dark(
+      var(--suna-semantic-color-light-status-error-foreground),
+      var(--suna-semantic-color-dark-status-error-foreground)
+    );
+  }
+
+  :where([data-suna-component="input-group"]:has(> [data-slot="control"] input:disabled)) {
+    border-color: light-dark(
+      var(--suna-semantic-color-light-border-disabled),
+      var(--suna-semantic-color-dark-border-disabled)
+    );
+    background-color: light-dark(
+      var(--suna-semantic-color-light-surface-disabled),
+      var(--suna-semantic-color-dark-surface-disabled)
+    );
+  }
+
+  :where([data-suna-component="input-group"]) > [data-slot="control"] input:disabled {
+    color: light-dark(
+      var(--suna-semantic-color-light-foreground-disabled),
+      var(--suna-semantic-color-dark-foreground-disabled)
+    );
+  }
+
+  :where([data-suna-component="input-group"]) > [data-slot="control"] input:focus-visible {
+    outline: var(--suna-primitive-shadow-shadow-focus-width-de-er) solid
+      light-dark(
+        var(--suna-semantic-color-light-border-focus),
+        var(--suna-semantic-color-dark-border-focus)
+      );
+    outline-offset: var(--suna-primitive-shadow-shadow-focus-offset-de-er);
+  }
+
+  @media (forced-colors: active) {
+    :where([data-suna-component="input-group"]) > [data-slot="control"] input:focus-visible {
+      outline-color: Highlight;
+    }
+  }
+}

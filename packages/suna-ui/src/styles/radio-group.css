@@ -1,0 +1,68 @@
+@layer suna.components {
+  :where([data-suna-component="radio-group"]) {
+    box-sizing: border-box;
+    min-inline-size: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  :where([data-suna-component="radio-group"] > [data-slot="legend"]) {
+    box-sizing: border-box;
+    max-inline-size: 100%;
+    margin-block-end: var(--suna-semantic-spacing-space-xs-px);
+    padding: 0;
+    font: var(--suna-semantic-typography-label-md);
+    letter-spacing: var(--suna-theme-typography-label-md-letter-spacing);
+    color: light-dark(
+      var(--suna-semantic-color-light-foreground-primary),
+      var(--suna-semantic-color-dark-foreground-primary)
+    );
+    overflow-wrap: anywhere;
+  }
+
+  :where([data-suna-component="radio-group"] > [data-slot="options"]) {
+    display: flex;
+    flex-direction: column;
+    gap: var(--suna-semantic-spacing-space-md-px);
+    min-inline-size: 0;
+  }
+
+  :where(
+    [data-suna-component="radio-group"][data-orientation="horizontal"] > [data-slot="options"]
+  ) {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  :where([data-suna-component="radio-group"] > [data-slot="description"]) {
+    margin-block-start: var(--suna-semantic-spacing-space-xs-px);
+    font: var(--suna-semantic-typography-body-sm);
+    letter-spacing: var(--suna-theme-typography-body-sm-letter-spacing);
+    color: light-dark(
+      var(--suna-semantic-color-light-foreground-secondary),
+      var(--suna-semantic-color-dark-foreground-secondary)
+    );
+    overflow-wrap: anywhere;
+  }
+
+  :where([data-suna-component="radio-group"] > [data-slot="error"]) {
+    margin-block-start: var(--suna-semantic-spacing-space-2xs-px);
+    font: var(--suna-semantic-typography-body-sm);
+    letter-spacing: var(--suna-theme-typography-body-sm-letter-spacing);
+    color: light-dark(
+      var(--suna-semantic-color-light-status-error-foreground),
+      var(--suna-semantic-color-dark-status-error-foreground)
+    );
+    overflow-wrap: anywhere;
+  }
+
+  :where([data-suna-component="radio-group"][aria-invalid="true"] > [data-slot="options"]) {
+    padding-inline-start: var(--suna-semantic-spacing-space-xs-px);
+    border-inline-start: var(--suna-primitive-border-divider-default-width-px) solid
+      light-dark(
+        var(--suna-semantic-color-light-status-error-border),
+        var(--suna-semantic-color-dark-status-error-border)
+      );
+  }
+}

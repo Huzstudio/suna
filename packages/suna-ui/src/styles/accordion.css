@@ -1,0 +1,201 @@
+@layer suna.components {
+  :where([data-suna-component="accordion"]) {
+    display: grid;
+    gap: var(--suna-semantic-spacing-space-xs-px);
+    min-inline-size: 0;
+    color: light-dark(
+      var(--suna-semantic-color-light-foreground-primary),
+      var(--suna-semantic-color-dark-foreground-primary)
+    );
+    font: var(--suna-semantic-typography-body-md);
+    letter-spacing: var(--suna-theme-typography-body-md-letter-spacing);
+  }
+
+  :where([data-suna-component="accordion"] [data-slot="accordion-item"]) {
+    min-inline-size: 0;
+    background-color: light-dark(
+      var(--suna-semantic-color-light-surface-default),
+      var(--suna-semantic-color-dark-surface-default)
+    );
+    border: var(--suna-primitive-border-di-er-bile-enler-accordion-width-px) solid
+      light-dark(
+        var(--suna-semantic-color-light-border-default),
+        var(--suna-semantic-color-dark-border-default)
+      );
+    border-radius: var(--suna-component-radius-radius-component-accordion-px);
+  }
+
+  :where([data-suna-component="accordion"] [data-slot="accordion-heading"]) {
+    margin: 0;
+    border-radius: inherit;
+    font: inherit;
+  }
+
+  :where([data-suna-component="accordion"] [data-slot="accordion-trigger"]) {
+    display: flex;
+    align-items: center;
+    gap: var(--suna-semantic-spacing-space-xs-px);
+    box-sizing: border-box;
+    inline-size: 100%;
+    min-block-size: var(--suna-component-sizing-accordion-header-height-value);
+    padding-block: var(--suna-semantic-spacing-space-xs-px);
+    padding-inline: var(--suna-semantic-spacing-space-md-px);
+    border: 0;
+    border-radius: inherit;
+    background-color: transparent;
+    color: inherit;
+    font: inherit;
+    letter-spacing: inherit;
+    text-align: start;
+  }
+
+  :where([data-suna-component="accordion"] [data-slot="accordion-trigger"]:enabled) {
+    cursor: pointer;
+  }
+
+  :where([data-suna-component="accordion"] [data-slot="accordion-trigger"][aria-expanded="true"]) {
+    border-end-start-radius: 0;
+    border-end-end-radius: 0;
+    background-color: light-dark(
+      var(--suna-semantic-color-light-surface-selected),
+      var(--suna-semantic-color-dark-surface-selected)
+    );
+  }
+
+  @media (hover: hover) {
+    :where(
+      [data-suna-component="accordion"]
+        [data-slot="accordion-trigger"][aria-expanded="false"]:enabled:hover
+    ) {
+      background-color: light-dark(
+        var(--suna-semantic-color-light-surface-hover),
+        var(--suna-semantic-color-dark-surface-hover)
+      );
+    }
+  }
+
+  :where(
+    [data-suna-component="accordion"]
+      [data-slot="accordion-trigger"][aria-expanded="false"]:enabled:active
+  ) {
+    background-color: light-dark(
+      var(--suna-semantic-color-light-surface-pressed),
+      var(--suna-semantic-color-dark-surface-pressed)
+    );
+  }
+
+  :where([data-suna-component="accordion"] [data-slot="accordion-trigger"]:disabled) {
+    background-color: light-dark(
+      var(--suna-semantic-color-light-surface-disabled),
+      var(--suna-semantic-color-dark-surface-disabled)
+    );
+    color: light-dark(
+      var(--suna-semantic-color-light-foreground-disabled),
+      var(--suna-semantic-color-dark-foreground-disabled)
+    );
+  }
+
+  :where([data-suna-component="accordion"] [data-slot="accordion-trigger"]:focus-visible) {
+    position: relative;
+    z-index: 1;
+    outline: var(--suna-primitive-shadow-shadow-focus-width-de-er) solid
+      light-dark(
+        var(--suna-semantic-color-light-border-focus),
+        var(--suna-semantic-color-dark-border-focus)
+      );
+    outline-offset: var(--suna-primitive-shadow-shadow-focus-offset-de-er);
+  }
+
+  :where([data-suna-component="accordion"] [data-slot="accordion-label"]) {
+    flex: 1 1 auto;
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+  }
+
+  :where(
+    [data-suna-component="accordion"] [data-slot="accordion-leading-icon"],
+    [data-suna-component="accordion"] [data-slot="accordion-chevron"]
+  ) {
+    display: grid;
+    flex: none;
+    place-items: center;
+    inline-size: var(--suna-primitive-sizing-icon-xl-size);
+    block-size: var(--suna-primitive-sizing-icon-xl-size);
+  }
+
+  :where([data-suna-component="accordion"] [data-slot="accordion-leading-icon"] > svg) {
+    inline-size: 100%;
+    block-size: 100%;
+  }
+
+  :where([data-suna-component="accordion"] [data-slot="accordion-chevron"])::before {
+    content: "";
+    box-sizing: border-box;
+    inline-size: 50%;
+    block-size: 50%;
+    border-bottom: var(--suna-primitive-sizing-icon-stroke-regular-value) solid currentColor;
+    border-right: var(--suna-primitive-sizing-icon-stroke-regular-value) solid currentColor;
+    rotate: 45deg;
+  }
+
+  :where(
+    [data-suna-component="accordion"]
+      [data-slot="accordion-trigger"][aria-expanded="true"]
+      [data-slot="accordion-chevron"]
+  ) {
+    rotate: 180deg;
+  }
+
+  :where([data-suna-component="accordion"] [data-slot="accordion-panel"][hidden]) {
+    display: none;
+  }
+
+  :where([data-suna-component="accordion"] [data-slot="accordion-content"]) {
+    padding-block: var(--suna-semantic-spacing-space-sm-px);
+    padding-inline: var(--suna-semantic-spacing-space-md-px);
+    overflow-wrap: anywhere;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    :where([data-suna-component="accordion"] [data-slot="accordion-chevron"]) {
+      transition: rotate var(--suna-semantic-motion-expand);
+    }
+
+    :where([data-suna-component="accordion"] [data-slot="accordion-panel"]:not([hidden])) {
+      display: grid;
+      animation: suna-accordion-expand var(--suna-semantic-motion-expand);
+    }
+
+    :where(
+      [data-suna-component="accordion"]
+        [data-slot="accordion-panel"]:not(:focus-within)
+        > [data-slot="accordion-panel-clip"]
+    ) {
+      min-block-size: 0;
+      overflow: clip;
+    }
+  }
+
+  @keyframes suna-accordion-expand {
+    from {
+      grid-template-rows: 0fr;
+    }
+    to {
+      grid-template-rows: 1fr;
+    }
+  }
+
+  @media (forced-colors: active) {
+    :where([data-suna-component="accordion"] [data-slot="accordion-item"]) {
+      border-color: CanvasText;
+    }
+
+    :where([data-suna-component="accordion"] [data-slot="accordion-trigger"]:disabled) {
+      color: GrayText;
+    }
+
+    :where([data-suna-component="accordion"] [data-slot="accordion-trigger"]:focus-visible) {
+      outline-color: Highlight;
+    }
+  }
+}

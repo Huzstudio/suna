@@ -1,0 +1,84 @@
+import type { BadgeProps } from "./badge.js";
+import { Badge } from "./badge.js";
+
+type PaymentState =
+  | "Created"
+  | "AuthorizationPending"
+  | "Authorized"
+  | "CapturePending"
+  | "Captured"
+  | "PartiallyRefunded"
+  | "Refunded"
+  | "CancelPending"
+  | "Cancelled"
+  | "Failed";
+
+type PaymentPresentation = {
+  label: string;
+  intent: NonNullable<BadgeProps["intent"]>;
+  tokenState: string;
+};
+
+const paymentStates: Readonly<Record<PaymentState, PaymentPresentation>> = {
+  Created: { label: "Created", intent: "neutral", tokenState: "created" },
+  AuthorizationPending: {
+    label: "Authorization pending",
+    intent: "warning",
+    tokenState: "authorization-pending",
+  },
+  Authorized: { label: "Authorized", intent: "info", tokenState: "authorized" },
+  CapturePending: { label: "Capture pending", intent: "warning", tokenState: "capture-pending" },
+  Captured: { label: "Captured", intent: "success", tokenState: "captured" },
+  PartiallyRefunded: {
+    label: "Partially refunded",
+    intent: "info",
+    tokenState: "partially-refunded",
+  },
+  Refunded: { label: "Refunded", intent: "info", tokenState: "refunded" },
+  CancelPending: { label: "Cancellation pending", intent: "warning", tokenState: "cancel-pending" },
+  Cancelled: { label: "Cancelled", intent: "neutral", tokenState: "cancelled" },
+  Failed: { label: "Failed", intent: "error", tokenState: "failed" },
+};
+
+function statusKey(status: string): string {
+  return status.replace(/[\s_-]/g, "").toLowerCase();
+}
+
+const paymentStatesByKey: Readonly<Record<string, PaymentPresentation | undefined>> =
+  Object.fromEntries(
+    Object.entries(paymentStates).map(([key, value]) => [statusKey(key), value]),
+  ) as Readonly<Record<string, PaymentPresentation | undefined>>;
+
+function safeStatusLabel(status: string): string {
+  const label = status
+    .replace(/([a-z0-9])([A-Z])/g, "$1 $2")
+    .replace(/[\s_-]+/g, " ")
+    .trim();
+  return label.replace(/[\u0000-\u001f\u007f]/g, " ").trim() || "Unknown status";
+}
+
+export interface PaymentStatusProps extends Omit<BadgeProps, "children" | "intent"> {
+  /** Exact status value from the Payhuz Payments contract. */
+  status: PaymentState | (string & {});
+  /** Optional application-localized visible label. */
+  label?: string;
+}
+
+export function PaymentStatus({
+  status,
+  label,
+  marker = "dot",
+  ...badgeProps
+}: PaymentStatusProps) {
+  const entry = paymentStatesByKey[statusKey(status)];
+  const known = entry !== undefined;
+  const normalized = known ? entry.tokenState : "unknown";
+
+  return (
+    <span data-suna-component="payment-status" data-status={normalized}>
+      <Badge {...badgeProps} intent={known ? entry.intent : "neutral"} marker={marker}>
+        {label ?? (known ? entry.label : safeStatusLabel(status))}
+      </Badge>
+    </span>
+  );
+}

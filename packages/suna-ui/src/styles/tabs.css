@@ -1,0 +1,216 @@
+@layer suna.components {
+  :where([data-suna-component="tabs"]) {
+    --_suna-tabs-trigger-height: var(--suna-component-sizing-tabs-height-md-value);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    min-inline-size: 0;
+    color: light-dark(
+      var(--suna-semantic-color-light-foreground-primary),
+      var(--suna-semantic-color-dark-foreground-primary)
+    );
+    font: var(--suna-semantic-typography-body-md);
+    letter-spacing: var(--suna-theme-typography-body-md-letter-spacing);
+    border: var(--suna-primitive-border-tabs-container-width-px) solid
+      light-dark(
+        var(--suna-semantic-color-light-border-default),
+        var(--suna-semantic-color-dark-border-default)
+      );
+    border-radius: var(--suna-component-radius-radius-component-tabs-container-px);
+  }
+
+  :where([data-suna-component="tabs"][data-size="sm"]) {
+    --_suna-tabs-trigger-height: var(--suna-component-sizing-tabs-height-sm-value);
+  }
+
+  :where([data-suna-component="tabs"][data-size="lg"]) {
+    --_suna-tabs-trigger-height: var(--suna-component-sizing-tabs-height-lg-value);
+  }
+
+  :where([data-suna-component="tabs"] [data-slot="tab-list"]) {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: var(--suna-semantic-spacing-space-2xs-px);
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    margin: 0;
+    padding: var(--suna-semantic-spacing-space-2xs-px);
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+    border-block-end: var(--suna-primitive-border-tabs-container-width-px) solid
+      light-dark(
+        var(--suna-semantic-color-light-border-default),
+        var(--suna-semantic-color-dark-border-default)
+      );
+  }
+
+  :where([data-suna-component="tabs"][data-orientation="vertical"]) {
+    grid-template-columns: max-content minmax(0, 1fr);
+  }
+
+  :where([data-suna-component="tabs"][data-orientation="vertical"] [data-slot="tab-list"]) {
+    grid-column: 1;
+    grid-row: 1;
+    flex-direction: column;
+    align-items: stretch;
+    overflow-x: hidden;
+    overflow-y: auto;
+    border-block-end: 0;
+    border-inline-end: var(--suna-primitive-border-tabs-container-width-px) solid
+      light-dark(
+        var(--suna-semantic-color-light-border-default),
+        var(--suna-semantic-color-dark-border-default)
+      );
+  }
+
+  :where([data-suna-component="tabs"] [data-slot="tab"]) {
+    box-sizing: border-box;
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    min-block-size: var(--_suna-tabs-trigger-height);
+    min-inline-size: var(--suna-primitive-sizing-size-6-px);
+    padding-block: var(--suna-semantic-spacing-space-2xs-px);
+    padding-inline: var(--suna-semantic-spacing-space-sm-px);
+    border: 0;
+    border-block-end: var(--suna-primitive-border-tabs-indicator-width-px) solid transparent;
+    border-radius: var(--suna-component-radius-radius-component-tabs-item-px);
+    background: transparent;
+    color: light-dark(
+      var(--suna-semantic-color-light-foreground-secondary),
+      var(--suna-semantic-color-dark-foreground-secondary)
+    );
+    font: var(--suna-semantic-typography-label-md);
+    letter-spacing: var(--suna-theme-typography-label-md-letter-spacing);
+    text-align: center;
+    overflow-wrap: anywhere;
+    transition:
+      color var(--suna-semantic-motion-hover),
+      background-color var(--suna-semantic-motion-hover),
+      border-color var(--suna-semantic-motion-standard);
+  }
+
+  :where([data-suna-component="tabs"][data-orientation="vertical"] [data-slot="tab"]) {
+    justify-content: flex-start;
+    border-block-end: 0;
+    border-inline-start: var(--suna-primitive-border-tabs-indicator-width-px) solid transparent;
+    text-align: start;
+  }
+
+  :where([data-suna-component="tabs"] [data-slot="tab"][aria-selected="true"]) {
+    border-block-end-color: light-dark(
+      var(--suna-semantic-color-light-foreground-link),
+      var(--suna-semantic-color-dark-foreground-link)
+    );
+    background-color: light-dark(
+      var(--suna-semantic-color-light-surface-selected),
+      var(--suna-semantic-color-dark-surface-selected)
+    );
+    color: light-dark(
+      var(--suna-semantic-color-light-foreground-primary),
+      var(--suna-semantic-color-dark-foreground-primary)
+    );
+  }
+
+  :where(
+    [data-suna-component="tabs"][data-orientation="vertical"]
+      [data-slot="tab"][aria-selected="true"]
+  ) {
+    border-block-end-color: transparent;
+    border-inline-start-color: light-dark(
+      var(--suna-semantic-color-light-foreground-link),
+      var(--suna-semantic-color-dark-foreground-link)
+    );
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    :where(
+      [data-suna-component="tabs"]
+        [data-slot="tab"]:not([aria-selected="true"]):not(:disabled):hover
+    ) {
+      background-color: light-dark(
+        var(--suna-semantic-color-light-surface-hover),
+        var(--suna-semantic-color-dark-surface-hover)
+      );
+      color: light-dark(
+        var(--suna-semantic-color-light-foreground-primary),
+        var(--suna-semantic-color-dark-foreground-primary)
+      );
+    }
+  }
+
+  :where([data-suna-component="tabs"] [data-slot="tab"]:disabled) {
+    background-color: light-dark(
+      var(--suna-semantic-color-light-surface-disabled),
+      var(--suna-semantic-color-dark-surface-disabled)
+    );
+    color: light-dark(
+      var(--suna-semantic-color-light-foreground-disabled),
+      var(--suna-semantic-color-dark-foreground-disabled)
+    );
+  }
+
+  :where([data-suna-component="tabs"] [data-slot="tab"]:focus-visible) {
+    outline: var(--suna-primitive-shadow-shadow-focus-width-de-er) solid
+      light-dark(
+        var(--suna-semantic-color-light-border-focus),
+        var(--suna-semantic-color-dark-border-focus)
+      );
+    outline-offset: var(--suna-primitive-shadow-shadow-focus-offset-de-er);
+  }
+
+  :where([data-suna-component="tabs"] [data-slot="panel"]) {
+    grid-column: 1;
+    grid-row: 2;
+    min-inline-size: 0;
+    padding: var(--suna-semantic-spacing-space-sm-px);
+    overflow-wrap: anywhere;
+  }
+
+  :where([data-suna-component="tabs"][data-orientation="vertical"] [data-slot="panel"]) {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  :where([data-suna-component="tabs"] [data-slot="panel"]:focus-visible) {
+    outline: var(--suna-primitive-shadow-shadow-focus-width-de-er) solid
+      light-dark(
+        var(--suna-semantic-color-light-border-focus),
+        var(--suna-semantic-color-dark-border-focus)
+      );
+    outline-offset: var(--suna-primitive-shadow-shadow-focus-offset-de-er);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :where([data-suna-component="tabs"] [data-slot="tab"]) {
+      transition: none;
+    }
+  }
+
+  @media (forced-colors: active) {
+    :where([data-suna-component="tabs"]) {
+      border-color: CanvasText;
+    }
+
+    :where([data-suna-component="tabs"] [data-slot="tab"][aria-selected="true"]) {
+      border-block-end-color: Highlight;
+    }
+
+    :where(
+      [data-suna-component="tabs"][data-orientation="vertical"]
+        [data-slot="tab"][aria-selected="true"]
+    ) {
+      border-block-end-color: transparent;
+      border-inline-start-color: Highlight;
+    }
+
+    :where([data-suna-component="tabs"] [data-slot="tab"]:focus-visible),
+    :where([data-suna-component="tabs"] [data-slot="panel"]:focus-visible) {
+      outline-color: Highlight;
+    }
+
+    :where([data-suna-component="tabs"] [data-slot="tab"]:disabled) {
+      color: GrayText;
+    }
+  }
+}

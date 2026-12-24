@@ -1,0 +1,33 @@
+import assert from "node:assert/strict";
+import { test } from "node:test";
+import { readFileSync } from "node:fs";
+import { createElement as h } from "react";
+import { createRequire } from "node:module";
+const requireThemesTool = createRequire(new URL("../../suna-themes/package.json", import.meta.url));
+const { renderToStaticMarkup } = requireThemesTool("react-dom/server");
+import { Grid } from "../dist/grid.js";
+
+test("Grid defaults to one column and zero gap, with explicit token gap", () => {
+  const html = renderToStaticMarkup(h(Grid, { gap: "sm" }, h("div", null, "A")));
+  assert.match(html, /data-suna-component="grid"/);
+  assert.match(html, /--suna-grid-tracks:repeat\(1, minmax\(0, 1fr\)\)/);
+  assert.match(html, /--suna-grid-gap:var\(--suna-semantic-spacing-space-sm-px\)/);
+  const css = readFileSync(new URL("../src/styles/grid.css", import.meta.url), "utf8");
+  assert.match(css, /gap: var\(--suna-grid-gap, 0\)/);
+  assert.throws(() => Grid({ columns: 0 }), /positive safe integer/);
+  assert.throws(() => Grid({ columns: 2, minColumnSize: 100 }), /mutually exclusive/);
+  assert.throws(() => Grid({ columns: Number.NaN }), /positive safe integer/);
+  assert.throws(() => Grid({ columns: Number.POSITIVE_INFINITY }), /positive safe integer/);
+  assert.throws(() => Grid({ columns: 1.5 }), /positive safe integer/);
+  assert.throws(() => Grid({ minColumnSize: 0 }), /finite and positive/);
+  assert.throws(() => Grid({ minColumnSize: -1 }), /finite and positive/);
+  assert.throws(() => Grid({ minColumnSize: Number.NaN }), /finite and positive/);
+  assert.throws(() => Grid({ minColumnSize: Number.POSITIVE_INFINITY }), /finite and positive/);
+  const adaptive = renderToStaticMarkup(h(Grid, { as: "ul", minColumnSize: 240, gap: "bad" }));
+  assert.match(adaptive, /^<ul /);
+  assert.match(adaptive, /repeat\(auto-fit, minmax\(min\(100%, 240px\), 1fr\)\)/);
+  assert.doesNotMatch(adaptive, /--suna-grid-gap:/);
+  const columns = renderToStaticMarkup(h(Grid, { columns: 3, style: { color: "red" } }));
+  assert.match(columns, /repeat\(3, minmax\(0, 1fr\)\)/);
+  assert.match(columns, /color:red/);
+});

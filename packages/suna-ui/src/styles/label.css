@@ -1,0 +1,11 @@
+@layer suna.components {
+  :where([data-suna-component="label"]) {
+    font: var(--suna-semantic-typography-label-md);
+    letter-spacing: var(--suna-theme-typography-label-md-letter-spacing);
+    color: light-dark(
+      var(--suna-semantic-color-light-foreground-primary),
+      var(--suna-semantic-color-dark-foreground-primary)
+    );
+    overflow-wrap: anywhere;
+  }
+}

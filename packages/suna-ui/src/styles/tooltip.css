@@ -1,0 +1,65 @@
+@layer suna.components {
+  :where([data-suna-component="tooltip"]) {
+    box-sizing: border-box;
+    z-index: var(--suna-semantic-z-index-layer-tooltip-value-or-alias);
+    max-inline-size: min(
+      var(--suna-component-sizing-tooltip-max-width-value),
+      calc(100vw - 2 * var(--suna-semantic-spacing-space-md-px))
+    );
+    min-block-size: var(--suna-component-sizing-tooltip-min-height-value);
+    padding: var(--suna-semantic-spacing-space-2xs-px) var(--suna-semantic-spacing-space-xs-px);
+    border: var(--suna-primitive-border-di-er-bile-enler-tooltip-width-px) solid
+      light-dark(
+        var(--suna-semantic-color-light-border-default),
+        var(--suna-semantic-color-dark-border-default)
+      );
+    border-radius: var(--suna-component-radius-radius-component-tooltip-px);
+    background-color: light-dark(
+      var(--suna-semantic-color-light-surface-default),
+      var(--suna-semantic-color-dark-surface-default)
+    );
+    color: light-dark(
+      var(--suna-semantic-color-light-foreground-primary),
+      var(--suna-semantic-color-dark-foreground-primary)
+    );
+    font: var(--suna-semantic-typography-caption-md);
+    letter-spacing: var(--suna-theme-typography-caption-md-letter-spacing);
+    overflow-wrap: anywhere;
+    pointer-events: none;
+    box-shadow:
+      0 var(--suna-primitive-shadow-primitive-shadows-shadow-sm-layer-1-y-px)
+        var(--suna-primitive-shadow-primitive-shadows-shadow-sm-layer-1-blur-px)
+        var(--suna-primitive-shadow-primitive-shadows-shadow-sm-layer-1-spread-px)
+        light-dark(
+          color-mix(
+            in srgb,
+            var(--suna-primitive-color-black)
+              var(--suna-primitive-shadow-primitive-shadows-shadow-sm-layer-1-light-opacity),
+            transparent
+          ),
+          color-mix(
+            in srgb,
+            var(--suna-primitive-color-black)
+              var(--suna-primitive-shadow-primitive-shadows-shadow-sm-layer-1-dark-opacity),
+            transparent
+          )
+        ),
+      0 var(--suna-primitive-shadow-primitive-shadows-shadow-sm-layer-2-y-px)
+        var(--suna-primitive-shadow-primitive-shadows-shadow-sm-layer-2-blur-px)
+        var(--suna-primitive-shadow-primitive-shadows-shadow-sm-layer-2-spread-px)
+        light-dark(
+          color-mix(
+            in srgb,
+            var(--suna-primitive-color-black)
+              var(--suna-primitive-shadow-primitive-shadows-shadow-sm-layer-2-light-opacity),
+            transparent
+          ),
+          color-mix(
+            in srgb,
+            var(--suna-primitive-color-black)
+              var(--suna-primitive-shadow-primitive-shadows-shadow-sm-layer-2-dark-opacity),
+            transparent
+          )
+        );
+  }
+}

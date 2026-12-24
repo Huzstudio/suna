@@ -1,0 +1,70 @@
+@layer suna.components {
+  :where([data-suna-component="statistic"]) {
+    display: grid;
+    min-inline-size: 0;
+    margin: 0;
+    gap: var(--suna-primitive-spacing-stack-2xs-px);
+    overflow-wrap: anywhere;
+    color: light-dark(
+      var(--suna-semantic-color-light-foreground-primary),
+      var(--suna-semantic-color-dark-foreground-primary)
+    );
+  }
+
+  :where([data-suna-component="statistic"] > [data-slot="label"]) {
+    font: var(--suna-semantic-typography-caption-md);
+    letter-spacing: var(--suna-theme-typography-caption-md-letter-spacing);
+    color: light-dark(
+      var(--suna-semantic-color-light-foreground-secondary),
+      var(--suna-semantic-color-dark-foreground-secondary)
+    );
+  }
+
+  :where([data-suna-component="statistic"] > [data-slot="metric"]) {
+    display: grid;
+    min-inline-size: 0;
+    margin: 0;
+    gap: var(--suna-primitive-spacing-stack-2xs-px);
+  }
+
+  :where([data-suna-component="statistic"] > [data-slot="metric"] > [data-slot="measurement"]) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: var(--suna-semantic-spacing-space-2xs-px);
+    font: var(--suna-semantic-typography-body-md);
+    letter-spacing: var(--suna-theme-typography-body-md-letter-spacing);
+  }
+
+  :where(
+    [data-suna-component="statistic"][data-prominent]
+      > [data-slot="metric"]
+      > [data-slot="measurement"]
+      > [data-slot="value"]
+  ) {
+    font: var(--suna-semantic-typography-heading-h4);
+    letter-spacing: var(--suna-theme-typography-heading-h4-letter-spacing);
+  }
+
+  :where(
+    [data-suna-component="statistic"][data-tabular-nums]
+      > [data-slot="metric"]
+      > [data-slot="measurement"]
+      > [data-slot="value"]
+  ) {
+    font-variant-numeric: lining-nums tabular-nums;
+  }
+
+  :where(
+    [data-suna-component="statistic"]
+      > [data-slot="metric"]
+      > :is([data-slot="comparison"], [data-slot="description"])
+  ) {
+    font: var(--suna-semantic-typography-body-sm);
+    letter-spacing: var(--suna-theme-typography-body-sm-letter-spacing);
+    color: light-dark(
+      var(--suna-semantic-color-light-foreground-secondary),
+      var(--suna-semantic-color-dark-foreground-secondary)
+    );
+  }
+}

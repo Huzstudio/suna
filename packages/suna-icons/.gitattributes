@@ -1,0 +1,3 @@
+/sources/ionicons/*.svg -text
+/licenses/ionicons-MIT.txt -text
+/providers/ionicons.SHA256SUMS -text

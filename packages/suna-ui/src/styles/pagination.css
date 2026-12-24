@@ -1,0 +1,153 @@
+@layer suna.components {
+  :where([data-suna-component="pagination"]) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--suna-primitive-spacing-pagination-gap-px);
+    min-inline-size: 0;
+    color: light-dark(
+      var(--suna-semantic-color-light-foreground-primary),
+      var(--suna-semantic-color-dark-foreground-primary)
+    );
+    font: var(--suna-semantic-typography-label-md);
+    letter-spacing: var(--suna-theme-typography-label-md-letter-spacing);
+  }
+
+  :where([data-suna-component="pagination"] > [data-slot="range-summary"]) {
+    flex: 1 1 auto;
+    min-inline-size: 0;
+    margin: 0;
+    color: light-dark(
+      var(--suna-semantic-color-light-foreground-secondary),
+      var(--suna-semantic-color-dark-foreground-secondary)
+    );
+    font: var(--suna-semantic-typography-body-sm);
+    letter-spacing: var(--suna-theme-typography-body-sm-letter-spacing);
+  }
+
+  :where([data-suna-component="pagination"] > [data-slot="pages"]) {
+    display: flex;
+    flex: 0 1 auto;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--suna-primitive-spacing-pagination-gap-px);
+    min-inline-size: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  :where([data-suna-component="pagination"]) {
+    --_suna-pagination-item-size: var(--suna-component-sizing-pagination-item-size-md-value);
+  }
+
+  :where([data-suna-component="pagination"][data-size="sm"]) {
+    --_suna-pagination-item-size: var(--suna-component-sizing-pagination-item-size-sm-value);
+  }
+
+  :where([data-suna-component="pagination"][data-size="lg"]) {
+    --_suna-pagination-item-size: var(--suna-component-sizing-pagination-item-size-lg-value);
+  }
+
+  :where(
+    [data-suna-component="pagination"] [data-slot="page"],
+    [data-suna-component="pagination"] [data-slot="current-page"],
+    [data-suna-component="pagination"] [data-slot="previous"],
+    [data-suna-component="pagination"] [data-slot="next"]
+  ) {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-block-size: var(--_suna-pagination-item-size);
+    min-inline-size: var(--_suna-pagination-item-size);
+    padding-inline: var(--suna-semantic-spacing-space-2xs-px);
+    border: var(--suna-primitive-border-pagination-item-width-px) solid
+      light-dark(
+        var(--suna-semantic-color-light-border-default),
+        var(--suna-semantic-color-dark-border-default)
+      );
+    border-radius: var(--suna-component-radius-radius-component-pagination-item-px);
+    color: inherit;
+    text-align: center;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+  }
+
+  :where(
+    [data-suna-component="pagination"] [data-slot="page"],
+    [data-suna-component="pagination"] [data-slot="current-page"]
+  ) {
+    min-inline-size: var(--_suna-pagination-item-size);
+  }
+
+  :where([data-suna-component="pagination"]) a[data-slot] {
+    font: inherit;
+    letter-spacing: inherit;
+    color: inherit;
+    text-decoration: none;
+  }
+
+  :where([data-suna-component="pagination"] [data-slot="current-page"]) {
+    background-color: light-dark(
+      var(--suna-semantic-color-light-surface-selected),
+      var(--suna-semantic-color-dark-surface-selected)
+    );
+    border-color: light-dark(
+      var(--suna-semantic-color-light-border-focus),
+      var(--suna-semantic-color-dark-border-focus)
+    );
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    :where([data-suna-component="pagination"] a[data-slot]:hover) {
+      background-color: light-dark(
+        var(--suna-semantic-color-light-surface-hover),
+        var(--suna-semantic-color-dark-surface-hover)
+      );
+    }
+  }
+
+  :where([data-suna-component="pagination"] a[data-slot]:focus-visible) {
+    outline: var(--suna-primitive-shadow-shadow-focus-width-de-er) solid
+      light-dark(
+        var(--suna-semantic-color-light-border-focus),
+        var(--suna-semantic-color-dark-border-focus)
+      );
+    outline-offset: var(--suna-primitive-shadow-shadow-focus-offset-de-er);
+  }
+
+  :where([data-suna-component="pagination"] [data-disabled="true"]) {
+    color: light-dark(
+      var(--suna-semantic-color-light-foreground-disabled),
+      var(--suna-semantic-color-dark-foreground-disabled)
+    );
+  }
+
+  :where([data-suna-component="pagination"] [data-slot="ellipsis"]) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-block-size: var(--_suna-pagination-item-size);
+    min-inline-size: var(--_suna-pagination-item-size);
+    color: light-dark(
+      var(--suna-semantic-color-light-foreground-secondary),
+      var(--suna-semantic-color-dark-foreground-secondary)
+    );
+  }
+
+  @media (forced-colors: active) {
+    :where([data-suna-component="pagination"] [data-slot="current-page"]) {
+      border-color: Highlight;
+    }
+
+    :where([data-suna-component="pagination"] a[data-slot]:focus-visible) {
+      outline-color: Highlight;
+    }
+
+    :where([data-suna-component="pagination"] [data-disabled="true"]) {
+      color: GrayText;
+    }
+  }
+}

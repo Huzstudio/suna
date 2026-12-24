@@ -1,0 +1,35 @@
+@layer suna.components {
+  :where([data-suna-component="payment-method"]) {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    gap: var(--suna-semantic-spacing-space-2xs-px);
+    color: light-dark(
+      var(--suna-semantic-color-light-foreground-primary),
+      var(--suna-semantic-color-dark-foreground-primary)
+    );
+    font: var(--suna-semantic-typography-body-sm);
+    letter-spacing: var(--suna-theme-typography-body-sm-letter-spacing);
+    overflow-wrap: anywhere;
+  }
+
+  :where([data-suna-component="payment-method"] > [data-slot="icon"]) {
+    display: inline-grid;
+    flex: none;
+    place-items: center;
+    inline-size: var(--suna-primitive-sizing-badge-icon-size-md);
+    block-size: var(--suna-primitive-sizing-badge-icon-size-md);
+  }
+
+  :where(
+    [data-suna-component="payment-method"] > [data-slot="masked-number"],
+    [data-suna-component="payment-method"] > [data-slot="expiry"]
+  ) {
+    color: light-dark(
+      var(--suna-semantic-color-light-foreground-secondary),
+      var(--suna-semantic-color-dark-foreground-secondary)
+    );
+  }
+}

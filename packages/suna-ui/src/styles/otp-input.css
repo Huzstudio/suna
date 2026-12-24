@@ -1,0 +1,169 @@
+@layer suna.components {
+  :where([data-suna-component="otp-input"]) {
+    --_otp-cell-size: var(--suna-component-sizing-input-height-md);
+    --_otp-cell-radius: var(--suna-component-radius-radius-component-input-md-px);
+    --_otp-gap: var(--suna-semantic-spacing-space-sm-px);
+
+    position: relative;
+    display: inline-block;
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    vertical-align: middle;
+  }
+
+  :where([data-suna-component="otp-input"][data-size="sm"]) {
+    --_otp-cell-size: var(--suna-component-sizing-input-height-sm);
+    --_otp-cell-radius: var(--suna-component-radius-radius-component-input-sm-px);
+    --_otp-font: var(--suna-theme-typography-body-xs);
+    --_otp-tracking: var(--suna-theme-typography-body-xs-letter-spacing);
+  }
+
+  :where([data-suna-component="otp-input"][data-size="md"]) {
+    --_otp-font: var(--suna-theme-typography-body-sm);
+    --_otp-tracking: var(--suna-theme-typography-body-sm-letter-spacing);
+  }
+
+  :where([data-suna-component="otp-input"][data-size="lg"]) {
+    --_otp-cell-size: var(--suna-component-sizing-input-height-lg);
+    --_otp-cell-radius: var(--suna-component-radius-radius-component-input-lg-px);
+    --_otp-font: var(--suna-theme-typography-body-md);
+    --_otp-tracking: var(--suna-theme-typography-body-md-letter-spacing);
+  }
+
+  :where([data-suna-component="otp-input"][data-size="xl"]) {
+    --_otp-cell-size: var(--suna-component-sizing-input-height-xl);
+    --_otp-cell-radius: var(--suna-component-radius-radius-component-input-xl-px);
+    --_otp-font: var(--suna-theme-typography-body-md);
+    --_otp-tracking: var(--suna-theme-typography-body-md-letter-spacing);
+  }
+
+  :where([data-suna-component="otp-input"][data-full-width]) {
+    inline-size: 100%;
+  }
+
+  :where([data-suna-component="otp-input"] > [data-suna-part="cells"]) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--_otp-gap);
+    max-inline-size: 100%;
+  }
+
+  :where([data-suna-component="otp-input"] [data-suna-part="cell"]) {
+    box-sizing: border-box;
+    display: grid;
+    flex: 0 0 var(--_otp-cell-size);
+    place-items: center;
+    inline-size: var(--_otp-cell-size);
+    block-size: var(--_otp-cell-size);
+    border: var(--suna-component-border-input-border-default-width-px) solid
+      var(--suna-color-border-interactive);
+    border-radius: var(--_otp-cell-radius);
+    background-color: var(--suna-color-surface-default);
+    color: var(--suna-color-foreground-primary);
+    font: var(--_otp-font);
+    letter-spacing: var(--_otp-tracking);
+    transition:
+      background-color var(--suna-semantic-motion-hover),
+      border-color var(--suna-semantic-motion-hover);
+  }
+
+  :where([data-suna-component="otp-input"][data-size="sm"] [data-suna-part="cell"]) {
+    --_otp-font: var(--suna-theme-typography-body-xs);
+    --_otp-tracking: var(--suna-theme-typography-body-xs-letter-spacing);
+  }
+
+  :where(
+    [data-suna-component="otp-input"][data-size="lg"] [data-suna-part="cell"],
+    [data-suna-component="otp-input"][data-size="xl"] [data-suna-part="cell"]
+  ) {
+    --_otp-font: var(--suna-theme-typography-body-md);
+    --_otp-tracking: var(--suna-theme-typography-body-md-letter-spacing);
+  }
+
+  :where([data-suna-component="otp-input"] > [data-suna-component="input"]) {
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    opacity: 0;
+  }
+
+  :where([data-suna-component="otp-input"] > [data-suna-component="input"] > input) {
+    box-sizing: border-box;
+    inline-size: 100%;
+    block-size: 100%;
+    min-block-size: 100%;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    color: transparent;
+    caret-color: transparent;
+    cursor: text;
+    opacity: 0;
+  }
+
+  :where([data-suna-component="otp-input"]:has(> [data-suna-component="input"] > input:focus))
+    [data-suna-part="cell"][data-active] {
+    border-color: var(--suna-color-border-focus);
+  }
+
+  :where(
+    [data-suna-component="otp-input"]:has(> [data-suna-component="input"] > input:focus-visible)
+  ) {
+    outline: var(--suna-primitive-shadow-shadow-focus-width-de-er) solid
+      var(--suna-color-border-focus);
+    outline-offset: var(--suna-primitive-shadow-shadow-focus-offset-de-er);
+  }
+
+  :where([data-suna-component="otp-input"]:has(> [data-suna-component="input"] > input:invalid))
+    [data-suna-part="cell"],
+  :where(
+      [data-suna-component="otp-input"]:has(
+        > [data-suna-component="input"] > input[aria-invalid="true"]
+      )
+    )
+    [data-suna-part="cell"] {
+    border-color: var(--suna-color-status-error-foreground);
+    transition: none;
+  }
+
+  :where([data-suna-component="otp-input"]:has(> [data-suna-component="input"] > input:disabled))
+    [data-suna-part="cell"] {
+    border-color: var(--suna-color-border-disabled);
+    background-color: var(--suna-color-surface-disabled);
+    color: var(--suna-color-foreground-disabled);
+    transition: none;
+  }
+
+  :where([data-suna-component="otp-input"]:has(> [data-suna-component="input"] > input[readonly]))
+    [data-suna-part="cell"] {
+    background-color: var(--suna-color-background-subtle);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :where([data-suna-component="otp-input"] [data-suna-part="cell"]) {
+      transition: none;
+    }
+  }
+
+  @media (forced-colors: active) {
+    :where([data-suna-component="otp-input"] [data-suna-part="cell"]) {
+      border-color: FieldText;
+    }
+
+    :where(
+      [data-suna-component="otp-input"]:has(> [data-suna-component="input"] > input:focus-visible)
+    ) {
+      outline-color: Highlight;
+    }
+
+    :where([data-suna-component="otp-input"]:has(> [data-suna-component="input"] > input:disabled))
+      [data-suna-part="cell"] {
+      border-color: GrayText;
+      color: GrayText;
+    }
+  }
+}

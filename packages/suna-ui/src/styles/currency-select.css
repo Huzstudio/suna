@@ -1,0 +1,13 @@
+@layer suna.components {
+  :where([data-suna-component="currency-select"]) {
+    display: inline-grid;
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    vertical-align: middle;
+  }
+
+  :where([data-suna-component="currency-select"] > [data-suna-component="select"]) {
+    min-inline-size: 0;
+    max-inline-size: 100%;
+  }
+}

@@ -1,0 +1,62 @@
+@layer suna.components {
+  :where([data-suna-component="spinner"]) {
+    --_spinner-diameter: var(--suna-component-sizing-spinner-size-sm);
+    --_spinner-stroke: var(--suna-component-sizing-spinner-stroke-sm);
+    display: inline-flex;
+    align-items: center;
+    gap: var(--suna-semantic-spacing-space-xs-px);
+    max-inline-size: 100%;
+  }
+
+  :where([data-suna-component="spinner"][data-size="2xs"]) {
+    --_spinner-diameter: var(--suna-component-sizing-spinner-size-2xs);
+    --_spinner-stroke: var(--suna-component-sizing-spinner-stroke-2xs);
+  }
+  :where([data-suna-component="spinner"][data-size="xs"]) {
+    --_spinner-diameter: var(--suna-component-sizing-spinner-size-xs);
+    --_spinner-stroke: var(--suna-component-sizing-spinner-stroke-xs);
+  }
+  :where([data-suna-component="spinner"][data-size="md"]) {
+    --_spinner-diameter: var(--suna-component-sizing-spinner-size-md);
+    --_spinner-stroke: var(--suna-component-sizing-spinner-stroke-md);
+  }
+  :where([data-suna-component="spinner"][data-size="lg"]) {
+    --_spinner-diameter: var(--suna-component-sizing-spinner-size-lg);
+    --_spinner-stroke: var(--suna-component-sizing-spinner-stroke-lg);
+  }
+  :where([data-suna-component="spinner"][data-size="xl"]) {
+    --_spinner-diameter: var(--suna-component-sizing-spinner-size-xl);
+    --_spinner-stroke: var(--suna-component-sizing-spinner-stroke-xl);
+  }
+
+  :where([data-suna-component="spinner"] > [data-slot="indicator"]) {
+    box-sizing: border-box;
+    flex: none;
+    inline-size: var(--_spinner-diameter);
+    block-size: var(--_spinner-diameter);
+    border: var(--_spinner-stroke) solid currentColor;
+    border-inline-end-style: none;
+    border-radius: 50%;
+  }
+
+  :where([data-suna-component="spinner"] > [data-slot="label"]) {
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+    font: var(--suna-semantic-typography-body-md);
+    letter-spacing: var(--suna-theme-typography-body-md-letter-spacing);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    :where([data-suna-component="spinner"] > [data-slot="indicator"]) {
+      animation: suna-spinner-rotate
+        var(--suna-semantic-motion-motion-semantic-continuous-duration-ms)
+        var(--suna-semantic-motion-motion-semantic-continuous-easing) infinite;
+    }
+  }
+
+  @keyframes suna-spinner-rotate {
+    to {
+      transform: rotate(1turn);
+    }
+  }
+}

@@ -1,0 +1,61 @@
+@layer suna.components {
+  :where([data-suna-component="payment-status"]) {
+    display: inline-flex;
+    max-inline-size: 100%;
+  }
+
+  [data-suna-component="payment-status"][data-status="authorization-pending"]
+    [data-suna-component="badge"],
+  [data-suna-component="payment-status"][data-status="capture-pending"]
+    [data-suna-component="badge"],
+  [data-suna-component="payment-status"][data-status="cancel-pending"]
+    [data-suna-component="badge"] {
+    --badge-foreground: light-dark(
+      var(--suna-semantic-color-light-payment-pending),
+      var(--suna-semantic-color-dark-payment-pending)
+    );
+  }
+
+  [data-suna-component="payment-status"][data-status="authorized"] [data-suna-component="badge"] {
+    --badge-foreground: light-dark(
+      var(--suna-semantic-color-light-payment-authorized),
+      var(--suna-semantic-color-dark-payment-authorized)
+    );
+  }
+
+  [data-suna-component="payment-status"][data-status="captured"] [data-suna-component="badge"] {
+    --badge-foreground: light-dark(
+      var(--suna-semantic-color-light-payment-succeeded),
+      var(--suna-semantic-color-dark-payment-succeeded)
+    );
+  }
+
+  [data-suna-component="payment-status"][data-status="partially-refunded"]
+    [data-suna-component="badge"] {
+    --badge-foreground: light-dark(
+      var(--suna-semantic-color-light-payment-partial-refund),
+      var(--suna-semantic-color-dark-payment-partial-refund)
+    );
+  }
+
+  [data-suna-component="payment-status"][data-status="refunded"] [data-suna-component="badge"] {
+    --badge-foreground: light-dark(
+      var(--suna-semantic-color-light-payment-refunded),
+      var(--suna-semantic-color-dark-payment-refunded)
+    );
+  }
+
+  [data-suna-component="payment-status"][data-status="cancelled"] [data-suna-component="badge"] {
+    --badge-foreground: light-dark(
+      var(--suna-semantic-color-light-payment-canceled),
+      var(--suna-semantic-color-dark-payment-canceled)
+    );
+  }
+
+  [data-suna-component="payment-status"][data-status="failed"] [data-suna-component="badge"] {
+    --badge-foreground: light-dark(
+      var(--suna-semantic-color-light-payment-failed),
+      var(--suna-semantic-color-dark-payment-failed)
+    );
+  }
+}

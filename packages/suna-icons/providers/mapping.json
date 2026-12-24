@@ -1,0 +1,2671 @@
+{
+  "accessibility": {
+    "filled": "ionicons/accessibility.svg",
+    "outline": "ionicons/accessibility-outline.svg",
+    "sharp": "ionicons/accessibility-sharp.svg"
+  },
+  "add": {
+    "filled": "ionicons/add.svg",
+    "outline": "ionicons/add-outline.svg",
+    "sharp": "ionicons/add-sharp.svg"
+  },
+  "add-circle": {
+    "filled": "ionicons/add-circle.svg",
+    "outline": "ionicons/add-circle-outline.svg",
+    "sharp": "ionicons/add-circle-sharp.svg"
+  },
+  "airplane": {
+    "filled": "ionicons/airplane.svg",
+    "outline": "ionicons/airplane-outline.svg",
+    "sharp": "ionicons/airplane-sharp.svg"
+  },
+  "alarm": {
+    "filled": "ionicons/alarm.svg",
+    "outline": "ionicons/alarm-outline.svg",
+    "sharp": "ionicons/alarm-sharp.svg"
+  },
+  "albums": {
+    "filled": "ionicons/albums.svg",
+    "outline": "ionicons/albums-outline.svg",
+    "sharp": "ionicons/albums-sharp.svg"
+  },
+  "alert": {
+    "filled": "ionicons/alert.svg",
+    "outline": "ionicons/alert-outline.svg",
+    "sharp": "ionicons/alert-sharp.svg"
+  },
+  "alert-circle": {
+    "filled": "ionicons/alert-circle.svg",
+    "outline": "ionicons/alert-circle-outline.svg",
+    "sharp": "ionicons/alert-circle-sharp.svg"
+  },
+  "american-football": {
+    "filled": "ionicons/american-football.svg",
+    "outline": "ionicons/american-football-outline.svg",
+    "sharp": "ionicons/american-football-sharp.svg"
+  },
+  "analytics": {
+    "filled": "ionicons/analytics.svg",
+    "outline": "ionicons/analytics-outline.svg",
+    "sharp": "ionicons/analytics-sharp.svg"
+  },
+  "aperture": {
+    "filled": "ionicons/aperture.svg",
+    "outline": "ionicons/aperture-outline.svg",
+    "sharp": "ionicons/aperture-sharp.svg"
+  },
+  "apps": {
+    "filled": "ionicons/apps.svg",
+    "outline": "ionicons/apps-outline.svg",
+    "sharp": "ionicons/apps-sharp.svg"
+  },
+  "archive": {
+    "filled": "ionicons/archive.svg",
+    "outline": "ionicons/archive-outline.svg",
+    "sharp": "ionicons/archive-sharp.svg"
+  },
+  "arrow-down": {
+    "filled": "ionicons/arrow-down.svg",
+    "outline": "ionicons/arrow-down-outline.svg",
+    "sharp": "ionicons/arrow-down-sharp.svg"
+  },
+  "arrow-down-circle": {
+    "filled": "ionicons/arrow-down-circle.svg",
+    "outline": "ionicons/arrow-down-circle-outline.svg",
+    "sharp": "ionicons/arrow-down-circle-sharp.svg"
+  },
+  "arrow-down-left-box": {
+    "filled": "ionicons/arrow-down-left-box.svg",
+    "outline": "ionicons/arrow-down-left-box-outline.svg",
+    "sharp": "ionicons/arrow-down-left-box-sharp.svg"
+  },
+  "arrow-down-right-box": {
+    "filled": "ionicons/arrow-down-right-box.svg",
+    "outline": "ionicons/arrow-down-right-box-outline.svg",
+    "sharp": "ionicons/arrow-down-right-box-sharp.svg"
+  },
+  "arrow-left": {
+    "filled": "ionicons/arrow-back.svg",
+    "outline": "ionicons/arrow-back-outline.svg",
+    "sharp": "ionicons/arrow-back-sharp.svg"
+  },
+  "arrow-left-circle": {
+    "filled": "ionicons/arrow-back-circle.svg",
+    "outline": "ionicons/arrow-back-circle-outline.svg",
+    "sharp": "ionicons/arrow-back-circle-sharp.svg"
+  },
+  "arrow-redo": {
+    "filled": "ionicons/arrow-redo.svg",
+    "outline": "ionicons/arrow-redo-outline.svg",
+    "sharp": "ionicons/arrow-redo-sharp.svg"
+  },
+  "arrow-redo-circle": {
+    "filled": "ionicons/arrow-redo-circle.svg",
+    "outline": "ionicons/arrow-redo-circle-outline.svg",
+    "sharp": "ionicons/arrow-redo-circle-sharp.svg"
+  },
+  "arrow-right": {
+    "filled": "ionicons/arrow-forward.svg",
+    "outline": "custom/arrow-right-outline.svg",
+    "sharp": "ionicons/arrow-forward-sharp.svg"
+  },
+  "arrow-right-circle": {
+    "filled": "ionicons/arrow-forward-circle.svg",
+    "outline": "ionicons/arrow-forward-circle-outline.svg",
+    "sharp": "ionicons/arrow-forward-circle-sharp.svg"
+  },
+  "arrow-undo": {
+    "filled": "ionicons/arrow-undo.svg",
+    "outline": "ionicons/arrow-undo-outline.svg",
+    "sharp": "ionicons/arrow-undo-sharp.svg"
+  },
+  "arrow-undo-circle": {
+    "filled": "ionicons/arrow-undo-circle.svg",
+    "outline": "ionicons/arrow-undo-circle-outline.svg",
+    "sharp": "ionicons/arrow-undo-circle-sharp.svg"
+  },
+  "arrow-up": {
+    "filled": "ionicons/arrow-up.svg",
+    "outline": "ionicons/arrow-up-outline.svg",
+    "sharp": "ionicons/arrow-up-sharp.svg"
+  },
+  "arrow-up-circle": {
+    "filled": "ionicons/arrow-up-circle.svg",
+    "outline": "ionicons/arrow-up-circle-outline.svg",
+    "sharp": "ionicons/arrow-up-circle-sharp.svg"
+  },
+  "arrow-up-left-box": {
+    "filled": "ionicons/arrow-up-left-box.svg",
+    "outline": "ionicons/arrow-up-left-box-outline.svg",
+    "sharp": "ionicons/arrow-up-left-box-sharp.svg"
+  },
+  "arrow-up-right-box": {
+    "filled": "ionicons/arrow-up-right-box.svg",
+    "outline": "ionicons/arrow-up-right-box-outline.svg",
+    "sharp": "ionicons/arrow-up-right-box-sharp.svg"
+  },
+  "at": {
+    "filled": "ionicons/at.svg",
+    "outline": "ionicons/at-outline.svg",
+    "sharp": "ionicons/at-sharp.svg"
+  },
+  "at-circle": {
+    "filled": "ionicons/at-circle.svg",
+    "outline": "ionicons/at-circle-outline.svg",
+    "sharp": "ionicons/at-circle-sharp.svg"
+  },
+  "attach": {
+    "filled": "ionicons/attach.svg",
+    "outline": "ionicons/attach-outline.svg",
+    "sharp": "ionicons/attach-sharp.svg"
+  },
+  "backspace": {
+    "filled": "ionicons/backspace.svg",
+    "outline": "ionicons/backspace-outline.svg",
+    "sharp": "ionicons/backspace-sharp.svg"
+  },
+  "bag": {
+    "filled": "ionicons/bag.svg",
+    "outline": "ionicons/bag-outline.svg",
+    "sharp": "ionicons/bag-sharp.svg"
+  },
+  "bag-add": {
+    "filled": "ionicons/bag-add.svg",
+    "outline": "ionicons/bag-add-outline.svg",
+    "sharp": "ionicons/bag-add-sharp.svg"
+  },
+  "bag-check": {
+    "filled": "ionicons/bag-check.svg",
+    "outline": "ionicons/bag-check-outline.svg",
+    "sharp": "ionicons/bag-check-sharp.svg"
+  },
+  "bag-handle": {
+    "filled": "ionicons/bag-handle.svg",
+    "outline": "ionicons/bag-handle-outline.svg",
+    "sharp": "ionicons/bag-handle-sharp.svg"
+  },
+  "bag-remove": {
+    "filled": "ionicons/bag-remove.svg",
+    "outline": "ionicons/bag-remove-outline.svg",
+    "sharp": "ionicons/bag-remove-sharp.svg"
+  },
+  "balloon": {
+    "filled": "ionicons/balloon.svg",
+    "outline": "ionicons/balloon-outline.svg",
+    "sharp": "ionicons/balloon-sharp.svg"
+  },
+  "ban": {
+    "filled": "ionicons/ban.svg",
+    "outline": "ionicons/ban-outline.svg",
+    "sharp": "ionicons/ban-sharp.svg"
+  },
+  "bandage": {
+    "filled": "ionicons/bandage.svg",
+    "outline": "ionicons/bandage-outline.svg",
+    "sharp": "ionicons/bandage-sharp.svg"
+  },
+  "bar-chart": {
+    "filled": "ionicons/bar-chart.svg",
+    "outline": "ionicons/bar-chart-outline.svg",
+    "sharp": "ionicons/bar-chart-sharp.svg"
+  },
+  "barbell": {
+    "filled": "ionicons/barbell.svg",
+    "outline": "ionicons/barbell-outline.svg",
+    "sharp": "ionicons/barbell-sharp.svg"
+  },
+  "barcode": {
+    "filled": "ionicons/barcode.svg",
+    "outline": "ionicons/barcode-outline.svg",
+    "sharp": "ionicons/barcode-sharp.svg"
+  },
+  "baseball": {
+    "filled": "ionicons/baseball.svg",
+    "outline": "ionicons/baseball-outline.svg",
+    "sharp": "ionicons/baseball-sharp.svg"
+  },
+  "basket": {
+    "filled": "ionicons/basket.svg",
+    "outline": "ionicons/basket-outline.svg",
+    "sharp": "ionicons/basket-sharp.svg"
+  },
+  "basketball": {
+    "filled": "ionicons/basketball.svg",
+    "outline": "ionicons/basketball-outline.svg",
+    "sharp": "ionicons/basketball-sharp.svg"
+  },
+  "battery-charging": {
+    "filled": "ionicons/battery-charging.svg",
+    "outline": "ionicons/battery-charging-outline.svg",
+    "sharp": "ionicons/battery-charging-sharp.svg"
+  },
+  "battery-dead": {
+    "filled": "ionicons/battery-dead.svg",
+    "outline": "ionicons/battery-dead-outline.svg",
+    "sharp": "ionicons/battery-dead-sharp.svg"
+  },
+  "battery-full": {
+    "filled": "ionicons/battery-full.svg",
+    "outline": "ionicons/battery-full-outline.svg",
+    "sharp": "ionicons/battery-full-sharp.svg"
+  },
+  "battery-half": {
+    "filled": "ionicons/battery-half.svg",
+    "outline": "ionicons/battery-half-outline.svg",
+    "sharp": "ionicons/battery-half-sharp.svg"
+  },
+  "beaker": {
+    "filled": "ionicons/beaker.svg",
+    "outline": "ionicons/beaker-outline.svg",
+    "sharp": "ionicons/beaker-sharp.svg"
+  },
+  "bed": {
+    "filled": "ionicons/bed.svg",
+    "outline": "ionicons/bed-outline.svg",
+    "sharp": "ionicons/bed-sharp.svg"
+  },
+  "beer": {
+    "filled": "ionicons/beer.svg",
+    "outline": "ionicons/beer-outline.svg",
+    "sharp": "ionicons/beer-sharp.svg"
+  },
+  "bicycle": {
+    "filled": "ionicons/bicycle.svg",
+    "outline": "ionicons/bicycle-outline.svg",
+    "sharp": "ionicons/bicycle-sharp.svg"
+  },
+  "binoculars": {
+    "filled": "ionicons/binoculars.svg",
+    "outline": "ionicons/binoculars-outline.svg",
+    "sharp": "ionicons/binoculars-sharp.svg"
+  },
+  "bluetooth": {
+    "filled": "ionicons/bluetooth.svg",
+    "outline": "ionicons/bluetooth-outline.svg",
+    "sharp": "ionicons/bluetooth-sharp.svg"
+  },
+  "boat": {
+    "filled": "ionicons/boat.svg",
+    "outline": "ionicons/boat-outline.svg",
+    "sharp": "ionicons/boat-sharp.svg"
+  },
+  "body": {
+    "filled": "ionicons/body.svg",
+    "outline": "ionicons/body-outline.svg",
+    "sharp": "ionicons/body-sharp.svg"
+  },
+  "bonfire": {
+    "filled": "ionicons/bonfire.svg",
+    "outline": "ionicons/bonfire-outline.svg",
+    "sharp": "ionicons/bonfire-sharp.svg"
+  },
+  "book": {
+    "filled": "ionicons/book.svg",
+    "outline": "ionicons/book-outline.svg",
+    "sharp": "ionicons/book-sharp.svg"
+  },
+  "bookmark": {
+    "filled": "ionicons/bookmark.svg",
+    "outline": "ionicons/bookmark-outline.svg",
+    "sharp": "ionicons/bookmark-sharp.svg"
+  },
+  "bookmarks": {
+    "filled": "ionicons/bookmarks.svg",
+    "outline": "ionicons/bookmarks-outline.svg",
+    "sharp": "ionicons/bookmarks-sharp.svg"
+  },
+  "bowling-ball": {
+    "filled": "ionicons/bowling-ball.svg",
+    "outline": "ionicons/bowling-ball-outline.svg",
+    "sharp": "ionicons/bowling-ball-sharp.svg"
+  },
+  "briefcase": {
+    "filled": "ionicons/briefcase.svg",
+    "outline": "ionicons/briefcase-outline.svg",
+    "sharp": "ionicons/briefcase-sharp.svg"
+  },
+  "browsers": {
+    "filled": "ionicons/browsers.svg",
+    "outline": "ionicons/browsers-outline.svg",
+    "sharp": "ionicons/browsers-sharp.svg"
+  },
+  "brush": {
+    "filled": "ionicons/brush.svg",
+    "outline": "ionicons/brush-outline.svg",
+    "sharp": "ionicons/brush-sharp.svg"
+  },
+  "bug": {
+    "filled": "ionicons/bug.svg",
+    "outline": "ionicons/bug-outline.svg",
+    "sharp": "ionicons/bug-sharp.svg"
+  },
+  "build": {
+    "filled": "ionicons/build.svg",
+    "outline": "ionicons/build-outline.svg",
+    "sharp": "ionicons/build-sharp.svg"
+  },
+  "bulb": {
+    "filled": "ionicons/bulb.svg",
+    "outline": "ionicons/bulb-outline.svg",
+    "sharp": "ionicons/bulb-sharp.svg"
+  },
+  "bus": {
+    "filled": "ionicons/bus.svg",
+    "outline": "ionicons/bus-outline.svg",
+    "sharp": "ionicons/bus-sharp.svg"
+  },
+  "business": {
+    "filled": "ionicons/business.svg",
+    "outline": "ionicons/business-outline.svg",
+    "sharp": "ionicons/business-sharp.svg"
+  },
+  "cafe": {
+    "filled": "ionicons/cafe.svg",
+    "outline": "ionicons/cafe-outline.svg",
+    "sharp": "ionicons/cafe-sharp.svg"
+  },
+  "calculator": {
+    "filled": "ionicons/calculator.svg",
+    "outline": "ionicons/calculator-outline.svg",
+    "sharp": "ionicons/calculator-sharp.svg"
+  },
+  "calendar": {
+    "filled": "ionicons/calendar.svg",
+    "outline": "ionicons/calendar-outline.svg",
+    "sharp": "ionicons/calendar-sharp.svg"
+  },
+  "calendar-clear": {
+    "filled": "ionicons/calendar-clear.svg",
+    "outline": "ionicons/calendar-clear-outline.svg",
+    "sharp": "ionicons/calendar-clear-sharp.svg"
+  },
+  "calendar-number": {
+    "filled": "ionicons/calendar-number.svg",
+    "outline": "ionicons/calendar-number-outline.svg",
+    "sharp": "ionicons/calendar-number-sharp.svg"
+  },
+  "call": {
+    "filled": "ionicons/call.svg",
+    "outline": "ionicons/call-outline.svg",
+    "sharp": "ionicons/call-sharp.svg"
+  },
+  "camera": {
+    "filled": "ionicons/camera.svg",
+    "outline": "ionicons/camera-outline.svg",
+    "sharp": "ionicons/camera-sharp.svg"
+  },
+  "camera-reverse": {
+    "filled": "ionicons/camera-reverse.svg",
+    "outline": "ionicons/camera-reverse-outline.svg",
+    "sharp": "ionicons/camera-reverse-sharp.svg"
+  },
+  "car": {
+    "filled": "ionicons/car.svg",
+    "outline": "ionicons/car-outline.svg",
+    "sharp": "ionicons/car-sharp.svg"
+  },
+  "car-sport": {
+    "filled": "ionicons/car-sport.svg",
+    "outline": "ionicons/car-sport-outline.svg",
+    "sharp": "ionicons/car-sport-sharp.svg"
+  },
+  "card": {
+    "filled": "ionicons/card.svg",
+    "outline": "ionicons/card-outline.svg",
+    "sharp": "ionicons/card-sharp.svg"
+  },
+  "caret-back": {
+    "filled": "ionicons/caret-back.svg",
+    "outline": "ionicons/caret-back-outline.svg",
+    "sharp": "ionicons/caret-back-sharp.svg"
+  },
+  "caret-back-circle": {
+    "filled": "ionicons/caret-back-circle.svg",
+    "outline": "ionicons/caret-back-circle-outline.svg",
+    "sharp": "ionicons/caret-back-circle-sharp.svg"
+  },
+  "caret-down": {
+    "filled": "ionicons/caret-down.svg",
+    "outline": "ionicons/caret-down-outline.svg",
+    "sharp": "ionicons/caret-down-sharp.svg"
+  },
+  "caret-down-circle": {
+    "filled": "ionicons/caret-down-circle.svg",
+    "outline": "ionicons/caret-down-circle-outline.svg",
+    "sharp": "ionicons/caret-down-circle-sharp.svg"
+  },
+  "caret-forward": {
+    "filled": "ionicons/caret-forward.svg",
+    "outline": "ionicons/caret-forward-outline.svg",
+    "sharp": "ionicons/caret-forward-sharp.svg"
+  },
+  "caret-forward-circle": {
+    "filled": "ionicons/caret-forward-circle.svg",
+    "outline": "ionicons/caret-forward-circle-outline.svg",
+    "sharp": "ionicons/caret-forward-circle-sharp.svg"
+  },
+  "caret-up": {
+    "filled": "ionicons/caret-up.svg",
+    "outline": "ionicons/caret-up-outline.svg",
+    "sharp": "ionicons/caret-up-sharp.svg"
+  },
+  "caret-up-circle": {
+    "filled": "ionicons/caret-up-circle.svg",
+    "outline": "ionicons/caret-up-circle-outline.svg",
+    "sharp": "ionicons/caret-up-circle-sharp.svg"
+  },
+  "cart": {
+    "filled": "ionicons/cart.svg",
+    "outline": "ionicons/cart-outline.svg",
+    "sharp": "ionicons/cart-sharp.svg"
+  },
+  "cash": {
+    "filled": "ionicons/cash.svg",
+    "outline": "ionicons/cash-outline.svg",
+    "sharp": "ionicons/cash-sharp.svg"
+  },
+  "cellular": {
+    "filled": "ionicons/cellular.svg",
+    "outline": "ionicons/cellular-outline.svg",
+    "sharp": "ionicons/cellular-sharp.svg"
+  },
+  "chatbox": {
+    "filled": "ionicons/chatbox.svg",
+    "outline": "ionicons/chatbox-outline.svg",
+    "sharp": "ionicons/chatbox-sharp.svg"
+  },
+  "chatbox-ellipses": {
+    "filled": "ionicons/chatbox-ellipses.svg",
+    "outline": "ionicons/chatbox-ellipses-outline.svg",
+    "sharp": "ionicons/chatbox-ellipses-sharp.svg"
+  },
+  "chatbubble": {
+    "filled": "ionicons/chatbubble.svg",
+    "outline": "ionicons/chatbubble-outline.svg",
+    "sharp": "ionicons/chatbubble-sharp.svg"
+  },
+  "chatbubble-ellipses": {
+    "filled": "ionicons/chatbubble-ellipses.svg",
+    "outline": "ionicons/chatbubble-ellipses-outline.svg",
+    "sharp": "ionicons/chatbubble-ellipses-sharp.svg"
+  },
+  "chatbubbles": {
+    "filled": "ionicons/chatbubbles.svg",
+    "outline": "ionicons/chatbubbles-outline.svg",
+    "sharp": "ionicons/chatbubbles-sharp.svg"
+  },
+  "checkbox": {
+    "filled": "ionicons/checkbox.svg",
+    "outline": "ionicons/checkbox-outline.svg",
+    "sharp": "ionicons/checkbox-sharp.svg"
+  },
+  "checkmark": {
+    "filled": "ionicons/checkmark.svg",
+    "outline": "ionicons/checkmark-outline.svg",
+    "sharp": "ionicons/checkmark-sharp.svg"
+  },
+  "checkmark-circle": {
+    "filled": "ionicons/checkmark-circle.svg",
+    "outline": "ionicons/checkmark-circle-outline.svg",
+    "sharp": "ionicons/checkmark-circle-sharp.svg"
+  },
+  "checkmark-done": {
+    "filled": "ionicons/checkmark-done.svg",
+    "outline": "ionicons/checkmark-done-outline.svg",
+    "sharp": "ionicons/checkmark-done-sharp.svg"
+  },
+  "checkmark-done-circle": {
+    "filled": "ionicons/checkmark-done-circle.svg",
+    "outline": "ionicons/checkmark-done-circle-outline.svg",
+    "sharp": "ionicons/checkmark-done-circle-sharp.svg"
+  },
+  "chevron-back": {
+    "filled": "ionicons/chevron-back.svg",
+    "outline": "ionicons/chevron-back-outline.svg",
+    "sharp": "ionicons/chevron-back-sharp.svg"
+  },
+  "chevron-back-circle": {
+    "filled": "ionicons/chevron-back-circle.svg",
+    "outline": "ionicons/chevron-back-circle-outline.svg",
+    "sharp": "ionicons/chevron-back-circle-sharp.svg"
+  },
+  "chevron-collapse": {
+    "filled": "ionicons/chevron-collapse.svg",
+    "outline": "ionicons/chevron-collapse-outline.svg",
+    "sharp": "ionicons/chevron-collapse-sharp.svg"
+  },
+  "chevron-down": {
+    "filled": "ionicons/chevron-down.svg",
+    "outline": "ionicons/chevron-down-outline.svg",
+    "sharp": "ionicons/chevron-down-sharp.svg"
+  },
+  "chevron-down-circle": {
+    "filled": "ionicons/chevron-down-circle.svg",
+    "outline": "ionicons/chevron-down-circle-outline.svg",
+    "sharp": "ionicons/chevron-down-circle-sharp.svg"
+  },
+  "chevron-expand": {
+    "filled": "ionicons/chevron-expand.svg",
+    "outline": "ionicons/chevron-expand-outline.svg",
+    "sharp": "ionicons/chevron-expand-sharp.svg"
+  },
+  "chevron-forward": {
+    "filled": "ionicons/chevron-forward.svg",
+    "outline": "ionicons/chevron-forward-outline.svg",
+    "sharp": "ionicons/chevron-forward-sharp.svg"
+  },
+  "chevron-forward-circle": {
+    "filled": "ionicons/chevron-forward-circle.svg",
+    "outline": "ionicons/chevron-forward-circle-outline.svg",
+    "sharp": "ionicons/chevron-forward-circle-sharp.svg"
+  },
+  "chevron-up": {
+    "filled": "ionicons/chevron-up.svg",
+    "outline": "ionicons/chevron-up-outline.svg",
+    "sharp": "ionicons/chevron-up-sharp.svg"
+  },
+  "chevron-up-circle": {
+    "filled": "ionicons/chevron-up-circle.svg",
+    "outline": "ionicons/chevron-up-circle-outline.svg",
+    "sharp": "ionicons/chevron-up-circle-sharp.svg"
+  },
+  "clipboard": {
+    "filled": "ionicons/clipboard.svg",
+    "outline": "ionicons/clipboard-outline.svg",
+    "sharp": "ionicons/clipboard-sharp.svg"
+  },
+  "close": {
+    "filled": "ionicons/close.svg",
+    "outline": "ionicons/close-outline.svg",
+    "sharp": "ionicons/close-sharp.svg"
+  },
+  "close-circle": {
+    "filled": "ionicons/close-circle.svg",
+    "outline": "ionicons/close-circle-outline.svg",
+    "sharp": "ionicons/close-circle-sharp.svg"
+  },
+  "cloud": {
+    "filled": "ionicons/cloud.svg",
+    "outline": "ionicons/cloud-outline.svg",
+    "sharp": "ionicons/cloud-sharp.svg"
+  },
+  "cloud-circle": {
+    "filled": "ionicons/cloud-circle.svg",
+    "outline": "ionicons/cloud-circle-outline.svg",
+    "sharp": "ionicons/cloud-circle-sharp.svg"
+  },
+  "cloud-done": {
+    "filled": "ionicons/cloud-done.svg",
+    "outline": "ionicons/cloud-done-outline.svg",
+    "sharp": "ionicons/cloud-done-sharp.svg"
+  },
+  "cloud-download": {
+    "filled": "ionicons/cloud-download.svg",
+    "outline": "ionicons/cloud-download-outline.svg",
+    "sharp": "ionicons/cloud-download-sharp.svg"
+  },
+  "cloud-offline": {
+    "filled": "ionicons/cloud-offline.svg",
+    "outline": "ionicons/cloud-offline-outline.svg",
+    "sharp": "ionicons/cloud-offline-sharp.svg"
+  },
+  "cloud-upload": {
+    "filled": "ionicons/cloud-upload.svg",
+    "outline": "ionicons/cloud-upload-outline.svg",
+    "sharp": "ionicons/cloud-upload-sharp.svg"
+  },
+  "cloudy": {
+    "filled": "ionicons/cloudy.svg",
+    "outline": "ionicons/cloudy-outline.svg",
+    "sharp": "ionicons/cloudy-sharp.svg"
+  },
+  "cloudy-night": {
+    "filled": "ionicons/cloudy-night.svg",
+    "outline": "ionicons/cloudy-night-outline.svg",
+    "sharp": "ionicons/cloudy-night-sharp.svg"
+  },
+  "code": {
+    "filled": "ionicons/code.svg",
+    "outline": "ionicons/code-outline.svg",
+    "sharp": "ionicons/code-sharp.svg"
+  },
+  "code-download": {
+    "filled": "ionicons/code-download.svg",
+    "outline": "ionicons/code-download-outline.svg",
+    "sharp": "ionicons/code-download-sharp.svg"
+  },
+  "code-slash": {
+    "filled": "ionicons/code-slash.svg",
+    "outline": "ionicons/code-slash-outline.svg",
+    "sharp": "ionicons/code-slash-sharp.svg"
+  },
+  "code-working": {
+    "filled": "ionicons/code-working.svg",
+    "outline": "ionicons/code-working-outline.svg",
+    "sharp": "ionicons/code-working-sharp.svg"
+  },
+  "cog": {
+    "filled": "ionicons/cog.svg",
+    "outline": "ionicons/cog-outline.svg",
+    "sharp": "ionicons/cog-sharp.svg"
+  },
+  "color-fill": {
+    "filled": "ionicons/color-fill.svg",
+    "outline": "ionicons/color-fill-outline.svg",
+    "sharp": "ionicons/color-fill-sharp.svg"
+  },
+  "color-filter": {
+    "filled": "ionicons/color-filter.svg",
+    "outline": "ionicons/color-filter-outline.svg",
+    "sharp": "ionicons/color-filter-sharp.svg"
+  },
+  "color-palette": {
+    "filled": "ionicons/color-palette.svg",
+    "outline": "ionicons/color-palette-outline.svg",
+    "sharp": "ionicons/color-palette-sharp.svg"
+  },
+  "color-wand": {
+    "filled": "ionicons/color-wand.svg",
+    "outline": "ionicons/color-wand-outline.svg",
+    "sharp": "ionicons/color-wand-sharp.svg"
+  },
+  "compass": {
+    "filled": "ionicons/compass.svg",
+    "outline": "ionicons/compass-outline.svg",
+    "sharp": "ionicons/compass-sharp.svg"
+  },
+  "construct": {
+    "filled": "ionicons/construct.svg",
+    "outline": "ionicons/construct-outline.svg",
+    "sharp": "ionicons/construct-sharp.svg"
+  },
+  "contract": {
+    "filled": "ionicons/contract.svg",
+    "outline": "ionicons/contract-outline.svg",
+    "sharp": "ionicons/contract-sharp.svg"
+  },
+  "contrast": {
+    "filled": "ionicons/contrast.svg",
+    "outline": "ionicons/contrast-outline.svg",
+    "sharp": "ionicons/contrast-sharp.svg"
+  },
+  "copy": {
+    "filled": "ionicons/copy.svg",
+    "outline": "ionicons/copy-outline.svg",
+    "sharp": "ionicons/copy-sharp.svg"
+  },
+  "create": {
+    "filled": "ionicons/create.svg",
+    "outline": "ionicons/create-outline.svg",
+    "sharp": "ionicons/create-sharp.svg"
+  },
+  "crop": {
+    "filled": "ionicons/crop.svg",
+    "outline": "ionicons/crop-outline.svg",
+    "sharp": "ionicons/crop-sharp.svg"
+  },
+  "cube": {
+    "filled": "ionicons/cube.svg",
+    "outline": "ionicons/cube-outline.svg",
+    "sharp": "ionicons/cube-sharp.svg"
+  },
+  "cut": {
+    "filled": "ionicons/cut.svg",
+    "outline": "ionicons/cut-outline.svg",
+    "sharp": "ionicons/cut-sharp.svg"
+  },
+  "desktop": {
+    "filled": "ionicons/desktop.svg",
+    "outline": "ionicons/desktop-outline.svg",
+    "sharp": "ionicons/desktop-sharp.svg"
+  },
+  "diamond": {
+    "filled": "ionicons/diamond.svg",
+    "outline": "ionicons/diamond-outline.svg",
+    "sharp": "ionicons/diamond-sharp.svg"
+  },
+  "dice": {
+    "filled": "ionicons/dice.svg",
+    "outline": "ionicons/dice-outline.svg",
+    "sharp": "ionicons/dice-sharp.svg"
+  },
+  "disc": {
+    "filled": "ionicons/disc.svg",
+    "outline": "ionicons/disc-outline.svg",
+    "sharp": "ionicons/disc-sharp.svg"
+  },
+  "document": {
+    "filled": "ionicons/document.svg",
+    "outline": "ionicons/document-outline.svg",
+    "sharp": "ionicons/document-sharp.svg"
+  },
+  "document-attach": {
+    "filled": "ionicons/document-attach.svg",
+    "outline": "ionicons/document-attach-outline.svg",
+    "sharp": "ionicons/document-attach-sharp.svg"
+  },
+  "document-lock": {
+    "filled": "ionicons/document-lock.svg",
+    "outline": "ionicons/document-lock-outline.svg",
+    "sharp": "ionicons/document-lock-sharp.svg"
+  },
+  "document-text": {
+    "filled": "ionicons/document-text.svg",
+    "outline": "ionicons/document-text-outline.svg",
+    "sharp": "ionicons/document-text-sharp.svg"
+  },
+  "documents": {
+    "filled": "ionicons/documents.svg",
+    "outline": "ionicons/documents-outline.svg",
+    "sharp": "ionicons/documents-sharp.svg"
+  },
+  "download": {
+    "filled": "ionicons/download.svg",
+    "outline": "ionicons/download-outline.svg",
+    "sharp": "ionicons/download-sharp.svg"
+  },
+  "duplicate": {
+    "filled": "ionicons/duplicate.svg",
+    "outline": "ionicons/duplicate-outline.svg",
+    "sharp": "ionicons/duplicate-sharp.svg"
+  },
+  "ear": {
+    "filled": "ionicons/ear.svg",
+    "outline": "ionicons/ear-outline.svg",
+    "sharp": "ionicons/ear-sharp.svg"
+  },
+  "earth": {
+    "filled": "ionicons/earth.svg",
+    "outline": "ionicons/earth-outline.svg",
+    "sharp": "ionicons/earth-sharp.svg"
+  },
+  "easel": {
+    "filled": "ionicons/easel.svg",
+    "outline": "ionicons/easel-outline.svg",
+    "sharp": "ionicons/easel-sharp.svg"
+  },
+  "egg": {
+    "filled": "ionicons/egg.svg",
+    "outline": "ionicons/egg-outline.svg",
+    "sharp": "ionicons/egg-sharp.svg"
+  },
+  "ellipse": {
+    "filled": "ionicons/ellipse.svg",
+    "outline": "ionicons/ellipse-outline.svg",
+    "sharp": "ionicons/ellipse-sharp.svg"
+  },
+  "ellipsis-horizontal": {
+    "filled": "ionicons/ellipsis-horizontal.svg",
+    "outline": "ionicons/ellipsis-horizontal-outline.svg",
+    "sharp": "ionicons/ellipsis-horizontal-sharp.svg"
+  },
+  "ellipsis-horizontal-circle": {
+    "filled": "ionicons/ellipsis-horizontal-circle.svg",
+    "outline": "ionicons/ellipsis-horizontal-circle-outline.svg",
+    "sharp": "ionicons/ellipsis-horizontal-circle-sharp.svg"
+  },
+  "ellipsis-vertical": {
+    "filled": "ionicons/ellipsis-vertical.svg",
+    "outline": "ionicons/ellipsis-vertical-outline.svg",
+    "sharp": "ionicons/ellipsis-vertical-sharp.svg"
+  },
+  "ellipsis-vertical-circle": {
+    "filled": "ionicons/ellipsis-vertical-circle.svg",
+    "outline": "ionicons/ellipsis-vertical-circle-outline.svg",
+    "sharp": "ionicons/ellipsis-vertical-circle-sharp.svg"
+  },
+  "enter": {
+    "filled": "ionicons/enter.svg",
+    "outline": "ionicons/enter-outline.svg",
+    "sharp": "ionicons/enter-sharp.svg"
+  },
+  "exit": {
+    "filled": "ionicons/exit.svg",
+    "outline": "ionicons/exit-outline.svg",
+    "sharp": "ionicons/exit-sharp.svg"
+  },
+  "expand": {
+    "filled": "ionicons/expand.svg",
+    "outline": "ionicons/expand-outline.svg",
+    "sharp": "ionicons/expand-sharp.svg"
+  },
+  "extension-puzzle": {
+    "filled": "ionicons/extension-puzzle.svg",
+    "outline": "ionicons/extension-puzzle-outline.svg",
+    "sharp": "ionicons/extension-puzzle-sharp.svg"
+  },
+  "eye": {
+    "filled": "ionicons/eye.svg",
+    "outline": "ionicons/eye-outline.svg",
+    "sharp": "ionicons/eye-sharp.svg"
+  },
+  "eye-off": {
+    "filled": "ionicons/eye-off.svg",
+    "outline": "ionicons/eye-off-outline.svg",
+    "sharp": "ionicons/eye-off-sharp.svg"
+  },
+  "eyedrop": {
+    "filled": "ionicons/eyedrop.svg",
+    "outline": "ionicons/eyedrop-outline.svg",
+    "sharp": "ionicons/eyedrop-sharp.svg"
+  },
+  "fast-food": {
+    "filled": "ionicons/fast-food.svg",
+    "outline": "ionicons/fast-food-outline.svg",
+    "sharp": "ionicons/fast-food-sharp.svg"
+  },
+  "female": {
+    "filled": "ionicons/female.svg",
+    "outline": "ionicons/female-outline.svg",
+    "sharp": "ionicons/female-sharp.svg"
+  },
+  "file-tray": {
+    "filled": "ionicons/file-tray.svg",
+    "outline": "ionicons/file-tray-outline.svg",
+    "sharp": "ionicons/file-tray-sharp.svg"
+  },
+  "file-tray-full": {
+    "filled": "ionicons/file-tray-full.svg",
+    "outline": "ionicons/file-tray-full-outline.svg",
+    "sharp": "ionicons/file-tray-full-sharp.svg"
+  },
+  "file-tray-stacked": {
+    "filled": "ionicons/file-tray-stacked.svg",
+    "outline": "ionicons/file-tray-stacked-outline.svg",
+    "sharp": "ionicons/file-tray-stacked-sharp.svg"
+  },
+  "film": {
+    "filled": "ionicons/film.svg",
+    "outline": "ionicons/film-outline.svg",
+    "sharp": "ionicons/film-sharp.svg"
+  },
+  "filter": {
+    "filled": "ionicons/filter.svg",
+    "outline": "ionicons/filter-outline.svg",
+    "sharp": "ionicons/filter-sharp.svg"
+  },
+  "filter-circle": {
+    "filled": "ionicons/filter-circle.svg",
+    "outline": "ionicons/filter-circle-outline.svg",
+    "sharp": "ionicons/filter-circle-sharp.svg"
+  },
+  "finger-print": {
+    "filled": "ionicons/finger-print.svg",
+    "outline": "ionicons/finger-print-outline.svg",
+    "sharp": "ionicons/finger-print-sharp.svg"
+  },
+  "fish": {
+    "filled": "ionicons/fish.svg",
+    "outline": "ionicons/fish-outline.svg",
+    "sharp": "ionicons/fish-sharp.svg"
+  },
+  "fitness": {
+    "filled": "ionicons/fitness.svg",
+    "outline": "ionicons/fitness-outline.svg",
+    "sharp": "ionicons/fitness-sharp.svg"
+  },
+  "flag": {
+    "filled": "ionicons/flag.svg",
+    "outline": "ionicons/flag-outline.svg",
+    "sharp": "ionicons/flag-sharp.svg"
+  },
+  "flame": {
+    "filled": "ionicons/flame.svg",
+    "outline": "ionicons/flame-outline.svg",
+    "sharp": "ionicons/flame-sharp.svg"
+  },
+  "flash": {
+    "filled": "ionicons/flash.svg",
+    "outline": "ionicons/flash-outline.svg",
+    "sharp": "ionicons/flash-sharp.svg"
+  },
+  "flash-off": {
+    "filled": "ionicons/flash-off.svg",
+    "outline": "ionicons/flash-off-outline.svg",
+    "sharp": "ionicons/flash-off-sharp.svg"
+  },
+  "flashlight": {
+    "filled": "ionicons/flashlight.svg",
+    "outline": "ionicons/flashlight-outline.svg",
+    "sharp": "ionicons/flashlight-sharp.svg"
+  },
+  "flask": {
+    "filled": "ionicons/flask.svg",
+    "outline": "ionicons/flask-outline.svg",
+    "sharp": "ionicons/flask-sharp.svg"
+  },
+  "flower": {
+    "filled": "ionicons/flower.svg",
+    "outline": "ionicons/flower-outline.svg",
+    "sharp": "ionicons/flower-sharp.svg"
+  },
+  "folder": {
+    "filled": "ionicons/folder.svg",
+    "outline": "ionicons/folder-outline.svg",
+    "sharp": "ionicons/folder-sharp.svg"
+  },
+  "folder-open": {
+    "filled": "ionicons/folder-open.svg",
+    "outline": "ionicons/folder-open-outline.svg",
+    "sharp": "ionicons/folder-open-sharp.svg"
+  },
+  "football": {
+    "filled": "ionicons/football.svg",
+    "outline": "ionicons/football-outline.svg",
+    "sharp": "ionicons/football-sharp.svg"
+  },
+  "footsteps": {
+    "filled": "ionicons/footsteps.svg",
+    "outline": "ionicons/footsteps-outline.svg",
+    "sharp": "ionicons/footsteps-sharp.svg"
+  },
+  "funnel": {
+    "filled": "ionicons/funnel.svg",
+    "outline": "ionicons/funnel-outline.svg",
+    "sharp": "ionicons/funnel-sharp.svg"
+  },
+  "game-controller": {
+    "filled": "ionicons/game-controller.svg",
+    "outline": "ionicons/game-controller-outline.svg",
+    "sharp": "ionicons/game-controller-sharp.svg"
+  },
+  "gift": {
+    "filled": "ionicons/gift.svg",
+    "outline": "ionicons/gift-outline.svg",
+    "sharp": "ionicons/gift-sharp.svg"
+  },
+  "git-branch": {
+    "filled": "ionicons/git-branch.svg",
+    "outline": "ionicons/git-branch-outline.svg",
+    "sharp": "ionicons/git-branch-sharp.svg"
+  },
+  "git-commit": {
+    "filled": "ionicons/git-commit.svg",
+    "outline": "ionicons/git-commit-outline.svg",
+    "sharp": "ionicons/git-commit-sharp.svg"
+  },
+  "git-compare": {
+    "filled": "ionicons/git-compare.svg",
+    "outline": "ionicons/git-compare-outline.svg",
+    "sharp": "ionicons/git-compare-sharp.svg"
+  },
+  "git-merge": {
+    "filled": "ionicons/git-merge.svg",
+    "outline": "ionicons/git-merge-outline.svg",
+    "sharp": "ionicons/git-merge-sharp.svg"
+  },
+  "git-network": {
+    "filled": "ionicons/git-network.svg",
+    "outline": "ionicons/git-network-outline.svg",
+    "sharp": "ionicons/git-network-sharp.svg"
+  },
+  "git-pull-request": {
+    "filled": "ionicons/git-pull-request.svg",
+    "outline": "ionicons/git-pull-request-outline.svg",
+    "sharp": "ionicons/git-pull-request-sharp.svg"
+  },
+  "glasses": {
+    "filled": "ionicons/glasses.svg",
+    "outline": "ionicons/glasses-outline.svg",
+    "sharp": "ionicons/glasses-sharp.svg"
+  },
+  "globe": {
+    "filled": "ionicons/globe.svg",
+    "outline": "ionicons/globe-outline.svg",
+    "sharp": "ionicons/globe-sharp.svg"
+  },
+  "golf": {
+    "filled": "ionicons/golf.svg",
+    "outline": "ionicons/golf-outline.svg",
+    "sharp": "ionicons/golf-sharp.svg"
+  },
+  "grid": {
+    "filled": "ionicons/grid.svg",
+    "outline": "ionicons/grid-outline.svg",
+    "sharp": "ionicons/grid-sharp.svg"
+  },
+  "hammer": {
+    "filled": "ionicons/hammer.svg",
+    "outline": "ionicons/hammer-outline.svg",
+    "sharp": "ionicons/hammer-sharp.svg"
+  },
+  "hand-left": {
+    "filled": "ionicons/hand-left.svg",
+    "outline": "ionicons/hand-left-outline.svg",
+    "sharp": "ionicons/hand-left-sharp.svg"
+  },
+  "hand-right": {
+    "filled": "ionicons/hand-right.svg",
+    "outline": "ionicons/hand-right-outline.svg",
+    "sharp": "ionicons/hand-right-sharp.svg"
+  },
+  "happy": {
+    "filled": "ionicons/happy.svg",
+    "outline": "ionicons/happy-outline.svg",
+    "sharp": "ionicons/happy-sharp.svg"
+  },
+  "hardware-chip": {
+    "filled": "ionicons/hardware-chip.svg",
+    "outline": "ionicons/hardware-chip-outline.svg",
+    "sharp": "ionicons/hardware-chip-sharp.svg"
+  },
+  "headset": {
+    "filled": "ionicons/headset.svg",
+    "outline": "ionicons/headset-outline.svg",
+    "sharp": "ionicons/headset-sharp.svg"
+  },
+  "heart": {
+    "filled": "ionicons/heart.svg",
+    "outline": "ionicons/heart-outline.svg",
+    "sharp": "ionicons/heart-sharp.svg"
+  },
+  "heart-circle": {
+    "filled": "ionicons/heart-circle.svg",
+    "outline": "ionicons/heart-circle-outline.svg",
+    "sharp": "ionicons/heart-circle-sharp.svg"
+  },
+  "heart-dislike": {
+    "filled": "ionicons/heart-dislike.svg",
+    "outline": "ionicons/heart-dislike-outline.svg",
+    "sharp": "ionicons/heart-dislike-sharp.svg"
+  },
+  "heart-dislike-circle": {
+    "filled": "ionicons/heart-dislike-circle.svg",
+    "outline": "ionicons/heart-dislike-circle-outline.svg",
+    "sharp": "ionicons/heart-dislike-circle-sharp.svg"
+  },
+  "heart-half": {
+    "filled": "ionicons/heart-half.svg",
+    "outline": "ionicons/heart-half-outline.svg",
+    "sharp": "ionicons/heart-half-sharp.svg"
+  },
+  "help": {
+    "filled": "ionicons/help.svg",
+    "outline": "ionicons/help-outline.svg",
+    "sharp": "ionicons/help-sharp.svg"
+  },
+  "help-buoy": {
+    "filled": "ionicons/help-buoy.svg",
+    "outline": "ionicons/help-buoy-outline.svg",
+    "sharp": "ionicons/help-buoy-sharp.svg"
+  },
+  "help-circle": {
+    "filled": "ionicons/help-circle.svg",
+    "outline": "ionicons/help-circle-outline.svg",
+    "sharp": "ionicons/help-circle-sharp.svg"
+  },
+  "home": {
+    "filled": "ionicons/home.svg",
+    "outline": "ionicons/home-outline.svg",
+    "sharp": "ionicons/home-sharp.svg"
+  },
+  "hourglass": {
+    "filled": "ionicons/hourglass.svg",
+    "outline": "ionicons/hourglass-outline.svg",
+    "sharp": "ionicons/hourglass-sharp.svg"
+  },
+  "ice-cream": {
+    "filled": "ionicons/ice-cream.svg",
+    "outline": "ionicons/ice-cream-outline.svg",
+    "sharp": "ionicons/ice-cream-sharp.svg"
+  },
+  "id-card": {
+    "filled": "ionicons/id-card.svg",
+    "outline": "ionicons/id-card-outline.svg",
+    "sharp": "ionicons/id-card-sharp.svg"
+  },
+  "image": {
+    "filled": "ionicons/image.svg",
+    "outline": "ionicons/image-outline.svg",
+    "sharp": "ionicons/image-sharp.svg"
+  },
+  "images": {
+    "filled": "ionicons/images.svg",
+    "outline": "ionicons/images-outline.svg",
+    "sharp": "ionicons/images-sharp.svg"
+  },
+  "infinite": {
+    "filled": "ionicons/infinite.svg",
+    "outline": "ionicons/infinite-outline.svg",
+    "sharp": "ionicons/infinite-sharp.svg"
+  },
+  "information": {
+    "filled": "ionicons/information.svg",
+    "outline": "ionicons/information-outline.svg",
+    "sharp": "ionicons/information-sharp.svg"
+  },
+  "information-circle": {
+    "filled": "ionicons/information-circle.svg",
+    "outline": "ionicons/information-circle-outline.svg",
+    "sharp": "ionicons/information-circle-sharp.svg"
+  },
+  "invert-mode": {
+    "filled": "ionicons/invert-mode.svg",
+    "outline": "ionicons/invert-mode-outline.svg",
+    "sharp": "ionicons/invert-mode-sharp.svg"
+  },
+  "journal": {
+    "filled": "ionicons/journal.svg",
+    "outline": "ionicons/journal-outline.svg",
+    "sharp": "ionicons/journal-sharp.svg"
+  },
+  "key": {
+    "filled": "ionicons/key.svg",
+    "outline": "ionicons/key-outline.svg",
+    "sharp": "ionicons/key-sharp.svg"
+  },
+  "keypad": {
+    "filled": "ionicons/keypad.svg",
+    "outline": "ionicons/keypad-outline.svg",
+    "sharp": "ionicons/keypad-sharp.svg"
+  },
+  "language": {
+    "filled": "ionicons/language.svg",
+    "outline": "ionicons/language-outline.svg",
+    "sharp": "ionicons/language-sharp.svg"
+  },
+  "laptop": {
+    "filled": "ionicons/laptop.svg",
+    "outline": "ionicons/laptop-outline.svg",
+    "sharp": "ionicons/laptop-sharp.svg"
+  },
+  "layers": {
+    "filled": "ionicons/layers.svg",
+    "outline": "ionicons/layers-outline.svg",
+    "sharp": "ionicons/layers-sharp.svg"
+  },
+  "leaf": {
+    "filled": "ionicons/leaf.svg",
+    "outline": "ionicons/leaf-outline.svg",
+    "sharp": "ionicons/leaf-sharp.svg"
+  },
+  "library": {
+    "filled": "ionicons/library.svg",
+    "outline": "ionicons/library-outline.svg",
+    "sharp": "ionicons/library-sharp.svg"
+  },
+  "link": {
+    "filled": "ionicons/link.svg",
+    "outline": "ionicons/link-outline.svg",
+    "sharp": "ionicons/link-sharp.svg"
+  },
+  "list": {
+    "filled": "ionicons/list.svg",
+    "outline": "ionicons/list-outline.svg",
+    "sharp": "ionicons/list-sharp.svg"
+  },
+  "list-circle": {
+    "filled": "ionicons/list-circle.svg",
+    "outline": "ionicons/list-circle-outline.svg",
+    "sharp": "ionicons/list-circle-sharp.svg"
+  },
+  "locate": {
+    "filled": "ionicons/locate.svg",
+    "outline": "ionicons/locate-outline.svg",
+    "sharp": "ionicons/locate-sharp.svg"
+  },
+  "location": {
+    "filled": "ionicons/location.svg",
+    "outline": "ionicons/location-outline.svg",
+    "sharp": "ionicons/location-sharp.svg"
+  },
+  "lock-closed": {
+    "filled": "ionicons/lock-closed.svg",
+    "outline": "ionicons/lock-closed-outline.svg",
+    "sharp": "ionicons/lock-closed-sharp.svg"
+  },
+  "lock-open": {
+    "filled": "ionicons/lock-open.svg",
+    "outline": "ionicons/lock-open-outline.svg",
+    "sharp": "ionicons/lock-open-sharp.svg"
+  },
+  "log-in": {
+    "filled": "ionicons/log-in.svg",
+    "outline": "ionicons/log-in-outline.svg",
+    "sharp": "ionicons/log-in-sharp.svg"
+  },
+  "log-out": {
+    "filled": "ionicons/log-out.svg",
+    "outline": "ionicons/log-out-outline.svg",
+    "sharp": "ionicons/log-out-sharp.svg"
+  },
+  "logo-alipay": {
+    "filled": "ionicons/logo-alipay.svg",
+    "outline": "ionicons/logo-alipay.svg",
+    "sharedGeometry": "The upstream logo has a single source drawing.",
+    "sharp": "ionicons/logo-alipay.svg"
+  },
+  "logo-amazon": {
+    "filled": "ionicons/logo-amazon.svg",
+    "outline": "ionicons/logo-amazon.svg",
+    "sharedGeometry": "The upstream logo has a single source drawing.",
+    "sharp": "ionicons/logo-amazon.svg"
+  },
+  "logo-amplify": {
+    "filled": "ionicons/logo-amplify.svg",
+    "outline": "ionicons/logo-amplify.svg",
+    "sharedGeometry": "The upstream logo has a single source drawing.",
+    "sharp": "ionicons/logo-amplify.svg"
+  },
+  "logo-android": {
+    "filled": "ionicons/logo-android.svg",
+    "outline": "ionicons/logo-android.svg",
+    "sharedGeometry": "The upstream logo has a single source drawing.",
+    "sharp": "ionicons/logo-android.svg"
+  },
+  "logo-angular": {
+    "filled": "ionicons/logo-angular.svg",
+    "outline": "ionicons/logo-angular.svg",
+    "sharedGeometry": "The upstream logo has a single source drawing.",
+    "sharp": "ionicons/logo-angular.svg"
+  },
+  "logo-appflow": {
+    "filled": "ionicons/logo-appflow.svg",
+    "outline": "ionicons/logo-appflow.svg",
+    "sharedGeometry": "The upstream logo has a single source drawing.",
+    "sharp": "ionicons/logo-appflow.svg"
+  },
+  "logo-apple": {
+    "filled": "ionicons/logo-apple.svg",
+    "outline": "ionicons/logo-apple.svg",
+    "sharedGeometry": "The upstream logo has a single source drawing.",
+    "sharp": "ionicons/logo-apple.svg"
+  },
+  "logo-apple-appstore": {
+    "filled": "ionicons/logo-apple-appstore.svg",
+    "outline": "ionicons/logo-apple-appstore.svg",
+    "sharedGeometry": "The upstream logo has a single source drawing.",
+    "sharp": "ionicons/logo-apple-appstore.svg"
+  },
+  "logo-apple-ar": {
+    "filled": "ionicons/logo-apple-ar.svg",
+    "outline": "ionicons/logo-apple-ar.svg",
+    "sharedGeometry": "The upstream logo has a single source drawing.",
+    "sharp": "ionicons/logo-apple-ar.svg"
+  },
+  "logo-behance": {
+    "filled": "ionicons/logo-behance.svg",
+    "outline": "ionicons/logo-behance.svg",
+    "sharedGeometry": "The upstream logo has a single source drawing.",
+    "sharp": "ionicons/logo-behance.svg"
+  },
+  "logo-bitbucket": {
+    "filled": "ionicons/logo-bitbucket.svg",
+    "outline": "ionicons/logo-bitbucket.svg",
+    "sharedGeometry": "The upstream logo has a single source drawing.",
+    "sharp": "ionicons/logo-bitbucket.svg"
+  },
+  "logo-bitcoin": {
+    "filled": "ionicons/logo-bitcoin.svg",
+    "outline": "ionicons/logo-bitcoin.svg",
+    "sharedGeometry": "The upstream logo has a single source drawing.",
+    "sharp": "ionicons/logo-bitcoin.svg"
+  },
+  "logo-buffer": {
+    "filled": "ionicons/logo-buffer.svg",
+    "outline": "ionicons/logo-buffer.svg",
+    "sharedGeometry": "The upstream logo has a single source drawing.",
+    "sharp": "ionicons/logo-buffer.svg"
+  },
+  "logo-capacitor": {
+    "filled": "ionicons/logo-capacitor.svg",
+    "outline": "ionicons/logo-capacitor.svg",
+    "sharedGeometry": "The upstream logo has a single source drawing.",
+    "sharp": "ionicons/logo-capacitor.svg"
+  },
+  "logo-chrome": {
+    "filled": "ionicons/logo-chrome.svg",
+    "outline": "ionicons/logo-chrome.svg",
+    "sharedGeometry": "The upstream logo has a single source drawing.",
+    "sharp": "ionicons/logo-chrome.svg"
+  },
+  "logo-closed-captioning": {
+    "filled": "ionicons/logo-closed-captioning.svg",
+    "outline": "ionicons/logo-closed-captioning.svg",
+    "sharedGeometry": "The upstream logo has a single source drawing.",
+    "sharp": "ionicons/logo-closed-captioning.svg"
+  },
+  "logo-codepen": {
+    "filled": "ionicons/logo-codepen.svg",
+    "outline": "ionicons/logo-codepen.svg",
+    "sharedGeometry": "The upstream logo has a single source drawing.",
+    "sharp": "ionicons/logo-codepen.svg"
+  },
+  "logo-css3": {
+    "filled": "ionicons/logo-css3.svg",
+    "outline": "ionicons/logo-css3.svg",
+    "sharedGeometry": "The upstream logo has a single source drawing.",
+    "sharp": "ionicons/logo-css3.svg"
+  },
+  "logo-designernews": {
+    "filled": "ionicons/logo-designernews.svg",
+    "outline": "ionicons/logo-designernews.svg",
+    "sharedGeometry": "The upstream logo has a single source drawing.",
+    "sharp": "ionicons/logo-designernews.svg"
+  },
+  "logo-deviantart": {
+    "filled": "ionicons/logo-deviantart.svg",
+    "outline": "ionicons/logo-deviantart.svg",
+    "sharedGeometry": "The upstream logo has a single source drawing.",
+    "sharp": "ionicons/logo-deviantart.svg"
+  },
+  "logo-discord": {
+    "filled": "ionicons/logo-discord.svg",
+    "outline": "ionicons/logo-discord.svg",
+    "sharedGeometry": "The upstream logo has a single source drawing.",
+    "sharp": "ionicons/logo-discord.svg"
+  },
+  "logo-docker": {
+    "filled": "ionicons/logo-docker.svg",
+    "outline": "ionicons/logo-docker.svg",
+    "sharedGeometry": "The upstream logo has a single source drawing.",
+    "sharp": "ionicons/logo-docker.svg"
+  },
+  "logo-dribbble": {
+    "filled": "ionicons/logo-dribbble.svg",
+    "outline": "ionicons/logo-dribbble.svg",
+    "sharedGeometry": "The upstream logo has a single source drawing.",
+    "sharp": "ionicons/logo-dribbble.svg"
+  },
+  "logo-dropbox": {
+    "filled": "ionicons/logo-dropbox.svg",
+    "outline": "ionicons/logo-dropbox.svg",
+    "sharedGeometry": "The upstream logo has a single source drawing.",
+    "sharp": "ionicons/logo-dropbox.svg"
+  },
+  "logo-edge": {
+    "filled": "ionicons/logo-edge.svg",
+    "outline": "ionicons/logo-edge.svg",
+    "sharedGeometry": "The upstream logo has a single source drawing.",
+    "sharp": "ionicons/logo-edge.svg"
+  },
+  "logo-electron": {
+    "filled": "ionicons/logo-electron.svg",
+    "outline": "ionicons/logo-electron.svg",
+    "sharedGeometry": "The upstream logo has a single source drawing.",
+    "sharp": "ionicons/logo-electron.svg"
+  },
+  "logo-euro": {
+    "filled": "ionicons/logo-euro.svg",
+    "outline": "ionicons/logo-euro.svg",
+    "sharedGeometry": "The upstream logo has a single source drawing.",
+    "sharp": "ionicons/logo-euro.svg"
+  },
+  "logo-facebook": {
+    "filled": "ionicons/logo-facebook.svg",
+    "outline": "ionicons/logo-facebook.svg",
+    "sharedGeometry": "The upstream logo has a single source drawing.",
+    "sharp": "ionicons/logo-facebook.svg"
+  },
+  "logo-figma": {
+    "filled": "ionicons/logo-figma.svg",
+    "outline": "ionicons/logo-figma.svg",
+    "sharedGeometry": "The upstream logo has a single source drawing.",
+    "sharp": "ionicons/logo-figma.svg"
+  },
+  "logo-firebase": {
+    "filled": "ionicons/logo-firebase.svg",
+    "outline": "ionicons/logo-firebase.svg",
+    "sharedGeometry": "The upstream logo has a single source drawing.",
+    "sharp": "ionicons/logo-firebase.svg"
+  },
+  "logo-firefox": {
+    "filled": "ionicons/logo-firefox.svg",
+    "outline": "ionicons/logo-firefox.svg",
+    "sharedGeometry": "The upstream logo has a single source drawing.",
+    "sharp": "ionicons/logo-firefox.svg"
+  },
+  "logo-flickr": {
+    "filled": "ionicons/logo-flickr.svg",
+    "outline": "ionicons/logo-flickr.svg",
+    "sharedGeometry": "The upstream logo has a single source drawing.",
+    "sharp": "ionicons/logo-flickr.svg"
+  },
+  "logo-foursquare": {
+    "filled": "ionicons/logo-foursquare.svg",
+    "outline": "ionicons/logo-foursquare.svg",
+    "sharedGeometry": "The upstream logo has a single source drawing.",
+    "sharp": "ionicons/logo-foursquare.svg"
+  },
+  "logo-github": {
+    "filled": "ionicons/logo-github.svg",
+    "outline": "ionicons/logo-github.svg",
+    "sharedGeometry": "The upstream logo has a single source drawing.",
+    "sharp": "ionicons/logo-github.svg"
+  },
+  "logo-gitlab": {
+    "filled": "ionicons/logo-gitlab.svg",
+    "outline": "ionicons/logo-gitlab.svg",
+    "sharedGeometry": "The upstream logo has a single source drawing.",
+    "sharp": "ionicons/logo-gitlab.svg"
+  },
+  "logo-google": {
+    "filled": "ionicons/logo-google.svg",
+    "outline": "ionicons/logo-google.svg",
+    "sharedGeometry": "The upstream logo has a single source drawing.",
+    "sharp": "ionicons/logo-google.svg"
+  },
+  "logo-google-playstore": {
+    "filled": "ionicons/logo-google-playstore.svg",
+    "outline": "ionicons/logo-google-playstore.svg",
+    "sharedGeometry": "The upstream logo has a single source drawing.",
+    "sharp": "ionicons/logo-google-playstore.svg"
+  },
+  "logo-hackernews": {
+    "filled": "ionicons/logo-hackernews.svg",
+    "outline": "ionicons/logo-hackernews.svg",
+    "sharedGeometry": "The upstream logo has a single source drawing.",
+    "sharp": "ionicons/logo-hackernews.svg"
+  },
+  "logo-html5": {
+    "filled": "ionicons/logo-html5.svg",
+    "outline": "ionicons/logo-html5.svg",
+    "sharedGeometry": "The upstream logo has a single source drawing.",
+    "sharp": "ionicons/logo-html5.svg"
+  },
+  "logo-instagram": {
+    "filled": "ionicons/logo-instagram.svg",
+    "outline": "ionicons/logo-instagram.svg",
+    "sharedGeometry": "The upstream logo has a single source drawing.",
+    "sharp": "ionicons/logo-instagram.svg"
+  },
+  "logo-ionic": {
+    "filled": "ionicons/logo-ionic.svg",
+    "outline": "ionicons/logo-ionic.svg",
+    "sharedGeometry": "The upstream logo has a single source drawing.",
+    "sharp": "ionicons/logo-ionic.svg"
+  },
+  "logo-ionitron": {
+    "filled": "ionicons/logo-ionitron.svg",
+    "outline": "ionicons/logo-ionitron.svg",
+    "sharedGeometry": "The upstream logo has a single source drawing.",
+    "sharp": "ionicons/logo-ionitron.svg"
+  },
+  "logo-javascript": {
+    "filled": "ionicons/logo-javascript.svg",
+    "outline": "ionicons/logo-javascript.svg",
+    "sharedGeometry": "The upstream logo has a single source drawing.",
+    "sharp": "ionicons/logo-javascript.svg"
+  },
+  "logo-laravel": {
+    "filled": "ionicons/logo-laravel.svg",
+    "outline": "ionicons/logo-laravel.svg",
+    "sharedGeometry": "The upstream logo has a single source drawing.",
+    "sharp": "ionicons/logo-laravel.svg"
+  },
+  "logo-linkedin": {
+    "filled": "ionicons/logo-linkedin.svg",
+    "outline": "ionicons/logo-linkedin.svg",
+    "sharedGeometry": "The upstream logo has a single source drawing.",
+    "sharp": "ionicons/logo-linkedin.svg"
+  },
+  "logo-markdown": {
+    "filled": "ionicons/logo-markdown.svg",
+    "outline": "ionicons/logo-markdown.svg",
+    "sharedGeometry": "The upstream logo has a single source drawing.",
+    "sharp": "ionicons/logo-markdown.svg"
+  },
+  "logo-mastodon": {
+    "filled": "ionicons/logo-mastodon.svg",
+    "outline": "ionicons/logo-mastodon.svg",
+    "sharedGeometry": "The upstream logo has a single source drawing.",
+    "sharp": "ionicons/logo-mastodon.svg"
+  },
+  "logo-medium": {
+    "filled": "ionicons/logo-medium.svg",
+    "outline": "ionicons/logo-medium.svg",
+    "sharedGeometry": "The upstream logo has a single source drawing.",
+    "sharp": "ionicons/logo-medium.svg"
+  },
+  "logo-microsoft": {
+    "filled": "ionicons/logo-microsoft.svg",
+    "outline": "ionicons/logo-microsoft.svg",
+    "sharedGeometry": "The upstream logo has a single source drawing.",
+    "sharp": "ionicons/logo-microsoft.svg"
+  },
+  "logo-no-smoking": {
+    "filled": "ionicons/logo-no-smoking.svg",
+    "outline": "ionicons/logo-no-smoking.svg",
+    "sharedGeometry": "The upstream logo has a single source drawing.",
+    "sharp": "ionicons/logo-no-smoking.svg"
+  },
+  "logo-nodejs": {
+    "filled": "ionicons/logo-nodejs.svg",
+    "outline": "ionicons/logo-nodejs.svg",
+    "sharedGeometry": "The upstream logo has a single source drawing.",
+    "sharp": "ionicons/logo-nodejs.svg"
+  },
+  "logo-npm": {
+    "filled": "ionicons/logo-npm.svg",
+    "outline": "ionicons/logo-npm.svg",
+    "sharedGeometry": "The upstream logo has a single source drawing.",
+    "sharp": "ionicons/logo-npm.svg"
+  },
+  "logo-octocat": {
+    "filled": "ionicons/logo-octocat.svg",
+    "outline": "ionicons/logo-octocat.svg",
+    "sharedGeometry": "The upstream logo has a single source drawing.",
+    "sharp": "ionicons/logo-octocat.svg"
+  },
+  "logo-paypal": {
+    "filled": "ionicons/logo-paypal.svg",
+    "outline": "ionicons/logo-paypal.svg",
+    "sharedGeometry": "The upstream logo has a single source drawing.",
+    "sharp": "ionicons/logo-paypal.svg"
+  },
+  "logo-pinterest": {
+    "filled": "ionicons/logo-pinterest.svg",
+    "outline": "ionicons/logo-pinterest.svg",
+    "sharedGeometry": "The upstream logo has a single source drawing.",
+    "sharp": "ionicons/logo-pinterest.svg"
+  },
+  "logo-playstation": {
+    "filled": "ionicons/logo-playstation.svg",
+    "outline": "ionicons/logo-playstation.svg",
+    "sharedGeometry": "The upstream logo has a single source drawing.",
+    "sharp": "ionicons/logo-playstation.svg"
+  },
+  "logo-pwa": {
+    "filled": "ionicons/logo-pwa.svg",
+    "outline": "ionicons/logo-pwa.svg",
+    "sharedGeometry": "The upstream logo has a single source drawing.",
+    "sharp": "ionicons/logo-pwa.svg"
+  },
+  "logo-python": {
+    "filled": "ionicons/logo-python.svg",
+    "outline": "ionicons/logo-python.svg",
+    "sharedGeometry": "The upstream logo has a single source drawing.",
+    "sharp": "ionicons/logo-python.svg"
+  },
+  "logo-react": {
+    "filled": "ionicons/logo-react.svg",
+    "outline": "ionicons/logo-react.svg",
+    "sharedGeometry": "The upstream logo has a single source drawing.",
+    "sharp": "ionicons/logo-react.svg"
+  },
+  "logo-reddit": {
+    "filled": "ionicons/logo-reddit.svg",
+    "outline": "ionicons/logo-reddit.svg",
+    "sharedGeometry": "The upstream logo has a single source drawing.",
+    "sharp": "ionicons/logo-reddit.svg"
+  },
+  "logo-rss": {
+    "filled": "ionicons/logo-rss.svg",
+    "outline": "ionicons/logo-rss.svg",
+    "sharedGeometry": "The upstream logo has a single source drawing.",
+    "sharp": "ionicons/logo-rss.svg"
+  },
+  "logo-sass": {
+    "filled": "ionicons/logo-sass.svg",
+    "outline": "ionicons/logo-sass.svg",
+    "sharedGeometry": "The upstream logo has a single source drawing.",
+    "sharp": "ionicons/logo-sass.svg"
+  },
+  "logo-skype": {
+    "filled": "ionicons/logo-skype.svg",
+    "outline": "ionicons/logo-skype.svg",
+    "sharedGeometry": "The upstream logo has a single source drawing.",
+    "sharp": "ionicons/logo-skype.svg"
+  },
+  "logo-slack": {
+    "filled": "ionicons/logo-slack.svg",
+    "outline": "ionicons/logo-slack.svg",
+    "sharedGeometry": "The upstream logo has a single source drawing.",
+    "sharp": "ionicons/logo-slack.svg"
+  },
+  "logo-snapchat": {
+    "filled": "ionicons/logo-snapchat.svg",
+    "outline": "ionicons/logo-snapchat.svg",
+    "sharedGeometry": "The upstream logo has a single source drawing.",
+    "sharp": "ionicons/logo-snapchat.svg"
+  },
+  "logo-soundcloud": {
+    "filled": "ionicons/logo-soundcloud.svg",
+    "outline": "ionicons/logo-soundcloud.svg",
+    "sharedGeometry": "The upstream logo has a single source drawing.",
+    "sharp": "ionicons/logo-soundcloud.svg"
+  },
+  "logo-stackoverflow": {
+    "filled": "ionicons/logo-stackoverflow.svg",
+    "outline": "ionicons/logo-stackoverflow.svg",
+    "sharedGeometry": "The upstream logo has a single source drawing.",
+    "sharp": "ionicons/logo-stackoverflow.svg"
+  },
+  "logo-steam": {
+    "filled": "ionicons/logo-steam.svg",
+    "outline": "ionicons/logo-steam.svg",
+    "sharedGeometry": "The upstream logo has a single source drawing.",
+    "sharp": "ionicons/logo-steam.svg"
+  },
+  "logo-stencil": {
+    "filled": "ionicons/logo-stencil.svg",
+    "outline": "ionicons/logo-stencil.svg",
+    "sharedGeometry": "The upstream logo has a single source drawing.",
+    "sharp": "ionicons/logo-stencil.svg"
+  },
+  "logo-tableau": {
+    "filled": "ionicons/logo-tableau.svg",
+    "outline": "ionicons/logo-tableau.svg",
+    "sharedGeometry": "The upstream logo has a single source drawing.",
+    "sharp": "ionicons/logo-tableau.svg"
+  },
+  "logo-threads": {
+    "filled": "ionicons/logo-threads.svg",
+    "outline": "ionicons/logo-threads.svg",
+    "sharedGeometry": "The upstream logo has a single source drawing.",
+    "sharp": "ionicons/logo-threads.svg"
+  },
+  "logo-tiktok": {
+    "filled": "ionicons/logo-tiktok.svg",
+    "outline": "ionicons/logo-tiktok.svg",
+    "sharedGeometry": "The upstream logo has a single source drawing.",
+    "sharp": "ionicons/logo-tiktok.svg"
+  },
+  "logo-trapeze": {
+    "filled": "ionicons/logo-trapeze.svg",
+    "outline": "ionicons/logo-trapeze.svg",
+    "sharedGeometry": "The upstream logo has a single source drawing.",
+    "sharp": "ionicons/logo-trapeze.svg"
+  },
+  "logo-tumblr": {
+    "filled": "ionicons/logo-tumblr.svg",
+    "outline": "ionicons/logo-tumblr.svg",
+    "sharedGeometry": "The upstream logo has a single source drawing.",
+    "sharp": "ionicons/logo-tumblr.svg"
+  },
+  "logo-tux": {
+    "filled": "ionicons/logo-tux.svg",
+    "outline": "ionicons/logo-tux.svg",
+    "sharedGeometry": "The upstream logo has a single source drawing.",
+    "sharp": "ionicons/logo-tux.svg"
+  },
+  "logo-twitch": {
+    "filled": "ionicons/logo-twitch.svg",
+    "outline": "ionicons/logo-twitch.svg",
+    "sharedGeometry": "The upstream logo has a single source drawing.",
+    "sharp": "ionicons/logo-twitch.svg"
+  },
+  "logo-twitter": {
+    "filled": "ionicons/logo-twitter.svg",
+    "outline": "ionicons/logo-twitter.svg",
+    "sharedGeometry": "The upstream logo has a single source drawing.",
+    "sharp": "ionicons/logo-twitter.svg"
+  },
+  "logo-usd": {
+    "filled": "ionicons/logo-usd.svg",
+    "outline": "ionicons/logo-usd.svg",
+    "sharedGeometry": "The upstream logo has a single source drawing.",
+    "sharp": "ionicons/logo-usd.svg"
+  },
+  "logo-venmo": {
+    "filled": "ionicons/logo-venmo.svg",
+    "outline": "ionicons/logo-venmo.svg",
+    "sharedGeometry": "The upstream logo has a single source drawing.",
+    "sharp": "ionicons/logo-venmo.svg"
+  },
+  "logo-vercel": {
+    "filled": "ionicons/logo-vercel.svg",
+    "outline": "ionicons/logo-vercel.svg",
+    "sharedGeometry": "The upstream logo has a single source drawing.",
+    "sharp": "ionicons/logo-vercel.svg"
+  },
+  "logo-vimeo": {
+    "filled": "ionicons/logo-vimeo.svg",
+    "outline": "ionicons/logo-vimeo.svg",
+    "sharedGeometry": "The upstream logo has a single source drawing.",
+    "sharp": "ionicons/logo-vimeo.svg"
+  },
+  "logo-vk": {
+    "filled": "ionicons/logo-vk.svg",
+    "outline": "ionicons/logo-vk.svg",
+    "sharedGeometry": "The upstream logo has a single source drawing.",
+    "sharp": "ionicons/logo-vk.svg"
+  },
+  "logo-vue": {
+    "filled": "ionicons/logo-vue.svg",
+    "outline": "ionicons/logo-vue.svg",
+    "sharedGeometry": "The upstream logo has a single source drawing.",
+    "sharp": "ionicons/logo-vue.svg"
+  },
+  "logo-web-component": {
+    "filled": "ionicons/logo-web-component.svg",
+    "outline": "ionicons/logo-web-component.svg",
+    "sharedGeometry": "The upstream logo has a single source drawing.",
+    "sharp": "ionicons/logo-web-component.svg"
+  },
+  "logo-wechat": {
+    "filled": "ionicons/logo-wechat.svg",
+    "outline": "ionicons/logo-wechat.svg",
+    "sharedGeometry": "The upstream logo has a single source drawing.",
+    "sharp": "ionicons/logo-wechat.svg"
+  },
+  "logo-whatsapp": {
+    "filled": "ionicons/logo-whatsapp.svg",
+    "outline": "ionicons/logo-whatsapp.svg",
+    "sharedGeometry": "The upstream logo has a single source drawing.",
+    "sharp": "ionicons/logo-whatsapp.svg"
+  },
+  "logo-windows": {
+    "filled": "ionicons/logo-windows.svg",
+    "outline": "ionicons/logo-windows.svg",
+    "sharedGeometry": "The upstream logo has a single source drawing.",
+    "sharp": "ionicons/logo-windows.svg"
+  },
+  "logo-wordpress": {
+    "filled": "ionicons/logo-wordpress.svg",
+    "outline": "ionicons/logo-wordpress.svg",
+    "sharedGeometry": "The upstream logo has a single source drawing.",
+    "sharp": "ionicons/logo-wordpress.svg"
+  },
+  "logo-x": {
+    "filled": "ionicons/logo-x.svg",
+    "outline": "ionicons/logo-x.svg",
+    "sharedGeometry": "The upstream logo has a single source drawing.",
+    "sharp": "ionicons/logo-x.svg"
+  },
+  "logo-xbox": {
+    "filled": "ionicons/logo-xbox.svg",
+    "outline": "ionicons/logo-xbox.svg",
+    "sharedGeometry": "The upstream logo has a single source drawing.",
+    "sharp": "ionicons/logo-xbox.svg"
+  },
+  "logo-xing": {
+    "filled": "ionicons/logo-xing.svg",
+    "outline": "ionicons/logo-xing.svg",
+    "sharedGeometry": "The upstream logo has a single source drawing.",
+    "sharp": "ionicons/logo-xing.svg"
+  },
+  "logo-yahoo": {
+    "filled": "ionicons/logo-yahoo.svg",
+    "outline": "ionicons/logo-yahoo.svg",
+    "sharedGeometry": "The upstream logo has a single source drawing.",
+    "sharp": "ionicons/logo-yahoo.svg"
+  },
+  "logo-yen": {
+    "filled": "ionicons/logo-yen.svg",
+    "outline": "ionicons/logo-yen.svg",
+    "sharedGeometry": "The upstream logo has a single source drawing.",
+    "sharp": "ionicons/logo-yen.svg"
+  },
+  "logo-youtube": {
+    "filled": "ionicons/logo-youtube.svg",
+    "outline": "ionicons/logo-youtube.svg",
+    "sharedGeometry": "The upstream logo has a single source drawing.",
+    "sharp": "ionicons/logo-youtube.svg"
+  },
+  "magnet": {
+    "filled": "ionicons/magnet.svg",
+    "outline": "ionicons/magnet-outline.svg",
+    "sharp": "ionicons/magnet-sharp.svg"
+  },
+  "mail": {
+    "filled": "ionicons/mail.svg",
+    "outline": "ionicons/mail-outline.svg",
+    "sharp": "ionicons/mail-sharp.svg"
+  },
+  "mail-open": {
+    "filled": "ionicons/mail-open.svg",
+    "outline": "ionicons/mail-open-outline.svg",
+    "sharp": "ionicons/mail-open-sharp.svg"
+  },
+  "mail-unread": {
+    "filled": "ionicons/mail-unread.svg",
+    "outline": "ionicons/mail-unread-outline.svg",
+    "sharp": "ionicons/mail-unread-sharp.svg"
+  },
+  "male": {
+    "filled": "ionicons/male.svg",
+    "outline": "ionicons/male-outline.svg",
+    "sharp": "ionicons/male-sharp.svg"
+  },
+  "male-female": {
+    "filled": "ionicons/male-female.svg",
+    "outline": "ionicons/male-female-outline.svg",
+    "sharp": "ionicons/male-female-sharp.svg"
+  },
+  "man": {
+    "filled": "ionicons/man.svg",
+    "outline": "ionicons/man-outline.svg",
+    "sharp": "ionicons/man-sharp.svg"
+  },
+  "map": {
+    "filled": "ionicons/map.svg",
+    "outline": "ionicons/map-outline.svg",
+    "sharp": "ionicons/map-sharp.svg"
+  },
+  "medal": {
+    "filled": "ionicons/medal.svg",
+    "outline": "ionicons/medal-outline.svg",
+    "sharp": "ionicons/medal-sharp.svg"
+  },
+  "medical": {
+    "filled": "ionicons/medical.svg",
+    "outline": "ionicons/medical-outline.svg",
+    "sharp": "ionicons/medical-sharp.svg"
+  },
+  "medkit": {
+    "filled": "ionicons/medkit.svg",
+    "outline": "ionicons/medkit-outline.svg",
+    "sharp": "ionicons/medkit-sharp.svg"
+  },
+  "megaphone": {
+    "filled": "ionicons/megaphone.svg",
+    "outline": "ionicons/megaphone-outline.svg",
+    "sharp": "ionicons/megaphone-sharp.svg"
+  },
+  "menu": {
+    "filled": "ionicons/menu.svg",
+    "outline": "ionicons/menu-outline.svg",
+    "sharp": "ionicons/menu-sharp.svg"
+  },
+  "mic": {
+    "filled": "ionicons/mic.svg",
+    "outline": "ionicons/mic-outline.svg",
+    "sharp": "ionicons/mic-sharp.svg"
+  },
+  "mic-circle": {
+    "filled": "ionicons/mic-circle.svg",
+    "outline": "ionicons/mic-circle-outline.svg",
+    "sharp": "ionicons/mic-circle-sharp.svg"
+  },
+  "mic-off": {
+    "filled": "ionicons/mic-off.svg",
+    "outline": "ionicons/mic-off-outline.svg",
+    "sharp": "ionicons/mic-off-sharp.svg"
+  },
+  "mic-off-circle": {
+    "filled": "ionicons/mic-off-circle.svg",
+    "outline": "ionicons/mic-off-circle-outline.svg",
+    "sharp": "ionicons/mic-off-circle-sharp.svg"
+  },
+  "moon": {
+    "filled": "ionicons/moon.svg",
+    "outline": "ionicons/moon-outline.svg",
+    "sharp": "ionicons/moon-sharp.svg"
+  },
+  "move": {
+    "filled": "ionicons/move.svg",
+    "outline": "ionicons/move-outline.svg",
+    "sharp": "ionicons/move-sharp.svg"
+  },
+  "musical-note": {
+    "filled": "ionicons/musical-note.svg",
+    "outline": "ionicons/musical-note-outline.svg",
+    "sharp": "ionicons/musical-note-sharp.svg"
+  },
+  "musical-notes": {
+    "filled": "ionicons/musical-notes.svg",
+    "outline": "ionicons/musical-notes-outline.svg",
+    "sharp": "ionicons/musical-notes-sharp.svg"
+  },
+  "navigate": {
+    "filled": "ionicons/navigate.svg",
+    "outline": "ionicons/navigate-outline.svg",
+    "sharp": "ionicons/navigate-sharp.svg"
+  },
+  "navigate-circle": {
+    "filled": "ionicons/navigate-circle.svg",
+    "outline": "ionicons/navigate-circle-outline.svg",
+    "sharp": "ionicons/navigate-circle-sharp.svg"
+  },
+  "newspaper": {
+    "filled": "ionicons/newspaper.svg",
+    "outline": "ionicons/newspaper-outline.svg",
+    "sharp": "ionicons/newspaper-sharp.svg"
+  },
+  "notifications": {
+    "filled": "ionicons/notifications.svg",
+    "outline": "ionicons/notifications-outline.svg",
+    "sharp": "ionicons/notifications-sharp.svg"
+  },
+  "notifications-circle": {
+    "filled": "ionicons/notifications-circle.svg",
+    "outline": "ionicons/notifications-circle-outline.svg",
+    "sharp": "ionicons/notifications-circle-sharp.svg"
+  },
+  "notifications-off": {
+    "filled": "ionicons/notifications-off.svg",
+    "outline": "ionicons/notifications-off-outline.svg",
+    "sharp": "ionicons/notifications-off-sharp.svg"
+  },
+  "notifications-off-circle": {
+    "filled": "ionicons/notifications-off-circle.svg",
+    "outline": "ionicons/notifications-off-circle-outline.svg",
+    "sharp": "ionicons/notifications-off-circle-sharp.svg"
+  },
+  "nuclear": {
+    "filled": "ionicons/nuclear.svg",
+    "outline": "ionicons/nuclear-outline.svg",
+    "sharp": "ionicons/nuclear-sharp.svg"
+  },
+  "nutrition": {
+    "filled": "ionicons/nutrition.svg",
+    "outline": "ionicons/nutrition-outline.svg",
+    "sharp": "ionicons/nutrition-sharp.svg"
+  },
+  "open": {
+    "filled": "ionicons/open.svg",
+    "outline": "ionicons/open-outline.svg",
+    "sharp": "ionicons/open-sharp.svg"
+  },
+  "options": {
+    "filled": "ionicons/options.svg",
+    "outline": "ionicons/options-outline.svg",
+    "sharp": "ionicons/options-sharp.svg"
+  },
+  "paper-plane": {
+    "filled": "ionicons/paper-plane.svg",
+    "outline": "ionicons/paper-plane-outline.svg",
+    "sharp": "ionicons/paper-plane-sharp.svg"
+  },
+  "partly-sunny": {
+    "filled": "ionicons/partly-sunny.svg",
+    "outline": "ionicons/partly-sunny-outline.svg",
+    "sharp": "ionicons/partly-sunny-sharp.svg"
+  },
+  "pause": {
+    "filled": "ionicons/pause.svg",
+    "outline": "ionicons/pause-outline.svg",
+    "sharp": "ionicons/pause-sharp.svg"
+  },
+  "pause-circle": {
+    "filled": "ionicons/pause-circle.svg",
+    "outline": "ionicons/pause-circle-outline.svg",
+    "sharp": "ionicons/pause-circle-sharp.svg"
+  },
+  "paw": {
+    "filled": "ionicons/paw.svg",
+    "outline": "ionicons/paw-outline.svg",
+    "sharp": "ionicons/paw-sharp.svg"
+  },
+  "pencil": {
+    "filled": "ionicons/pencil.svg",
+    "outline": "ionicons/pencil-outline.svg",
+    "sharp": "ionicons/pencil-sharp.svg"
+  },
+  "people": {
+    "filled": "ionicons/people.svg",
+    "outline": "ionicons/people-outline.svg",
+    "sharp": "ionicons/people-sharp.svg"
+  },
+  "people-circle": {
+    "filled": "ionicons/people-circle.svg",
+    "outline": "ionicons/people-circle-outline.svg",
+    "sharp": "ionicons/people-circle-sharp.svg"
+  },
+  "person": {
+    "filled": "ionicons/person.svg",
+    "outline": "ionicons/person-outline.svg",
+    "sharp": "ionicons/person-sharp.svg"
+  },
+  "person-add": {
+    "filled": "ionicons/person-add.svg",
+    "outline": "ionicons/person-add-outline.svg",
+    "sharp": "ionicons/person-add-sharp.svg"
+  },
+  "person-circle": {
+    "filled": "ionicons/person-circle.svg",
+    "outline": "ionicons/person-circle-outline.svg",
+    "sharp": "ionicons/person-circle-sharp.svg"
+  },
+  "person-remove": {
+    "filled": "ionicons/person-remove.svg",
+    "outline": "ionicons/person-remove-outline.svg",
+    "sharp": "ionicons/person-remove-sharp.svg"
+  },
+  "phone-landscape": {
+    "filled": "ionicons/phone-landscape.svg",
+    "outline": "ionicons/phone-landscape-outline.svg",
+    "sharp": "ionicons/phone-landscape-sharp.svg"
+  },
+  "phone-portrait": {
+    "filled": "ionicons/phone-portrait.svg",
+    "outline": "ionicons/phone-portrait-outline.svg",
+    "sharp": "ionicons/phone-portrait-sharp.svg"
+  },
+  "pie-chart": {
+    "filled": "ionicons/pie-chart.svg",
+    "outline": "ionicons/pie-chart-outline.svg",
+    "sharp": "ionicons/pie-chart-sharp.svg"
+  },
+  "pin": {
+    "filled": "ionicons/pin.svg",
+    "outline": "ionicons/pin-outline.svg",
+    "sharp": "ionicons/pin-sharp.svg"
+  },
+  "pint": {
+    "filled": "ionicons/pint.svg",
+    "outline": "ionicons/pint-outline.svg",
+    "sharp": "ionicons/pint-sharp.svg"
+  },
+  "pizza": {
+    "filled": "ionicons/pizza.svg",
+    "outline": "ionicons/pizza-outline.svg",
+    "sharp": "ionicons/pizza-sharp.svg"
+  },
+  "planet": {
+    "filled": "ionicons/planet.svg",
+    "outline": "ionicons/planet-outline.svg",
+    "sharp": "ionicons/planet-sharp.svg"
+  },
+  "play": {
+    "filled": "ionicons/play.svg",
+    "outline": "ionicons/play-outline.svg",
+    "sharp": "ionicons/play-sharp.svg"
+  },
+  "play-back": {
+    "filled": "ionicons/play-back.svg",
+    "outline": "ionicons/play-back-outline.svg",
+    "sharp": "ionicons/play-back-sharp.svg"
+  },
+  "play-back-circle": {
+    "filled": "ionicons/play-back-circle.svg",
+    "outline": "ionicons/play-back-circle-outline.svg",
+    "sharp": "ionicons/play-back-circle-sharp.svg"
+  },
+  "play-circle": {
+    "filled": "ionicons/play-circle.svg",
+    "outline": "ionicons/play-circle-outline.svg",
+    "sharp": "ionicons/play-circle-sharp.svg"
+  },
+  "play-forward": {
+    "filled": "ionicons/play-forward.svg",
+    "outline": "ionicons/play-forward-outline.svg",
+    "sharp": "ionicons/play-forward-sharp.svg"
+  },
+  "play-forward-circle": {
+    "filled": "ionicons/play-forward-circle.svg",
+    "outline": "ionicons/play-forward-circle-outline.svg",
+    "sharp": "ionicons/play-forward-circle-sharp.svg"
+  },
+  "play-skip-back": {
+    "filled": "ionicons/play-skip-back.svg",
+    "outline": "ionicons/play-skip-back-outline.svg",
+    "sharp": "ionicons/play-skip-back-sharp.svg"
+  },
+  "play-skip-back-circle": {
+    "filled": "ionicons/play-skip-back-circle.svg",
+    "outline": "ionicons/play-skip-back-circle-outline.svg",
+    "sharp": "ionicons/play-skip-back-circle-sharp.svg"
+  },
+  "play-skip-forward": {
+    "filled": "ionicons/play-skip-forward.svg",
+    "outline": "ionicons/play-skip-forward-outline.svg",
+    "sharp": "ionicons/play-skip-forward-sharp.svg"
+  },
+  "play-skip-forward-circle": {
+    "filled": "ionicons/play-skip-forward-circle.svg",
+    "outline": "ionicons/play-skip-forward-circle-outline.svg",
+    "sharp": "ionicons/play-skip-forward-circle-sharp.svg"
+  },
+  "podium": {
+    "filled": "ionicons/podium.svg",
+    "outline": "ionicons/podium-outline.svg",
+    "sharp": "ionicons/podium-sharp.svg"
+  },
+  "power": {
+    "filled": "ionicons/power.svg",
+    "outline": "ionicons/power-outline.svg",
+    "sharp": "ionicons/power-sharp.svg"
+  },
+  "pricetag": {
+    "filled": "ionicons/pricetag.svg",
+    "outline": "ionicons/pricetag-outline.svg",
+    "sharp": "ionicons/pricetag-sharp.svg"
+  },
+  "pricetags": {
+    "filled": "ionicons/pricetags.svg",
+    "outline": "ionicons/pricetags-outline.svg",
+    "sharp": "ionicons/pricetags-sharp.svg"
+  },
+  "print": {
+    "filled": "ionicons/print.svg",
+    "outline": "ionicons/print-outline.svg",
+    "sharp": "ionicons/print-sharp.svg"
+  },
+  "prism": {
+    "filled": "ionicons/prism.svg",
+    "outline": "ionicons/prism-outline.svg",
+    "sharp": "ionicons/prism-sharp.svg"
+  },
+  "pulse": {
+    "filled": "ionicons/pulse.svg",
+    "outline": "ionicons/pulse-outline.svg",
+    "sharp": "ionicons/pulse-sharp.svg"
+  },
+  "push": {
+    "filled": "ionicons/push.svg",
+    "outline": "ionicons/push-outline.svg",
+    "sharp": "ionicons/push-sharp.svg"
+  },
+  "qr-code": {
+    "filled": "ionicons/qr-code.svg",
+    "outline": "ionicons/qr-code-outline.svg",
+    "sharp": "ionicons/qr-code-sharp.svg"
+  },
+  "radio": {
+    "filled": "ionicons/radio.svg",
+    "outline": "ionicons/radio-outline.svg",
+    "sharp": "ionicons/radio-sharp.svg"
+  },
+  "radio-button-off": {
+    "filled": "ionicons/radio-button-off.svg",
+    "outline": "ionicons/radio-button-off-outline.svg",
+    "sharp": "ionicons/radio-button-off-sharp.svg"
+  },
+  "radio-button-on": {
+    "filled": "ionicons/radio-button-on.svg",
+    "outline": "ionicons/radio-button-on-outline.svg",
+    "sharp": "ionicons/radio-button-on-sharp.svg"
+  },
+  "rainy": {
+    "filled": "ionicons/rainy.svg",
+    "outline": "ionicons/rainy-outline.svg",
+    "sharp": "ionicons/rainy-sharp.svg"
+  },
+  "reader": {
+    "filled": "ionicons/reader.svg",
+    "outline": "ionicons/reader-outline.svg",
+    "sharp": "ionicons/reader-sharp.svg"
+  },
+  "receipt": {
+    "filled": "ionicons/receipt.svg",
+    "outline": "ionicons/receipt-outline.svg",
+    "sharp": "ionicons/receipt-sharp.svg"
+  },
+  "recording": {
+    "filled": "ionicons/recording.svg",
+    "outline": "ionicons/recording-outline.svg",
+    "sharp": "ionicons/recording-sharp.svg"
+  },
+  "refresh": {
+    "filled": "ionicons/refresh.svg",
+    "outline": "ionicons/refresh-outline.svg",
+    "sharp": "ionicons/refresh-sharp.svg"
+  },
+  "refresh-circle": {
+    "filled": "ionicons/refresh-circle.svg",
+    "outline": "ionicons/refresh-circle-outline.svg",
+    "sharp": "ionicons/refresh-circle-sharp.svg"
+  },
+  "reload": {
+    "filled": "ionicons/reload.svg",
+    "outline": "ionicons/reload-outline.svg",
+    "sharp": "ionicons/reload-sharp.svg"
+  },
+  "reload-circle": {
+    "filled": "ionicons/reload-circle.svg",
+    "outline": "ionicons/reload-circle-outline.svg",
+    "sharp": "ionicons/reload-circle-sharp.svg"
+  },
+  "remove": {
+    "filled": "ionicons/remove.svg",
+    "outline": "ionicons/remove-outline.svg",
+    "sharp": "ionicons/remove-sharp.svg"
+  },
+  "remove-circle": {
+    "filled": "ionicons/remove-circle.svg",
+    "outline": "ionicons/remove-circle-outline.svg",
+    "sharp": "ionicons/remove-circle-sharp.svg"
+  },
+  "reorder-four": {
+    "filled": "ionicons/reorder-four.svg",
+    "outline": "ionicons/reorder-four-outline.svg",
+    "sharp": "ionicons/reorder-four-sharp.svg"
+  },
+  "reorder-three": {
+    "filled": "ionicons/reorder-three.svg",
+    "outline": "ionicons/reorder-three-outline.svg",
+    "sharp": "ionicons/reorder-three-sharp.svg"
+  },
+  "reorder-two": {
+    "filled": "ionicons/reorder-two.svg",
+    "outline": "ionicons/reorder-two-outline.svg",
+    "sharp": "ionicons/reorder-two-sharp.svg"
+  },
+  "repeat": {
+    "filled": "ionicons/repeat.svg",
+    "outline": "ionicons/repeat-outline.svg",
+    "sharp": "ionicons/repeat-sharp.svg"
+  },
+  "resize": {
+    "filled": "ionicons/resize.svg",
+    "outline": "ionicons/resize-outline.svg",
+    "sharp": "ionicons/resize-sharp.svg"
+  },
+  "restaurant": {
+    "filled": "ionicons/restaurant.svg",
+    "outline": "ionicons/restaurant-outline.svg",
+    "sharp": "ionicons/restaurant-sharp.svg"
+  },
+  "return-down-back": {
+    "filled": "ionicons/return-down-back.svg",
+    "outline": "ionicons/return-down-back-outline.svg",
+    "sharp": "ionicons/return-down-back-sharp.svg"
+  },
+  "return-down-forward": {
+    "filled": "ionicons/return-down-forward.svg",
+    "outline": "ionicons/return-down-forward-outline.svg",
+    "sharp": "ionicons/return-down-forward-sharp.svg"
+  },
+  "return-up-back": {
+    "filled": "ionicons/return-up-back.svg",
+    "outline": "ionicons/return-up-back-outline.svg",
+    "sharp": "ionicons/return-up-back-sharp.svg"
+  },
+  "return-up-forward": {
+    "filled": "ionicons/return-up-forward.svg",
+    "outline": "ionicons/return-up-forward-outline.svg",
+    "sharp": "ionicons/return-up-forward-sharp.svg"
+  },
+  "ribbon": {
+    "filled": "ionicons/ribbon.svg",
+    "outline": "ionicons/ribbon-outline.svg",
+    "sharp": "ionicons/ribbon-sharp.svg"
+  },
+  "rocket": {
+    "filled": "ionicons/rocket.svg",
+    "outline": "ionicons/rocket-outline.svg",
+    "sharp": "ionicons/rocket-sharp.svg"
+  },
+  "rose": {
+    "filled": "ionicons/rose.svg",
+    "outline": "ionicons/rose-outline.svg",
+    "sharp": "ionicons/rose-sharp.svg"
+  },
+  "sad": {
+    "filled": "ionicons/sad.svg",
+    "outline": "ionicons/sad-outline.svg",
+    "sharp": "ionicons/sad-sharp.svg"
+  },
+  "save": {
+    "filled": "ionicons/save.svg",
+    "outline": "ionicons/save-outline.svg",
+    "sharp": "ionicons/save-sharp.svg"
+  },
+  "scale": {
+    "filled": "ionicons/scale.svg",
+    "outline": "ionicons/scale-outline.svg",
+    "sharp": "ionicons/scale-sharp.svg"
+  },
+  "scan": {
+    "filled": "ionicons/scan.svg",
+    "outline": "ionicons/scan-outline.svg",
+    "sharp": "ionicons/scan-sharp.svg"
+  },
+  "scan-circle": {
+    "filled": "ionicons/scan-circle.svg",
+    "outline": "ionicons/scan-circle-outline.svg",
+    "sharp": "ionicons/scan-circle-sharp.svg"
+  },
+  "school": {
+    "filled": "ionicons/school.svg",
+    "outline": "ionicons/school-outline.svg",
+    "sharp": "ionicons/school-sharp.svg"
+  },
+  "search": {
+    "filled": "ionicons/search.svg",
+    "outline": "ionicons/search-outline.svg",
+    "sharp": "ionicons/search-sharp.svg"
+  },
+  "search-circle": {
+    "filled": "ionicons/search-circle.svg",
+    "outline": "ionicons/search-circle-outline.svg",
+    "sharp": "ionicons/search-circle-sharp.svg"
+  },
+  "send": {
+    "filled": "ionicons/send.svg",
+    "outline": "ionicons/send-outline.svg",
+    "sharp": "ionicons/send-sharp.svg"
+  },
+  "server": {
+    "filled": "ionicons/server.svg",
+    "outline": "ionicons/server-outline.svg",
+    "sharp": "ionicons/server-sharp.svg"
+  },
+  "settings": {
+    "filled": "ionicons/settings.svg",
+    "outline": "ionicons/settings-outline.svg",
+    "sharp": "ionicons/settings-sharp.svg"
+  },
+  "shapes": {
+    "filled": "ionicons/shapes.svg",
+    "outline": "ionicons/shapes-outline.svg",
+    "sharp": "ionicons/shapes-sharp.svg"
+  },
+  "share": {
+    "filled": "ionicons/share.svg",
+    "outline": "ionicons/share-outline.svg",
+    "sharp": "ionicons/share-sharp.svg"
+  },
+  "share-social": {
+    "filled": "ionicons/share-social.svg",
+    "outline": "ionicons/share-social-outline.svg",
+    "sharp": "ionicons/share-social-sharp.svg"
+  },
+  "shield": {
+    "filled": "ionicons/shield.svg",
+    "outline": "ionicons/shield-outline.svg",
+    "sharp": "ionicons/shield-sharp.svg"
+  },
+  "shield-checkmark": {
+    "filled": "ionicons/shield-checkmark.svg",
+    "outline": "ionicons/shield-checkmark-outline.svg",
+    "sharp": "ionicons/shield-checkmark-sharp.svg"
+  },
+  "shield-half": {
+    "filled": "ionicons/shield-half.svg",
+    "outline": "ionicons/shield-half-outline.svg",
+    "sharp": "ionicons/shield-half-sharp.svg"
+  },
+  "shirt": {
+    "filled": "ionicons/shirt.svg",
+    "outline": "ionicons/shirt-outline.svg",
+    "sharp": "ionicons/shirt-sharp.svg"
+  },
+  "shuffle": {
+    "filled": "ionicons/shuffle.svg",
+    "outline": "ionicons/shuffle-outline.svg",
+    "sharp": "ionicons/shuffle-sharp.svg"
+  },
+  "skull": {
+    "filled": "ionicons/skull.svg",
+    "outline": "ionicons/skull-outline.svg",
+    "sharp": "ionicons/skull-sharp.svg"
+  },
+  "snow": {
+    "filled": "ionicons/snow.svg",
+    "outline": "ionicons/snow-outline.svg",
+    "sharp": "ionicons/snow-sharp.svg"
+  },
+  "sparkles": {
+    "filled": "ionicons/sparkles.svg",
+    "outline": "ionicons/sparkles-outline.svg",
+    "sharp": "ionicons/sparkles-sharp.svg"
+  },
+  "speedometer": {
+    "filled": "ionicons/speedometer.svg",
+    "outline": "ionicons/speedometer-outline.svg",
+    "sharp": "ionicons/speedometer-sharp.svg"
+  },
+  "square": {
+    "filled": "ionicons/square.svg",
+    "outline": "ionicons/square-outline.svg",
+    "sharp": "ionicons/square-sharp.svg"
+  },
+  "star": {
+    "filled": "ionicons/star.svg",
+    "outline": "ionicons/star-outline.svg",
+    "sharp": "ionicons/star-sharp.svg"
+  },
+  "star-half": {
+    "filled": "ionicons/star-half.svg",
+    "outline": "ionicons/star-half-outline.svg",
+    "sharp": "ionicons/star-half-sharp.svg"
+  },
+  "stats-chart": {
+    "filled": "ionicons/stats-chart.svg",
+    "outline": "ionicons/stats-chart-outline.svg",
+    "sharp": "ionicons/stats-chart-sharp.svg"
+  },
+  "stop": {
+    "filled": "ionicons/stop.svg",
+    "outline": "ionicons/stop-outline.svg",
+    "sharp": "ionicons/stop-sharp.svg"
+  },
+  "stop-circle": {
+    "filled": "ionicons/stop-circle.svg",
+    "outline": "ionicons/stop-circle-outline.svg",
+    "sharp": "ionicons/stop-circle-sharp.svg"
+  },
+  "stopwatch": {
+    "filled": "ionicons/stopwatch.svg",
+    "outline": "ionicons/stopwatch-outline.svg",
+    "sharp": "ionicons/stopwatch-sharp.svg"
+  },
+  "storefront": {
+    "filled": "ionicons/storefront.svg",
+    "outline": "ionicons/storefront-outline.svg",
+    "sharp": "ionicons/storefront-sharp.svg"
+  },
+  "subway": {
+    "filled": "ionicons/subway.svg",
+    "outline": "ionicons/subway-outline.svg",
+    "sharp": "ionicons/subway-sharp.svg"
+  },
+  "sunny": {
+    "filled": "ionicons/sunny.svg",
+    "outline": "ionicons/sunny-outline.svg",
+    "sharp": "ionicons/sunny-sharp.svg"
+  },
+  "swap-horizontal": {
+    "filled": "ionicons/swap-horizontal.svg",
+    "outline": "ionicons/swap-horizontal-outline.svg",
+    "sharp": "ionicons/swap-horizontal-sharp.svg"
+  },
+  "swap-vertical": {
+    "filled": "ionicons/swap-vertical.svg",
+    "outline": "ionicons/swap-vertical-outline.svg",
+    "sharp": "ionicons/swap-vertical-sharp.svg"
+  },
+  "sync": {
+    "filled": "ionicons/sync.svg",
+    "outline": "ionicons/sync-outline.svg",
+    "sharp": "ionicons/sync-sharp.svg"
+  },
+  "sync-circle": {
+    "filled": "ionicons/sync-circle.svg",
+    "outline": "ionicons/sync-circle-outline.svg",
+    "sharp": "ionicons/sync-circle-sharp.svg"
+  },
+  "tablet-landscape": {
+    "filled": "ionicons/tablet-landscape.svg",
+    "outline": "ionicons/tablet-landscape-outline.svg",
+    "sharp": "ionicons/tablet-landscape-sharp.svg"
+  },
+  "tablet-portrait": {
+    "filled": "ionicons/tablet-portrait.svg",
+    "outline": "ionicons/tablet-portrait-outline.svg",
+    "sharp": "ionicons/tablet-portrait-sharp.svg"
+  },
+  "telescope": {
+    "filled": "ionicons/telescope.svg",
+    "outline": "ionicons/telescope-outline.svg",
+    "sharp": "ionicons/telescope-sharp.svg"
+  },
+  "tennisball": {
+    "filled": "ionicons/tennisball.svg",
+    "outline": "ionicons/tennisball-outline.svg",
+    "sharp": "ionicons/tennisball-sharp.svg"
+  },
+  "terminal": {
+    "filled": "ionicons/terminal.svg",
+    "outline": "ionicons/terminal-outline.svg",
+    "sharp": "ionicons/terminal-sharp.svg"
+  },
+  "text": {
+    "filled": "ionicons/text.svg",
+    "outline": "ionicons/text-outline.svg",
+    "sharp": "ionicons/text-sharp.svg"
+  },
+  "thermometer": {
+    "filled": "ionicons/thermometer.svg",
+    "outline": "ionicons/thermometer-outline.svg",
+    "sharp": "ionicons/thermometer-sharp.svg"
+  },
+  "thumbs-down": {
+    "filled": "ionicons/thumbs-down.svg",
+    "outline": "ionicons/thumbs-down-outline.svg",
+    "sharp": "ionicons/thumbs-down-sharp.svg"
+  },
+  "thumbs-up": {
+    "filled": "ionicons/thumbs-up.svg",
+    "outline": "ionicons/thumbs-up-outline.svg",
+    "sharp": "ionicons/thumbs-up-sharp.svg"
+  },
+  "thunderstorm": {
+    "filled": "ionicons/thunderstorm.svg",
+    "outline": "ionicons/thunderstorm-outline.svg",
+    "sharp": "ionicons/thunderstorm-sharp.svg"
+  },
+  "ticket": {
+    "filled": "ionicons/ticket.svg",
+    "outline": "ionicons/ticket-outline.svg",
+    "sharp": "ionicons/ticket-sharp.svg"
+  },
+  "time": {
+    "filled": "ionicons/time.svg",
+    "outline": "ionicons/time-outline.svg",
+    "sharp": "ionicons/time-sharp.svg"
+  },
+  "timer": {
+    "filled": "ionicons/timer.svg",
+    "outline": "ionicons/timer-outline.svg",
+    "sharp": "ionicons/timer-sharp.svg"
+  },
+  "today": {
+    "filled": "ionicons/today.svg",
+    "outline": "ionicons/today-outline.svg",
+    "sharp": "ionicons/today-sharp.svg"
+  },
+  "toggle": {
+    "filled": "ionicons/toggle.svg",
+    "outline": "ionicons/toggle-outline.svg",
+    "sharp": "ionicons/toggle-sharp.svg"
+  },
+  "trail-sign": {
+    "filled": "ionicons/trail-sign.svg",
+    "outline": "ionicons/trail-sign-outline.svg",
+    "sharp": "ionicons/trail-sign-sharp.svg"
+  },
+  "train": {
+    "filled": "ionicons/train.svg",
+    "outline": "ionicons/train-outline.svg",
+    "sharp": "ionicons/train-sharp.svg"
+  },
+  "transgender": {
+    "filled": "ionicons/transgender.svg",
+    "outline": "ionicons/transgender-outline.svg",
+    "sharp": "ionicons/transgender-sharp.svg"
+  },
+  "trash": {
+    "filled": "ionicons/trash.svg",
+    "outline": "ionicons/trash-outline.svg",
+    "sharp": "ionicons/trash-sharp.svg"
+  },
+  "trash-bin": {
+    "filled": "ionicons/trash-bin.svg",
+    "outline": "ionicons/trash-bin-outline.svg",
+    "sharp": "ionicons/trash-bin-sharp.svg"
+  },
+  "trending-down": {
+    "filled": "ionicons/trending-down.svg",
+    "outline": "ionicons/trending-down-outline.svg",
+    "sharp": "ionicons/trending-down-sharp.svg"
+  },
+  "trending-up": {
+    "filled": "ionicons/trending-up.svg",
+    "outline": "ionicons/trending-up-outline.svg",
+    "sharp": "ionicons/trending-up-sharp.svg"
+  },
+  "triangle": {
+    "filled": "ionicons/triangle.svg",
+    "outline": "ionicons/triangle-outline.svg",
+    "sharp": "ionicons/triangle-sharp.svg"
+  },
+  "trophy": {
+    "filled": "ionicons/trophy.svg",
+    "outline": "ionicons/trophy-outline.svg",
+    "sharp": "ionicons/trophy-sharp.svg"
+  },
+  "tv": {
+    "filled": "ionicons/tv.svg",
+    "outline": "ionicons/tv-outline.svg",
+    "sharp": "ionicons/tv-sharp.svg"
+  },
+  "umbrella": {
+    "filled": "ionicons/umbrella.svg",
+    "outline": "ionicons/umbrella-outline.svg",
+    "sharp": "ionicons/umbrella-sharp.svg"
+  },
+  "unlink": {
+    "filled": "ionicons/unlink.svg",
+    "outline": "ionicons/unlink-outline.svg",
+    "sharp": "ionicons/unlink-sharp.svg"
+  },
+  "videocam": {
+    "filled": "ionicons/videocam.svg",
+    "outline": "ionicons/videocam-outline.svg",
+    "sharp": "ionicons/videocam-sharp.svg"
+  },
+  "videocam-off": {
+    "filled": "ionicons/videocam-off.svg",
+    "outline": "ionicons/videocam-off-outline.svg",
+    "sharp": "ionicons/videocam-off-sharp.svg"
+  },
+  "volume-high": {
+    "filled": "ionicons/volume-high.svg",
+    "outline": "ionicons/volume-high-outline.svg",
+    "sharp": "ionicons/volume-high-sharp.svg"
+  },
+  "volume-low": {
+    "filled": "ionicons/volume-low.svg",
+    "outline": "ionicons/volume-low-outline.svg",
+    "sharp": "ionicons/volume-low-sharp.svg"
+  },
+  "volume-medium": {
+    "filled": "ionicons/volume-medium.svg",
+    "outline": "ionicons/volume-medium-outline.svg",
+    "sharp": "ionicons/volume-medium-sharp.svg"
+  },
+  "volume-mute": {
+    "filled": "ionicons/volume-mute.svg",
+    "outline": "ionicons/volume-mute-outline.svg",
+    "sharp": "ionicons/volume-mute-sharp.svg"
+  },
+  "volume-off": {
+    "filled": "ionicons/volume-off.svg",
+    "outline": "ionicons/volume-off-outline.svg",
+    "sharp": "ionicons/volume-off-sharp.svg"
+  },
+  "walk": {
+    "filled": "ionicons/walk.svg",
+    "outline": "ionicons/walk-outline.svg",
+    "sharp": "ionicons/walk-sharp.svg"
+  },
+  "wallet": {
+    "filled": "ionicons/wallet.svg",
+    "outline": "ionicons/wallet-outline.svg",
+    "sharp": "ionicons/wallet-sharp.svg"
+  },
+  "warning": {
+    "filled": "ionicons/warning.svg",
+    "outline": "ionicons/warning-outline.svg",
+    "sharp": "ionicons/warning-sharp.svg"
+  },
+  "watch": {
+    "filled": "ionicons/watch.svg",
+    "outline": "ionicons/watch-outline.svg",
+    "sharp": "ionicons/watch-sharp.svg"
+  },
+  "water": {
+    "filled": "ionicons/water.svg",
+    "outline": "ionicons/water-outline.svg",
+    "sharp": "ionicons/water-sharp.svg"
+  },
+  "wifi": {
+    "filled": "ionicons/wifi.svg",
+    "outline": "ionicons/wifi-outline.svg",
+    "sharp": "ionicons/wifi-sharp.svg"
+  },
+  "wine": {
+    "filled": "ionicons/wine.svg",
+    "outline": "ionicons/wine-outline.svg",
+    "sharp": "ionicons/wine-sharp.svg"
+  },
+  "woman": {
+    "filled": "ionicons/woman.svg",
+    "outline": "ionicons/woman-outline.svg",
+    "sharp": "ionicons/woman-sharp.svg"
+  }
+}

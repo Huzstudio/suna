@@ -1,0 +1,33 @@
+@layer suna.components {
+  :where([data-suna-component="aspect-ratio"]) {
+    inline-size: 100%;
+    aspect-ratio: var(--suna-aspect-ratio);
+  }
+
+  :where([data-suna-component="aspect-ratio"][data-clip]) {
+    min-block-size: 0;
+    overflow: hidden;
+    overflow: clip;
+  }
+
+  @supports not (aspect-ratio: 1) {
+    :where([data-suna-component="aspect-ratio"]) {
+      display: flow-root;
+    }
+
+    :where([data-suna-component="aspect-ratio"])::before {
+      content: "";
+      float: inline-start;
+      padding-block-start: calc(100% / var(--suna-aspect-ratio));
+    }
+
+    :where([data-suna-component="aspect-ratio"][data-clip]) {
+      position: relative;
+    }
+
+    :where([data-suna-component="aspect-ratio"][data-clip]) > :where([data-suna-part="content"]) {
+      position: absolute;
+      inset: 0;
+    }
+  }
+}

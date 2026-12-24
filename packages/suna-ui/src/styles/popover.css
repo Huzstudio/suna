@@ -1,0 +1,95 @@
+@layer suna.components {
+  :where([data-suna-component="popover"]) {
+    box-sizing: border-box;
+    z-index: var(--suna-semantic-z-index-layer-popover-value-or-alias);
+    inline-size: var(--suna-component-sizing-popover-width-md-value);
+    max-inline-size: calc(100vw - 2 * var(--suna-semantic-spacing-space-md-px));
+    max-block-size: calc(100vh - 2 * var(--suna-semantic-spacing-space-md-px));
+    max-block-size: calc(100dvh - 2 * var(--suna-semantic-spacing-space-md-px));
+    overflow: auto;
+    padding: var(--suna-semantic-spacing-space-md-px);
+    border: var(--suna-primitive-border-di-er-bile-enler-popover-width-px) solid
+      light-dark(
+        var(--suna-semantic-color-light-border-default),
+        var(--suna-semantic-color-dark-border-default)
+      );
+    border-radius: var(--suna-component-radius-radius-component-popover-px);
+    background-color: light-dark(
+      var(--suna-semantic-color-light-surface-default),
+      var(--suna-semantic-color-dark-surface-default)
+    );
+    color: light-dark(
+      var(--suna-semantic-color-light-foreground-primary),
+      var(--suna-semantic-color-dark-foreground-primary)
+    );
+    font: var(--suna-semantic-typography-body-md);
+    letter-spacing: var(--suna-theme-typography-body-md-letter-spacing);
+    box-shadow:
+      0 var(--suna-primitive-shadow-primitive-shadows-shadow-md-layer-1-y-px)
+        var(--suna-primitive-shadow-primitive-shadows-shadow-md-layer-1-blur-px)
+        var(--suna-primitive-shadow-primitive-shadows-shadow-md-layer-1-spread-px)
+        light-dark(
+          color-mix(
+            in srgb,
+            var(--suna-primitive-color-black)
+              var(--suna-primitive-shadow-primitive-shadows-shadow-md-layer-1-light-opacity),
+            transparent
+          ),
+          color-mix(
+            in srgb,
+            var(--suna-primitive-color-black)
+              var(--suna-primitive-shadow-primitive-shadows-shadow-md-layer-1-dark-opacity),
+            transparent
+          )
+        ),
+      0 var(--suna-primitive-shadow-primitive-shadows-shadow-md-layer-2-y-px)
+        var(--suna-primitive-shadow-primitive-shadows-shadow-md-layer-2-blur-px)
+        var(--suna-primitive-shadow-primitive-shadows-shadow-md-layer-2-spread-px)
+        light-dark(
+          color-mix(
+            in srgb,
+            var(--suna-primitive-color-black)
+              var(--suna-primitive-shadow-primitive-shadows-shadow-md-layer-2-light-opacity),
+            transparent
+          ),
+          color-mix(
+            in srgb,
+            var(--suna-primitive-color-black)
+              var(--suna-primitive-shadow-primitive-shadows-shadow-md-layer-2-dark-opacity),
+            transparent
+          )
+        );
+  }
+
+  :where([data-suna-component="popover"][data-size="sm"]) {
+    inline-size: var(--suna-component-sizing-popover-width-sm-value);
+  }
+
+  :where([data-suna-component="popover"][data-size="lg"]) {
+    inline-size: var(--suna-component-sizing-popover-width-lg-value);
+  }
+
+  :where([data-suna-component="popover"][data-size="xl"]) {
+    inline-size: var(--suna-component-sizing-popover-width-xl-value);
+  }
+
+  :where([data-suna-component="popover"] > [data-slot="title"]) {
+    margin-block-end: var(--suna-semantic-spacing-space-xs-px);
+    font: var(--suna-semantic-typography-label-md);
+    letter-spacing: var(--suna-theme-typography-label-md-letter-spacing);
+  }
+
+  :where([data-suna-component="popover"] > [data-slot="description"]) {
+    margin-block-end: var(--suna-semantic-spacing-space-sm-px);
+    color: light-dark(
+      var(--suna-semantic-color-light-foreground-secondary),
+      var(--suna-semantic-color-dark-foreground-secondary)
+    );
+    font: var(--suna-semantic-typography-body-sm);
+    letter-spacing: var(--suna-theme-typography-body-sm-letter-spacing);
+  }
+
+  :where([data-suna-overlay-scope="popover"]) {
+    display: contents;
+  }
+}

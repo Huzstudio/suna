@@ -1,0 +1,70 @@
+@layer suna.base {
+  body {
+    background-color: var(--suna-color-background-default);
+    color: var(--suna-color-foreground-primary);
+    font-family: "Google Sans Flex", sans-serif;
+    font-weight: 400;
+  }
+
+  main {
+    max-width: 48rem;
+    margin-inline: auto;
+    padding: 1rem;
+  }
+
+  h1 {
+    overflow-wrap: anywhere;
+  }
+
+  .preference-value {
+    display: inline-block;
+    min-inline-size: 7ch;
+  }
+
+  .probe {
+    display: inline-block;
+    padding: 0.5rem;
+    background-color: var(--suna-color-background-default);
+    color: var(--suna-color-foreground-primary);
+    border: 1px solid var(--suna-color-border-interactive);
+  }
+
+  .customization-probe {
+    font: var(--suna-theme-typography-body-md);
+    letter-spacing: var(--suna-theme-typography-body-md-letter-spacing);
+    border-radius: var(--suna-theme-radius-radius-md-px);
+  }
+
+  .code-probe {
+    display: block;
+    font-family: "Google Sans Code", monospace;
+    font-weight: 400;
+  }
+
+  #portal-target {
+    display: block;
+  }
+}
+
+@layer suna.overrides {
+  :where([data-brand="fixture-brand"][data-theme="light"]) {
+    --suna-color-background-default: #123456;
+    --suna-color-foreground-primary: #ffffff;
+    --suna-color-border-interactive: #ffffff;
+  }
+  :where([data-brand="fixture-brand"][data-theme="dark"]) {
+    --suna-color-background-default: #0f172a;
+    --suna-color-foreground-primary: #ffffff;
+    --suna-color-border-interactive: #ffffff;
+  }
+  :where([data-brand="scoped-brand"][data-theme="light"]) {
+    --suna-color-background-default: #14532d;
+    --suna-color-foreground-primary: #ffffff;
+    --suna-color-border-interactive: #ffffff;
+  }
+  :where([data-brand="scoped-brand"][data-theme="dark"]) {
+    --suna-color-background-default: #052e16;
+    --suna-color-foreground-primary: #ffffff;
+    --suna-color-border-interactive: #ffffff;
+  }
+}

@@ -1,0 +1,78 @@
+@layer suna.components {
+  :where([data-suna-component="list"]) {
+    min-inline-size: 0;
+    margin: 0;
+    padding-inline-start: var(--suna-semantic-spacing-space-lg-px);
+    font: var(--suna-semantic-typography-body-md);
+    letter-spacing: var(--suna-theme-typography-body-md-letter-spacing);
+    color: light-dark(
+      var(--suna-semantic-color-light-foreground-primary),
+      var(--suna-semantic-color-dark-foreground-primary)
+    );
+  }
+
+  :where([data-suna-component="list"] > li + li) {
+    margin-block-start: var(--suna-primitive-spacing-stack-xs-px);
+  }
+
+  :where(
+    [data-suna-component="list"] > [data-slot="item"] > :is([data-slot="row"], [data-slot="action"])
+  ) {
+    display: inline-flex;
+    align-items: baseline;
+    gap: var(--suna-semantic-spacing-space-xs-px);
+    max-inline-size: 100%;
+    vertical-align: top;
+  }
+
+  :where(
+    [data-suna-component="list"]
+      > [data-slot="item"]
+      > :is([data-slot="row"], [data-slot="action"])
+      > [data-slot="content"]
+  ) {
+    display: grid;
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+  }
+
+  :where(
+    [data-suna-component="list"]
+      > [data-slot="item"]
+      > :is([data-slot="row"], [data-slot="action"])
+      > [data-slot="content"]
+      > [data-slot="description"]
+  ) {
+    font: var(--suna-semantic-typography-body-sm);
+    letter-spacing: var(--suna-theme-typography-body-sm-letter-spacing);
+    color: light-dark(
+      var(--suna-semantic-color-light-foreground-secondary),
+      var(--suna-semantic-color-dark-foreground-secondary)
+    );
+  }
+
+  :where([data-suna-component="list"] > [data-slot="item"] > [data-slot="action"]) {
+    box-sizing: border-box;
+    inline-size: 100%;
+    min-block-size: var(--suna-primitive-sizing-size-11-px);
+    align-items: center;
+    font: inherit;
+    letter-spacing: inherit;
+    text-align: start;
+  }
+
+  :where([data-suna-component="list"] > [data-slot="item"] > [data-slot="action"]):focus-visible {
+    outline: var(--suna-primitive-shadow-shadow-focus-width-de-er) solid
+      light-dark(
+        var(--suna-semantic-color-light-border-focus),
+        var(--suna-semantic-color-dark-border-focus)
+      );
+    outline-offset: var(--suna-primitive-shadow-shadow-focus-offset-de-er);
+  }
+
+  @media (forced-colors: active) {
+    :where([data-suna-component="list"] > [data-slot="item"] > [data-slot="action"]):focus-visible {
+      outline-color: Highlight;
+    }
+  }
+}

@@ -1,0 +1,118 @@
+@layer suna.components {
+  :where([data-suna-component="button"], [data-suna-component="icon-button"]) {
+    position: relative;
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 0;
+    border-radius: var(--suna-primitive-radius-radius-full-px);
+    text-align: center;
+    box-shadow:
+      inset 0 0 0 var(--_action-border-width) var(--_action-border-color),
+      var(--_action-shadow);
+  }
+
+  :where([data-suna-component="button"]) {
+    --_action-shadow-xs: 0 var(--suna-primitive-shadow-shadow-xs-y-px)
+      var(--suna-primitive-shadow-shadow-xs-blur-px)
+      var(--suna-primitive-shadow-shadow-xs-spread-px)
+      light-dark(
+        color-mix(
+          in srgb,
+          var(--suna-primitive-color-black) var(--suna-primitive-shadow-shadow-xs-light-opacity),
+          transparent
+        ),
+        color-mix(
+          in srgb,
+          var(--suna-primitive-color-black) var(--suna-primitive-shadow-shadow-xs-dark-opacity),
+          transparent
+        )
+      );
+    --_action-shadow-2xs: 0 var(--suna-primitive-shadow-shadow-2xs-y-px)
+      var(--suna-primitive-shadow-shadow-2xs-blur-px)
+      var(--suna-primitive-shadow-shadow-2xs-spread-px)
+      light-dark(
+        color-mix(
+          in srgb,
+          var(--suna-primitive-color-black) var(--suna-primitive-shadow-shadow-2xs-light-opacity),
+          transparent
+        ),
+        color-mix(
+          in srgb,
+          var(--suna-primitive-color-black) var(--suna-primitive-shadow-shadow-2xs-dark-opacity),
+          transparent
+        )
+      );
+  }
+
+  :where([data-suna-component="button"][data-full-width]) {
+    inline-size: 100%;
+  }
+
+  :where([data-suna-component="button"], [data-suna-component="icon-button"]):focus-visible {
+    outline: var(--suna-primitive-shadow-shadow-focus-width-de-er) solid
+      light-dark(
+        var(--suna-semantic-color-light-border-focus),
+        var(--suna-semantic-color-dark-border-focus)
+      );
+    outline-offset: var(--suna-primitive-shadow-shadow-focus-offset-de-er);
+  }
+
+  :where([data-suna-component="button"] > [data-slot="label"]) {
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+  }
+
+  :where([data-suna-component="button"], [data-suna-component="icon-button"])
+    > :where([data-slot="leading-icon"], [data-slot="trailing-icon"], [data-slot="icon"]) {
+    display: inline-flex;
+    flex: none;
+    inline-size: var(--_icon-size);
+    block-size: var(--_icon-size);
+  }
+
+  :where([data-suna-component="button"], [data-suna-component="icon-button"])
+    > :where([data-slot="leading-icon"], [data-slot="trailing-icon"], [data-slot="icon"])
+    > :where(svg) {
+    inline-size: 100%;
+    block-size: 100%;
+  }
+
+  :where([data-suna-component="button"], [data-suna-component="icon-button"])[data-loading]
+    > :where(:not([data-slot="spinner"])) {
+    /* Opacity keeps the label in the accessibility tree as well as in layout. */
+    opacity: 0;
+  }
+
+  :where([data-suna-component="button"], [data-suna-component="icon-button"])
+    > :where([data-slot="spinner"]) {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    box-sizing: border-box;
+    inline-size: var(--_spinner-size);
+    block-size: var(--_spinner-size);
+    pointer-events: none;
+  }
+
+  :where([data-suna-component="button"], [data-suna-component="icon-button"])
+    > :where([data-slot="spinner"])
+    > :where(circle) {
+    r: calc(50% - var(--_spinner-stroke) / 2);
+    fill: none;
+    stroke: currentColor;
+    stroke-width: var(--_spinner-stroke);
+  }
+
+  @media (forced-colors: active) {
+    :where([data-suna-component="button"], [data-suna-component="icon-button"]) {
+      outline: 1px solid ButtonText;
+    }
+
+    :where([data-suna-component="button"], [data-suna-component="icon-button"]):focus-visible {
+      outline-color: Highlight;
+    }
+  }
+}

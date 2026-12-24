@@ -1,0 +1,112 @@
+@layer suna.components {
+  :where([data-suna-component="table-scroll"]) {
+    box-sizing: border-box;
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    overflow-x: auto;
+    border: var(--suna-primitive-border-di-er-bile-enler-table-width-px) solid
+      var(--suna-color-border-default);
+    border-radius: var(--suna-component-radius-radius-component-table-px);
+    background-color: var(--suna-color-surface-default);
+  }
+
+  :where([data-suna-component="table-scroll"]):focus-visible {
+    outline: var(--suna-primitive-shadow-shadow-focus-width-de-er) solid
+      var(--suna-color-border-focus);
+    outline-offset: var(--suna-primitive-shadow-shadow-focus-offset-de-er);
+  }
+
+  :where(table[data-suna-component="table"]) {
+    --_suna-table-row-height: var(--suna-component-sizing-table-row-min-height-default);
+    --_suna-table-header-height: var(--suna-component-sizing-table-header-min-height-default);
+    --_suna-table-padding-inline: var(--suna-component-sizing-table-cell-padding-x-default);
+    --_suna-table-padding-block: var(--suna-component-sizing-table-cell-padding-y-default);
+
+    inline-size: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    color: var(--suna-color-foreground-primary);
+    font: var(--suna-semantic-typography-body-md);
+    letter-spacing: var(--suna-theme-typography-body-md-letter-spacing);
+  }
+
+  :where(table[data-suna-component="table"][data-density="compact"]) {
+    --_suna-table-row-height: var(--suna-component-sizing-table-row-min-height-compact);
+    --_suna-table-header-height: var(--suna-component-sizing-table-header-min-height-compact);
+    --_suna-table-padding-inline: var(--suna-component-sizing-table-cell-padding-x-compact);
+    --_suna-table-padding-block: var(--suna-component-sizing-table-cell-padding-y-compact);
+  }
+
+  :where(table[data-suna-component="table"][data-density="comfortable"]) {
+    --_suna-table-row-height: var(--suna-component-sizing-table-row-min-height-comfortable);
+    --_suna-table-header-height: var(--suna-component-sizing-table-header-min-height-comfortable);
+    --_suna-table-padding-inline: var(--suna-component-sizing-table-cell-padding-x-comfortable);
+    --_suna-table-padding-block: var(--suna-component-sizing-table-cell-padding-y-comfortable);
+  }
+
+  :where(table[data-suna-component="table"] > caption) {
+    caption-side: top;
+    padding-block: var(--_suna-table-padding-block);
+    padding-inline: var(--_suna-table-padding-inline);
+    color: var(--suna-color-foreground-secondary);
+    font: var(--suna-semantic-typography-caption-md);
+    letter-spacing: var(--suna-theme-typography-caption-md-letter-spacing);
+    text-align: start;
+  }
+
+  /* A native row can grow past its specified height to fit its cells. */
+  :where(table[data-suna-component="table"] > :is(tbody, tfoot) > tr) {
+    block-size: var(--_suna-table-row-height);
+  }
+
+  :where(table[data-suna-component="table"] > thead > tr) {
+    block-size: var(--_suna-table-header-height);
+  }
+
+  :where(table[data-suna-component="table"] > :is(thead, tbody, tfoot) > tr > :is(th, td)) {
+    padding-block: var(--_suna-table-padding-block);
+    padding-inline: var(--_suna-table-padding-inline);
+    text-align: start;
+    vertical-align: middle;
+  }
+
+  :where(table[data-suna-component="table"] > :is(thead, tbody, tfoot) > tr > th) {
+    font: var(--suna-semantic-typography-label-md);
+    letter-spacing: var(--suna-theme-typography-label-md-letter-spacing);
+  }
+
+  :where(table[data-suna-component="table"] > thead > tr > :is(th, td)) {
+    border-block-end: var(--suna-primitive-border-table-header-width-px) solid
+      var(--suna-color-border-default);
+  }
+
+  :where(table[data-suna-component="table"] > tbody > tr + tr > :is(th, td)) {
+    border-block-start: var(--suna-primitive-border-table-row-width-px) solid
+      var(--suna-color-border-subtle);
+  }
+
+  :where(table[data-suna-component="table"] > tfoot > tr:first-child > :is(th, td)) {
+    border-block-start: var(--suna-primitive-border-table-header-width-px) solid
+      var(--suna-color-border-default);
+  }
+
+  :where(
+    table[data-suna-component="table"] > :is(thead, tbody, tfoot) > tr > [data-align="center"]
+  ) {
+    text-align: center;
+  }
+
+  :where(table[data-suna-component="table"] > :is(thead, tbody, tfoot) > tr > [data-align="end"]) {
+    text-align: end;
+  }
+
+  :where(table[data-suna-component="table"] > :is(thead, tbody, tfoot) > tr > [data-tabular-nums]) {
+    font-variant-numeric: lining-nums tabular-nums;
+  }
+
+  @media (forced-colors: active) {
+    :where([data-suna-component="table-scroll"]):focus-visible {
+      outline-color: Highlight;
+    }
+  }
+}
