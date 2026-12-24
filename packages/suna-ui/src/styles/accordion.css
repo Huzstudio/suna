@@ -1,6 +1,7 @@
 @layer suna.components {
   :where([data-suna-component="accordion"]) {
     display: grid;
+    --_accordion-motion: 180ms cubic-bezier(0.2, 0.65, 0.3, 1);
     --_accordion-padding-inline: 0px;
     --_accordion-border-color: var(--suna-color-border-subtle);
     min-inline-size: 0;
@@ -140,12 +141,12 @@
 
   @media (prefers-reduced-motion: no-preference) {
     :where([data-suna-component="accordion"] [data-slot="accordion-chevron"]) {
-      transition: rotate var(--suna-semantic-motion-expand);
+      transition: rotate var(--_accordion-motion);
     }
 
     :where([data-suna-component="accordion"] [data-slot="accordion-panel"]:not([hidden])) {
       display: grid;
-      animation: suna-accordion-expand var(--suna-semantic-motion-expand);
+      animation: suna-accordion-expand var(--_accordion-motion);
     }
 
     :where(
@@ -164,9 +165,9 @@
         grid-template-rows: 1fr;
         opacity: 1;
         transition:
-          display var(--suna-semantic-motion-expand) allow-discrete,
-          grid-template-rows var(--suna-semantic-motion-expand),
-          opacity var(--suna-semantic-motion-hover);
+          display var(--_accordion-motion) allow-discrete,
+          grid-template-rows var(--_accordion-motion),
+          opacity var(--_accordion-motion);
       }
 
       :where([data-suna-component="accordion"] [data-slot="accordion-panel"]:not([hidden])) {

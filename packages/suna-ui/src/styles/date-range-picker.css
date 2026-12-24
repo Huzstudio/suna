@@ -23,3 +23,10 @@
     justify-content: center;
   }
 }
+
+@layer suna.components {
+  [data-suna-range-months] > [data-suna-component="calendar"] {
+    border: 0;
+    background: transparent;
+  }
+}

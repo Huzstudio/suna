@@ -4,7 +4,7 @@ import { Badge } from "./badge.js";
 const transactionStates: Readonly<
   Record<string, { label: string; intent: NonNullable<BadgeProps["intent"]> } | undefined>
 > = {
-  Pending: { label: "Pending", intent: "warning" },
+  Pending: { label: "Pending", intent: "info" },
   Submitted: { label: "Submitted", intent: "info" },
   Unknown: { label: "Outcome unknown", intent: "warning" },
   Succeeded: { label: "Succeeded", intent: "success" },

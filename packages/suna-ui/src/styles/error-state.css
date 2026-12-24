@@ -5,17 +5,10 @@
     justify-items: center;
     align-content: center;
     gap: var(--suna-semantic-spacing-space-sm-px);
-    padding: var(--suna-semantic-spacing-space-md-px);
-    border: var(--suna-primitive-border-di-er-bile-enler-empty-state-width-px) solid
-      light-dark(
-        var(--suna-semantic-color-light-status-error-border),
-        var(--suna-semantic-color-dark-status-error-border)
-      );
+    padding: clamp(1rem, 5vw, 2rem);
+    border: 1px solid var(--suna-color-border-subtle);
     border-radius: var(--suna-component-radius-radius-component-empty-state-px);
-    background: light-dark(
-      var(--suna-semantic-color-light-status-error-background),
-      var(--suna-semantic-color-dark-status-error-background)
-    );
+    background: var(--suna-color-surface-default);
     color: light-dark(
       var(--suna-semantic-color-light-foreground-primary),
       var(--suna-semantic-color-dark-foreground-primary)
@@ -25,7 +18,10 @@
   }
 
   :where([data-suna-component="error-state"]) > :where([data-slot="icon"]) {
-    display: inline-flex;
+    display: inline-grid;
+    place-items: center;
+    border-radius: 50%;
+    background: color-mix(in srgb, currentColor 12%, transparent);
     max-inline-size: 100%;
     inline-size: var(--suna-component-sizing-empty-state-icon-size-value);
     block-size: var(--suna-component-sizing-empty-state-icon-size-value);
@@ -36,8 +32,8 @@
   }
 
   :where([data-suna-component="error-state"]) > :where([data-slot="icon"]) > :where(svg, img) {
-    inline-size: 100%;
-    block-size: 100%;
+    inline-size: 55%;
+    block-size: 55%;
   }
 
   :where([data-suna-component="error-state"]) > :where([data-slot="content"]),
@@ -55,8 +51,8 @@
     > :where([data-slot="content"])
     > :where([data-slot="title"]) {
     margin: 0;
-    font: var(--suna-semantic-typography-label-md);
-    letter-spacing: var(--suna-theme-typography-label-md-letter-spacing);
+    font: var(--suna-semantic-typography-heading-h5);
+    letter-spacing: var(--suna-theme-typography-heading-h5-letter-spacing);
   }
 
   :where([data-suna-component="error-state"])

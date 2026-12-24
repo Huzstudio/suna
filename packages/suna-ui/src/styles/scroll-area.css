@@ -47,3 +47,23 @@
     }
   }
 }
+
+@layer suna.components {
+  :where([data-suna-component="scroll-area"][data-axis="block"]) {
+    scrollbar-gutter: stable;
+  }
+
+  @media (forced-colors: none) {
+    :where([data-suna-component="scroll-area"]) {
+      scrollbar-color: light-dark(#a5a5a5, #747474) transparent;
+    }
+
+    :where([data-suna-component="scroll-area"])::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    :where([data-suna-component="scroll-area"])::-webkit-scrollbar-thumb {
+      background: light-dark(#a5a5a5, #747474);
+    }
+  }
+}
