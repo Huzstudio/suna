@@ -32,6 +32,17 @@ test("Checkbox uses native form semantics and an optional wrapping label", () =>
   );
 });
 
+test("Checkbox renders emphasis on the visual wrapper", () => {
+  const html = renderToStaticMarkup(
+    createElement(Checkbox, { emphasized: true, label: "Priority" }),
+  );
+  assert.match(
+    html,
+    /^<label data-suna-component="checkbox" data-size="md" data-emphasized="true">/,
+  );
+  assert.doesNotMatch(html, /<input[^>]*data-emphasized/);
+});
+
 test("Checkbox preserves caller relationships and invalid state", () => {
   const html = renderToStaticMarkup(
     createElement(Checkbox, {

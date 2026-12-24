@@ -1,5 +1,8 @@
 @layer suna.components {
   :where([data-suna-component="checkbox"]) {
+    --_suna-checkbox-accent: var(--suna-color-foreground-primary);
+    --_suna-checkbox-on-accent: var(--suna-color-surface-default);
+    --_suna-checkbox-border: var(--suna-color-border-interactive);
     --_suna-checkbox-size: var(--suna-primitive-sizing-checkbox-size-md);
     --_suna-checkbox-mark: var(--suna-primitive-sizing-checkbox-icon-size-md);
     box-sizing: border-box;
@@ -18,6 +21,12 @@
       var(--suna-semantic-color-dark-foreground-primary)
     );
     overflow-wrap: anywhere;
+  }
+
+  :where([data-suna-component="checkbox"][data-emphasized]) {
+    --_suna-checkbox-accent: var(--suna-color-brand-primary);
+    --_suna-checkbox-on-accent: var(--suna-color-foreground-on-brand);
+    --_suna-checkbox-border: var(--_suna-checkbox-accent);
   }
 
   :where([data-suna-component="checkbox"]):where([data-size="sm"]) {
@@ -52,16 +61,10 @@
     inline-size: var(--_suna-checkbox-size);
     block-size: var(--_suna-checkbox-size);
     border: var(--suna-primitive-border-di-er-bile-enler-checkbox-width-px) solid
-      light-dark(
-        var(--suna-semantic-color-light-border-interactive),
-        var(--suna-semantic-color-dark-border-interactive)
-      );
+      var(--_suna-checkbox-border);
     border-radius: var(--suna-component-radius-radius-component-checkbox-px);
-    background: light-dark(
-      var(--suna-semantic-color-light-surface-default),
-      var(--suna-semantic-color-dark-surface-default)
-    );
-    color: var(--suna-semantic-color-brand-foreground);
+    background: transparent;
+    color: var(--_suna-checkbox-accent);
   }
 
   :where([data-suna-component="checkbox"]):where(:hover):where(:not(:has(> input:disabled)))
@@ -73,10 +76,11 @@
   }
 
   :where([data-suna-component="checkbox"])
-    > :where(input:is(:checked, :indeterminate, [data-indeterminate]))
+    > :where(input:checked:not(:indeterminate, [data-indeterminate]))
     + :where([data-suna-part="indicator"]) {
-    border-color: var(--suna-semantic-color-brand-primary);
-    background: var(--suna-semantic-color-brand-primary);
+    border-color: var(--_suna-checkbox-accent);
+    background: var(--_suna-checkbox-accent);
+    color: var(--_suna-checkbox-on-accent);
   }
 
   :where([data-suna-component="checkbox"])
@@ -106,6 +110,18 @@
       var(--suna-semantic-color-dark-surface-disabled)
     );
     color: inherit;
+  }
+
+  :where([data-suna-component="checkbox"])
+    > :where(input:disabled:checked:not(:indeterminate, [data-indeterminate]))
+    + :where([data-suna-part="indicator"]) {
+    border-color: transparent;
+    background: color-mix(
+      in srgb,
+      var(--_suna-checkbox-accent) 45%,
+      var(--suna-color-surface-default)
+    );
+    color: var(--_suna-checkbox-on-accent);
   }
 
   :where([data-suna-component="checkbox"])
@@ -153,7 +169,7 @@
       background: Canvas;
     }
     :where([data-suna-component="checkbox"])
-      > :where(input:is(:checked, :indeterminate, [data-indeterminate]))
+      > :where(input:checked:not(:indeterminate, [data-indeterminate]))
       + :where([data-suna-part="indicator"]) {
       background: Highlight;
       border-color: Highlight;
