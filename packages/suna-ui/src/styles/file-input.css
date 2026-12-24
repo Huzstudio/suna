@@ -68,9 +68,15 @@
   :where([data-suna-component="file-input"]:focus-visible) {
     outline: var(--suna-primitive-shadow-shadow-focus-width-de-er) solid
       light-dark(
-        var(--suna-semantic-color-light-border-focus),
-        var(--suna-semantic-color-dark-border-focus)
+        var(--suna-semantic-color-light-border-interactive),
+        var(--suna-semantic-color-dark-border-interactive)
       );
-    outline-offset: var(--suna-primitive-shadow-shadow-focus-offset-de-er);
+    outline-offset: 0;
+  }
+
+  @media (forced-colors: active) {
+    :where([data-suna-component="file-input"]:focus-visible) {
+      outline-color: Highlight;
+    }
   }
 }

@@ -63,10 +63,10 @@
   }
 
   :where([data-suna-component="textarea"]:focus-visible) {
-    border-color: var(--suna-color-border-focus);
+    border-color: var(--suna-color-foreground-secondary);
     outline: var(--suna-primitive-shadow-shadow-focus-width-de-er) solid
-      var(--suna-color-border-focus);
-    outline-offset: var(--suna-primitive-shadow-shadow-focus-offset-de-er);
+      var(--suna-color-border-interactive);
+    outline-offset: 0;
   }
 
   :where([data-suna-component="textarea"]):where(
