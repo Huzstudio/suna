@@ -257,4 +257,113 @@
       outline-color: Highlight;
     }
   }
+
+  :where([data-suna-menu-trigger]) {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--suna-semantic-spacing-space-xs-px);
+    max-inline-size: 100%;
+    min-block-size: var(--suna-component-sizing-input-height-md);
+    padding: 0 var(--suna-semantic-spacing-space-sm-px);
+    border: 1px solid var(--suna-color-border-subtle);
+    border-radius: var(--suna-component-radius-radius-component-select-px);
+    background-color: var(--suna-color-surface-default);
+    color: var(--suna-color-foreground-primary);
+    font: var(--suna-semantic-typography-body-sm);
+    text-align: start;
+    cursor: pointer;
+  }
+
+  :where([data-suna-menu-trigger][data-menu-text-trigger]) {
+    inline-size: min(100%, var(--suna-component-sizing-dropdown-default-width-value));
+  }
+
+  :where([data-suna-menu-trigger="dropdown-menu"][data-menu-text-trigger])::after {
+    content: "";
+    inline-size: 7px;
+    block-size: 7px;
+    flex: none;
+    margin-inline: auto 4px;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: translateY(-2px) rotate(45deg);
+  }
+
+  :where([data-suna-menu-trigger]:is(:hover, [aria-expanded="true"]):enabled) {
+    background-color: var(--suna-color-surface-hover);
+  }
+
+  :where([data-suna-menu-trigger]:disabled) {
+    color: var(--suna-color-foreground-disabled);
+    cursor: default;
+  }
+
+  :where([data-suna-menu-trigger]:focus-visible) {
+    outline: var(--suna-primitive-shadow-shadow-focus-width-de-er) solid
+      var(--suna-color-border-interactive);
+    outline-offset: 0;
+  }
+
+  :where([data-suna-component="dropdown-menu"], [data-suna-component="context-menu"]) {
+    box-sizing: border-box;
+    inline-size: var(--suna-component-sizing-dropdown-default-width-value);
+    max-inline-size: min(100vw, var(--suna-component-sizing-dropdown-max-width-value));
+    max-block-size: min(100dvh, var(--suna-component-sizing-dropdown-max-height-value));
+    overflow: auto;
+    padding: var(--suna-component-sizing-dropdown-padding-value);
+    border: 1px solid var(--suna-color-border-subtle);
+    border-radius: var(--suna-component-radius-radius-component-select-px);
+    background-color: var(--suna-color-surface-default);
+    color: var(--suna-color-foreground-primary);
+    font: var(--suna-semantic-typography-body-sm);
+  }
+
+  :where([data-suna-component="dropdown-menu"], [data-suna-component="context-menu"])
+    :where(button[role^="menuitem"]) {
+    box-sizing: border-box;
+    display: block;
+    inline-size: 100%;
+    min-block-size: var(--suna-component-sizing-input-height-md);
+    padding: var(--suna-semantic-spacing-space-2xs-px) var(--suna-semantic-spacing-space-sm-px);
+    border: 0;
+    border-radius: var(--suna-component-radius-radius-component-dropdown-item-px);
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    text-align: start;
+    overflow-wrap: anywhere;
+  }
+
+  :where([data-suna-component="dropdown-menu"], [data-suna-component="context-menu"])
+    :where(button[role^="menuitem"]:enabled:is(:focus, :hover)) {
+    outline: none;
+    background-color: var(--suna-color-brand-primary);
+    color: var(--suna-color-foreground-on-brand);
+    cursor: pointer;
+  }
+
+  :where([data-suna-component="dropdown-menu"], [data-suna-component="context-menu"])
+    :where(button[role^="menuitem"]:disabled) {
+    color: var(--suna-color-foreground-disabled);
+  }
+
+  :where([data-suna-component="dropdown-menu"], [data-suna-component="context-menu"])
+    :where([role="separator"]) {
+    margin-block: var(--suna-semantic-spacing-space-2xs-px);
+    border-block-start: 1px solid var(--suna-color-border-default);
+  }
+
+  @media (forced-colors: active) {
+    :where([data-suna-menu-trigger]:focus-visible) {
+      outline-color: Highlight;
+    }
+
+    :where([data-suna-component="dropdown-menu"], [data-suna-component="context-menu"])
+      :where(button[role^="menuitem"]:enabled:is(:focus, :hover)) {
+      outline: 1px solid Highlight;
+      outline-offset: -1px;
+    }
+  }
 }
