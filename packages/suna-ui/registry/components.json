@@ -700,8 +700,8 @@
       "dependencies": [],
       "primitives": [],
       "foundation": [],
-      "rendering": "server-compatible candidate",
-      "clientBoundary": "Consumer client handler/ref or interactive child only",
+      "rendering": "client interaction candidate",
+      "clientBoundary": "Native range input synchronizes visual progress in a client leaf",
       "specification": {
         "path": "specifications/components/form-controls/slider.md",
         "status": "registered",
