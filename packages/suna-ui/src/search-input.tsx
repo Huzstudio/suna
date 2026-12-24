@@ -87,7 +87,20 @@ export function SearchInput({
       <span data-slot="actions">
         {canClear && (
           <button type="button" aria-label={clearLabel} data-slot="clear" onClick={handleClear}>
-            <span aria-hidden="true">×</span>
+            <span aria-hidden="true" data-slot="clear-icon">
+              <svg
+                focusable="false"
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+              >
+                <path d="m6 6 12 12M18 6 6 18" />
+              </svg>
+            </span>
           </button>
         )}
         {submitAction}
