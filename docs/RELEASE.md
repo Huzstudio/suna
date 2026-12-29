@@ -8,4 +8,16 @@ Suna's independent release requires verification of the exact source and package
 - Record native browser and accessibility results for the exact candidate. The inherited checklist requires actual Safari and VoiceOver on macOS, native Windows AMD64 and NVDA, iOS Safari with VoiceOver, Android Chrome with TalkBack, and applicable Figma parity evidence.
 - Review the resolved dependencies and distributed notices, complete independent security verification, and obtain owner release approval.
 
-Create the canonical candidates with `pnpm build` and `pnpm suna:pack --output artifacts/release-candidate`. Test those archives with `pnpm suna:compatibility --archives artifacts/release-candidate --evidence artifacts/browser-evidence`. For npm publication, publish the approved canonical tarballs in dependency order. The tarballs for tokens and themes must be available before publishing UI. The maintainer needs publish access to the `@huzstudio` npm scope and npm authentication configured on the publishing environment.
+## Record changes
+
+Add a short entry to `unreleased` in [the changelog](./changelog.json) for each user-facing change in the same pull request. Include behavior changes, fixes, deprecations, and changes to setup instructions. The [documentation site](https://suna.huzstudio.com/changelog/) reads this file from the Suna commit that passed CI.
+
+## Approve and publish a release
+
+1. Set all four public Suna package manifests to the same new stable SemVer version. Move the changes that ship into a new first entry under `releases` in the changelog. Use the package version and a date in `YYYY-MM-DD` format.
+2. Merge the candidate to main and wait for Suna CI to pass. CI retains the canonical tarballs as the `suna-npm-packages` artifact. Download that artifact for review and run `pnpm suna:compatibility --archives <artifact-directory> --evidence artifacts/browser-evidence` against the exact candidate.
+3. After the checks above and owner approval, push a `v<version>` tag at that main commit. The tag starts `Publish Suna release`. It publishes those CI archives in dependency order, updates npm's `latest` tags, and creates the GitHub Release from the changelog.
+
+Set up npm Trusted Publishing once for each of the four public packages. Use GitHub organization `Huzstudio`, repository `suna`, and workflow filename `release.yml`. In the trusted publisher's allowed actions, enable both `npm publish` and `npm dist-tag`. [npm Trusted Publishing](https://docs.npmjs.com/trusted-publishers/).
+
+If a release is interrupted, rerun the release workflow for the same tag. It reuses an existing package version only when its registry integrity matches the CI archive. Keep the CI artifact available until publishing succeeds.

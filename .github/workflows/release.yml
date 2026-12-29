@@ -1,0 +1,61 @@
+name: Publish Suna release
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: read
+concurrency:
+  group: suna-npm-release
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+      contents: write
+      id-token: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - id: candidate
+        name: Find the verified main build
+        env:
+          RELEASE_TAG: ${{ github.ref_name }}
+        run: |
+          python3 -B tooling/development/suna/release.py notes "$RELEASE_TAG" > "$RUNNER_TEMP/suna-release.md"
+          commit=$(git rev-parse HEAD)
+          run_id=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/ci.yml/runs?branch=main&event=push&status=success&head_sha=$commit" \
+            --jq '.workflow_runs[0].id // empty')
+          if [[ -z "$run_id" ]]; then
+            echo "::error::Suna CI must pass on main for the exact tagged commit."
+            exit 1
+          fi
+          echo "run-id=$run_id" >> "$GITHUB_OUTPUT"
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: suna-npm-packages
+          path: ${{ runner.temp }}/suna-npm-packages
+          github-token: ${{ github.token }}
+          run-id: ${{ steps.candidate.outputs.run-id }}
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24.24.0'
+          registry-url: https://registry.npmjs.org
+          package-manager-cache: false
+      - run: npm install --global npm@11.21.3
+      - name: Publish and promote the verified packages
+        env:
+          RELEASE_TAG: ${{ github.ref_name }}
+        run: python3 -B tooling/development/suna/release.py publish "$RELEASE_TAG" "$RUNNER_TEMP/suna-npm-packages"
+      - name: Publish the GitHub release notes
+        env:
+          RELEASE_TAG: ${{ github.ref_name }}
+        run: |
+          if ! gh release view "$RELEASE_TAG" --json tagName >/dev/null 2>&1; then
+            gh release create "$RELEASE_TAG" --verify-tag --title "Suna $RELEASE_TAG" \
+              --notes-file "$RUNNER_TEMP/suna-release.md" --latest
+          fi

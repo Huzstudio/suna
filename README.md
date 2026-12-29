@@ -66,10 +66,10 @@ Open [suna.huzstudio.com](https://suna.huzstudio.com) to explore the documentati
 
 ### Use Suna in a React application
 
-The first npm release is pending [release verification](./docs/RELEASE.md). Once the packages are published, install the packages your application uses.
+Suna is available on npm. In an application with React and React DOM `^19.3.1`, install the packages used by the example below.
 
 ```sh
-pnpm add @huzstudio/suna-tokens @huzstudio/suna-themes @huzstudio/suna-ui
+npm install @huzstudio/suna-tokens @huzstudio/suna-themes @huzstudio/suna-ui
 ```
 
 Load the styles once in your application entry point or root layout.
@@ -104,9 +104,12 @@ import { Button } from "@huzstudio/suna-ui/button";
 import "@huzstudio/suna-ui/button.css";
 ```
 
+See the [installation guide](https://suna.huzstudio.com/installation/) for pnpm, optional icons, and theme setup.
+
 ## Documentation
 
 - [Suna documentation](https://suna.huzstudio.com) contains the guides and live examples. The site source is in the Platform repository.
+- [Changelog](https://suna.huzstudio.com/changelog/) lists unreleased changes and release notes.
 - [Component registry](./packages/suna-ui/registry/components.json) drives the published component catalog.
 - [Component specifications](./packages/suna-ui/specifications) explain component behavior, variants, accessibility, and composition.
 - [Release criteria](./docs/RELEASE.md) tracks package verification and the checks required before npm publication.

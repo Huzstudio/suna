@@ -4,7 +4,13 @@
 
 ## Install and use
 
-The first npm release is pending release verification. Once published, install the package with `pnpm add @huzstudio/suna-icons`. To use it from this workspace before publication, add the package to the consumer and build its exports.
+Install [Suna Icons from npm](https://www.npmjs.com/package/@huzstudio/suna-icons).
+
+```sh
+npm install @huzstudio/suna-icons
+```
+
+To work on the package from source, add it to a workspace consumer and build its exports.
 
 ```sh
 pnpm --filter <consumer> add '@huzstudio/suna-icons@workspace:*'
