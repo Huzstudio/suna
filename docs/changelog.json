@@ -8,7 +8,7 @@
       "version": "0.1.0",
       "date": "2026-12-24",
       "changes": [
-        "Published the first npm release of Suna UI, Themes, Tokens, and Icons.",
+        "Published the first stable npm release of Suna UI, Themes, Tokens, and Icons.",
         "Released React components with TypeScript declarations and component-level styles.",
         "Released shared design tokens, light and dark themes, and typed React icons."
       ]
