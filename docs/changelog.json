@@ -1,6 +1,7 @@
 {
   "unreleased": [
     "Added a changelog to the documentation site.",
+    "Moved the Changelog link to the main navigation.",
     "Updated the installation guide with npm and pnpm commands, including a single command for all four packages."
   ],
   "releases": [
