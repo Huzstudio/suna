@@ -1,6 +1,7 @@
 "use client";
 
 import { createElement, useRef, useState } from "react";
+import { BarChart } from "@huzstudio/suna-charts";
 import { IconButton } from "@huzstudio/suna-ui/icon-button";
 import { Button } from "@huzstudio/suna-ui/button";
 import { Separator } from "@huzstudio/suna-ui/separator";
@@ -179,6 +180,13 @@ export function Control() {
       ),
     ),
     createElement(PortalProbe),
+    createElement(BarChart, {
+      title: "Chart fixture",
+      labels: ["Jan", "Feb"],
+      series: [{ label: "Sales", values: [2, 6] }, { label: "Refunds", values: [-1, -3] }],
+      stacked: true,
+      height: 136,
+    }),
     createElement("output", null, activation),
     createElement(
       "div",

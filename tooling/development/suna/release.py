@@ -7,6 +7,7 @@ import json
 import re
 import subprocess
 from pathlib import Path
+from urllib.error import HTTPError
 from urllib.parse import quote
 from urllib.request import Request, urlopen
 
@@ -39,8 +40,13 @@ def release(tag):
 
 def registry_metadata(name):
     request = Request(f"{REGISTRY}/{quote(name, safe='')}", headers={"Cache-Control": "no-cache"})
-    with urlopen(request, timeout=30) as response:
-        return json.load(response)
+    try:
+        with urlopen(request, timeout=30) as response:
+            return json.load(response)
+    except HTTPError as error:
+        if error.code == 404 and name == "@huzstudio/suna-charts":
+            return {"versions": {}, "dist-tags": {}}
+        raise
 
 
 def npm(*args):
@@ -48,16 +54,15 @@ def npm(*args):
 
 
 def publish(version, directory):
-    # Promote UI last so its latest tag only points to a release with all four packages available.
-    packages = ("tokens", "themes", "icons", "ui")
+    # PACKAGES lists dependencies first and UI last.
     archives = {}
-    for package in packages:
+    for package in PACKAGES:
         name = f"@huzstudio/suna-{package}"
         archive = directory / f"huzstudio-suna-{package}-{version}.tgz"
         integrity = "sha512-" + base64.b64encode(hashlib.sha512(archive.read_bytes()).digest()).decode()
         metadata = registry_metadata(name)
-        latest = metadata["dist-tags"]["latest"]
-        if version_key(latest) > version_key(version):
+        latest = metadata["dist-tags"].get("latest")
+        if latest is not None and version_key(latest) > version_key(version):
             raise ValueError(f"{name} already has a newer latest version ({latest})")
         existing = metadata["versions"].get(version)
         if existing and existing["dist"]["integrity"] != integrity:

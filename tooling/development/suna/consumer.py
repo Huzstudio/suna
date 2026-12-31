@@ -123,7 +123,7 @@ def verify(evidence_dir=None, archive_dir=None):
           import { createRequire } from "node:module";
           const host=createRequire(import.meta.url);
           const names=fs.readdirSync("node_modules/@huzstudio");
-          assert.equal(names.length,4);
+          assert.deepEqual(names.sort(),["suna-charts","suna-icons","suna-themes","suna-tokens","suna-ui"]);
           for(const name of names){
             const pkg="@huzstudio/"+name;
             const manifest=JSON.parse(fs.readFileSync("node_modules/"+pkg+"/package.json"));
@@ -151,6 +151,9 @@ def verify(evidence_dir=None, archive_dir=None):
 import { ThemeProvider, ThemeScope } from "@huzstudio/suna-themes/react";
 import { AddIcon } from "@huzstudio/suna-icons";
 import { tokenVariable } from "@huzstudio/suna-tokens";
+import { AreaChart, type ChartSeries } from "@huzstudio/suna-charts";
+const series: ChartSeries[] = [{label:"Sales", values:[1,null,4]}];
+export const plot=<AreaChart title="Sales" labels={["A","B","C"]} series={series} stacked />;
 export const example=<ThemeProvider><ThemeScope><AddIcon color={tokenVariable("color-white")} /></ThemeScope></ThemeProvider>;
 """
         )

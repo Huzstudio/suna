@@ -53,3 +53,38 @@ class ArtifactTests(unittest.TestCase):
         self.assertEqual(first[9], 255)  # The canonical gzip header uses no platform OS code.
         with self.assertRaisesRegex(ValueError, "Incomplete"):
             canonical(data.getvalue(), {**expected, "package/other": b""}, {})
+
+
+class ReleaseTests(unittest.TestCase):
+    def test_only_new_chart_package_may_start_without_registry_metadata(self):
+        from unittest.mock import patch
+        from urllib.error import HTTPError
+        import release
+
+        missing = HTTPError(release.REGISTRY, 404, "missing", {}, None)
+        with patch.object(release, "urlopen", side_effect=missing):
+            result = release.registry_metadata("@huzstudio/suna-charts")
+            self.assertEqual(result, {"versions": {}, "dist-tags": {}})
+            with self.assertRaises(HTTPError):
+                release.registry_metadata("@huzstudio/suna-ui")
+
+    def test_publish_all_archives_before_promoting_latest(self):
+        import tempfile
+        from pathlib import Path
+        from unittest.mock import patch
+        import release
+
+        version = "0.3.0"
+        fresh = {"dist-tags": {}, "versions": {}}
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            for package in release.PACKAGES:
+                (root / f"huzstudio-suna-{package}-{version}.tgz").write_bytes(b"sample")
+            with patch.object(release, "registry_metadata", return_value=fresh), patch.object(
+                release, "npm"
+            ) as npm:
+                release.publish(version, root)
+                calls = [c.args for c in npm.call_args_list]
+                self.assertEqual([c[0] for c in calls], ["publish"] * 5 + ["dist-tag"] * 5)
+                self.assertIn("@huzstudio/suna-charts@0.3.0", calls[7])
+                self.assertIn("@huzstudio/suna-ui@0.3.0", calls[-1])

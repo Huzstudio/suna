@@ -9,7 +9,7 @@ import tarfile
 import tempfile
 from pathlib import Path
 
-PACKAGES = ("tokens", "themes", "ui", "icons")
+PACKAGES = ("tokens", "themes", "charts", "icons", "ui")
 ROOT = Path(__file__).resolve().parents[3]
 
 

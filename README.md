@@ -45,6 +45,7 @@ Suna is a modular design system for React 19 applications. Its 90 components cov
 | [`@huzstudio/suna-tokens`](./packages/suna-tokens) | Design tokens for color, typography, spacing, motion, and other foundations. Includes CSS, TypeScript, and DTCG JSON exports. |
 | [`@huzstudio/suna-themes`](./packages/suna-themes) | Semantic theme styles, the React theme provider, SSR helpers, bundled fonts, and a theme compiler.                            |
 | [`@huzstudio/suna-icons`](./packages/suna-icons)   | Typed SVG icon components with named React exports.                                                                           |
+| [`@huzstudio/suna-charts`](./packages/suna-charts) | Responsive SVG charts with grouped and stacked series, keyboard navigation and optional data tables. |
 | [`@huzstudio/suna-ui`](./packages/suna-ui)         | The React component library, TypeScript declarations, and aggregate and component-level styles.                               |
 
 The UI package uses Themes, which maps Tokens to semantic roles such as text, surface, and border. Icons can be installed independently in a React application.

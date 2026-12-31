@@ -622,5 +622,31 @@
       "README.md",
       "LICENSE"
     ]
+  },
+  "charts": {
+    "exports": {
+      ".": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "./styles.css": "./dist/styles.css"
+    },
+    "peerDependencies": {
+      "react": "^19.3.1",
+      "react-dom": "^19.3.1"
+    },
+    "peerDependenciesMeta": null,
+    "dependencies": {
+      "@huzstudio/suna-themes": "workspace:*"
+    },
+    "optionalDependencies": null,
+    "sideEffects": [
+      "**/*.css"
+    ],
+    "files": [
+      "dist",
+      "README.md",
+      "LICENSE"
+    ]
   }
 }

@@ -1,0 +1,60 @@
+{
+  "name": "@huzstudio/suna-charts",
+  "version": "0.3.0",
+  "private": false,
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./styles.css": "./dist/styles.css"
+  },
+  "scripts": {
+    "build": "tsc && node --input-type=module -e \"import {copyFileSync} from 'node:fs'; copyFileSync('src/styles.css','dist/styles.css')\"",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "test:built": "node --test test/*.test.mjs",
+    "preview": "pnpm build && node examples/build.mjs",
+    "test:browser": "pnpm preview && node --test test/browser.mjs"
+  },
+  "devDependencies": {
+    "@huzstudio/typescript-config": "workspace:*",
+    "@huzstudio/eslint-config": "workspace:*",
+    "eslint": "10.17.0",
+    "typescript": "7.1.2",
+    "@types/react": "19.3.4",
+    "react": "19.3.1",
+    "esbuild": "0.28.2",
+    "@playwright/test": "1.66.1",
+    "axe-core": "4.14.1",
+    "react-dom": "19.3.1",
+    "@types/react-dom": "19.3.0"
+  },
+  "dependencies": {
+    "@huzstudio/suna-themes": "workspace:*"
+  },
+  "peerDependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "license": "Apache-2.0",
+  "author": "Huz Studio",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Huzstudio/suna.git",
+    "directory": "packages/suna-charts"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  }
+}

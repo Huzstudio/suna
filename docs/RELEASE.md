@@ -14,11 +14,13 @@ Add a short entry to `unreleased` in [the changelog](./changelog.json) for each 
 
 ## Approve and publish a release
 
-1. Set all four public Suna package manifests to the same new stable SemVer version. Move the changes that ship into a new first entry under `releases` in the changelog. Use the package version and a date in `YYYY-MM-DD` format.
+1. Set all five public Suna package manifests to the same new stable SemVer version. Move the changes that ship into a new first entry under `releases` in the changelog. Use the package version and a date in `YYYY-MM-DD` format.
 2. Merge the candidate to main and wait for Suna CI to pass. CI retains the canonical tarballs as the `suna-npm-packages` artifact. Download that artifact for review and run `pnpm suna:compatibility --archives <artifact-directory> --evidence artifacts/browser-evidence` against the exact candidate.
 3. After the checks above and owner approval, push a `v<version>` tag at that main commit. The tag starts `Publish Suna release`. It publishes those CI archives in dependency order, updates npm's `latest` tags, and creates the GitHub Release from the changelog.
 
-Set up npm Trusted Publishing once for each of the four public packages. Use GitHub organization `Huzstudio`, repository `suna`, and workflow filename `release.yml`. In the trusted publisher's allowed actions, enable both `npm publish` and `npm dist-tag`. [npm Trusted Publishing](https://docs.npmjs.com/trusted-publishers/).
+Set up npm Trusted Publishing once for each of the five public packages. Use GitHub organization `Huzstudio`, repository `suna`, and workflow filename `release.yml`. In the trusted publisher's allowed actions, enable both `npm publish` and `npm dist-tag`. [npm Trusted Publishing](https://docs.npmjs.com/trusted-publishers/).
+
+Before the first Charts release, verify publishing access for `@huzstudio/suna-charts` separately. Its registry record and latest tag may be absent. The release script checks existing integrity on retries.
 
 If a release is interrupted, rerun the release workflow for the same tag. It reuses an existing package version only when its registry integrity matches the CI archive. Keep the CI artifact available until publishing succeeds.
 
@@ -32,3 +34,7 @@ The screenshot suite covers the form and table fixtures. The packed Next.js and 
 mkdir -p artifacts/browser-evidence
 CFFIXED_USER_HOME="$(mktemp -d)" node packages/suna-ui/test/components.browser.mjs chromium firefox webkit artifacts/browser-evidence/components.json
 ```
+
+## Chart checks
+
+Run `pnpm --dir packages/suna-charts test:browser` after the workspace build. Inspect the generated gallery in `artifacts/preview-0.3.0/index.html` and the light and dark screenshots for 320 and 1280 CSS pixels. Verify that grouped and stacked bars show the same original values, that the keyboard can reach each point, and that data tables work at both widths. The packed consumer matrix also exercises Charts in Next.js and Vite. Before promoting the documentation site, build its Charts page against the matching Suna revision.

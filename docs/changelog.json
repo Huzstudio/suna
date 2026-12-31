@@ -2,6 +2,15 @@
   "unreleased": [],
   "releases": [
     {
+      "version": "0.3.0",
+      "date": "2026-12-31",
+      "changes": [
+        "Added @huzstudio/suna-charts with eight responsive SVG charts, ChartLegend, keyboard controls and optional data tables.",
+        "Added multi-series lines, grouped and stacked bars, and stacked areas with separate positive and negative totals.",
+        "Added a Charts guide with interactive examples, theme colors, axis controls and localized values."
+      ]
+    },
+    {
       "version": "0.2.2",
       "date": "2026-12-31",
       "changes": [

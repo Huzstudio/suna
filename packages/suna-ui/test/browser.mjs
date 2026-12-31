@@ -272,6 +272,13 @@ for (const [name, browserType] of Object.entries({ chromium, firefox, webkit }))
           return result.violations.map(({ id }) => id);
         });
         assert.deepEqual(violations, [], `Button fixture axe findings on ${kind}`);
+        const chart = page.getByRole("slider", { name: "Chart fixture" });
+        await chart.focus();
+        await chart.press("End");
+        assert.equal(await chart.getAttribute("aria-valuetext"), "Feb, Sales 6, Refunds -3");
+        assert.equal(await chart.locator("rect[data-series]").count(), 4);
+        assert.equal(await chart.evaluate((el) => window.getComputedStyle(el).position), "relative");
+        await chart.press("Escape");
         for (const preference of ["dark", "system", "light"]) {
           await page.getByLabel("Fixture theme").selectOption(preference);
           await page.locator('html[data-theme-preference="' + preference + '"]').waitFor();
