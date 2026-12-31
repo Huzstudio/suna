@@ -22,7 +22,8 @@ test("root, granular and native Button expose the canonical API in a server envi
   assert.equal(globalThis.document, undefined);
   assert.equal(Button, GranularButton);
   const root = await import("@huzstudio/suna-ui");
-  const names = new Set();
+  assert.equal(typeof root.SunaLocaleProvider, "function");
+  const names = new Set(["SunaLocaleProvider"]);
   for (const { id, name } of validateRegistry(readRegistry())) {
     const granular = await import(`@huzstudio/suna-ui/${id}`);
     assert.equal(typeof granular[name], "function", id);

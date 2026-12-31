@@ -130,11 +130,11 @@
   }
 
   @media (prefers-reduced-motion: no-preference) {
-    :where(dialog[data-suna-component="alert-dialog"][open]) {
+    :where(dialog[data-suna-component="alert-dialog"]:modal) {
       animation: suna-alert-dialog-enter var(--suna-semantic-motion-hover);
     }
 
-    :where(dialog[data-suna-component="alert-dialog"][open])::backdrop {
+    :where(dialog[data-suna-component="alert-dialog"]:modal)::backdrop {
       animation: suna-alert-dialog-backdrop-enter var(--suna-semantic-motion-standard);
     }
 

@@ -4,6 +4,7 @@ import { createRequire } from "node:module";
 import { test } from "node:test";
 import { createElement as h } from "react";
 import { DataTable } from "../dist/data-table.js";
+import { mount } from "./client.mjs";
 
 const requireThemesTool = createRequire(new URL("../../suna-themes/package.json", import.meta.url));
 const { renderToStaticMarkup } = requireThemesTool("react-dom/server");
@@ -84,6 +85,36 @@ test("DataTable computes an exact sort key once per row and identifies one sorte
   values.length = 0;
   renderToStaticMarkup(table({ ...props, loading: true }));
   assert.deepEqual(values, []);
+});
+
+test("DataTable reuses the sort when selection changes and recalculates for new data", async (t) => {
+  let reads = 0;
+  const sortableColumns = [
+    {
+      ...columns[0],
+      sort: {
+        value(row) {
+          reads++;
+          return row.name;
+        },
+      },
+    },
+  ];
+  const props = {
+    columns: sortableColumns,
+    selectable: true,
+    defaultSort: { columnId: "name", direction: "ascending" },
+  };
+  const ui = await mount(table(props));
+  t.after(() => ui.unmount());
+  assert.equal(reads, rows.length);
+
+  await ui.click(ui.get('tbody input[type="checkbox"]'));
+  assert.equal(reads, rows.length);
+
+  const updated = [...rows, { id: "txn-c", name: "Gamma", amount: "5" }];
+  await ui.render(table({ ...props, data: updated }));
+  assert.equal(reads, rows.length + updated.length);
 });
 
 test("DataTable renders explicit loading and empty states as status text", () => {

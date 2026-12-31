@@ -1,3 +1,5 @@
+"use client";
+import { useFinancialText, type FinancialText } from "./locale.js";
 import type { BadgeProps } from "./badge.js";
 import { Badge } from "./badge.js";
 
@@ -14,7 +16,7 @@ type PaymentState =
   | "Failed";
 
 type PaymentPresentation = {
-  label: string;
+  label: FinancialText;
   intent: NonNullable<BadgeProps["intent"]>;
   tokenState: string;
 };
@@ -54,7 +56,7 @@ function safeStatusLabel(status: string): string {
     .replace(/([a-z0-9])([A-Z])/g, "$1 $2")
     .replace(/[\s_-]+/g, " ")
     .trim();
-  return label.replace(/[\u0000-\u001f\u007f]/g, " ").trim() || "Unknown status";
+  return label.replace(/[\u0000-\u001f\u007f]/g, " ").trim() || "";
 }
 
 export interface PaymentStatusProps extends Omit<BadgeProps, "children" | "intent"> {
@@ -75,10 +77,12 @@ export function PaymentStatus({
   const known = entry !== undefined;
   const normalized = known ? entry.tokenState : "unknown";
 
+  const translate = useFinancialText();
   return (
     <span data-suna-component="payment-status" data-status={normalized}>
       <Badge {...badgeProps} intent={known ? entry.intent : "neutral"} marker={marker}>
-        {label ?? (known ? entry.label : safeStatusLabel(status))}
+        {label ??
+          (known ? translate(entry.label) : safeStatusLabel(status) || translate("Unknown status"))}
       </Badge>
     </span>
   );

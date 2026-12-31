@@ -1,3 +1,5 @@
+"use client";
+import { useSunaMessages } from "./locale.js";
 import type { ComponentPropsWithRef, ReactElement, ReactNode } from "react";
 import { Code } from "./code.js";
 import { CopyButton } from "./copy-button.js";
@@ -18,15 +20,17 @@ export interface TransactionIdProps extends Omit<ComponentPropsWithRef<"div">, "
 }
 
 /** Displays an opaque transaction identifier without assigning it authority. */
-export function TransactionId({
-  value,
-  label,
-  copyable = false,
-  copyButtonLabel = "Copy transaction ID",
-  copiedMessage = "Transaction ID copied to clipboard",
-  copyFailureMessage = "Could not copy transaction ID. Select and copy it manually.",
-  ...nativeProps
-}: TransactionIdProps): ReactElement {
+export function TransactionId(props: TransactionIdProps): ReactElement {
+  const { messages } = useSunaMessages();
+  const {
+    value,
+    label,
+    copyable = false,
+    copyButtonLabel = messages.copyTransaction,
+    copiedMessage = messages.copiedTransaction,
+    copyFailureMessage = messages.failedTransaction,
+    ...nativeProps
+  } = props;
   return (
     <div {...nativeProps} data-suna-component="transaction-id">
       {label !== undefined && label !== null ? <span data-slot="label">{label}</span> : null}

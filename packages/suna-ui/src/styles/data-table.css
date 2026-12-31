@@ -112,3 +112,72 @@
     }
   }
 }
+
+@layer suna.components {
+  :where([data-suna-component="data-table"] > [data-slot="table-tools"]) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: var(--suna-semantic-spacing-space-sm-px);
+    color: var(--suna-color-foreground-primary);
+    font: var(--suna-semantic-typography-body-sm);
+  }
+  :where([data-slot="table-tools"] [data-slot="column-options"]) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--suna-semantic-spacing-space-xs-px) var(--suna-semantic-spacing-space-sm-px);
+    padding-block: var(--suna-semantic-spacing-space-xs-px);
+  }
+  :where([data-slot="table-tools"] > label, [data-slot="table-tools"] > details[open]) {
+    display: grid;
+    min-inline-size: 0;
+    gap: var(--suna-semantic-spacing-space-2xs-px);
+    overflow-wrap: anywhere;
+  }
+  :where([data-slot="table-tools"] :is(input[type="search"], button, summary)) {
+    box-sizing: border-box;
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    min-block-size: var(--suna-component-sizing-input-height-sm);
+    padding: var(--suna-semantic-spacing-space-2xs-px) var(--suna-semantic-spacing-space-sm-px);
+    border: 1px solid var(--suna-color-border-interactive);
+    border-radius: var(--suna-component-radius-radius-component-input-sm-px);
+    color: inherit;
+    background-color: var(--suna-color-surface-default);
+    font: inherit;
+  }
+  :where([data-slot="table-tools"] :is(button:enabled, summary)) {
+    cursor: pointer;
+  }
+  :where([data-slot="table-tools"] button:disabled) {
+    color: var(--suna-color-foreground-disabled);
+  }
+  :where([data-slot="table-tools"] :is(input[type="search"], button, summary):focus-visible) {
+    outline: var(--suna-primitive-shadow-shadow-focus-width-de-er) solid
+      var(--suna-color-border-focus);
+  }
+  :where([data-suna-component="data-table"] tr > [data-pinned]) {
+    position: sticky;
+    inset-inline-start: 0;
+    z-index: 1;
+    background-color: var(--suna-color-surface-default);
+    border-inline-end: 1px solid var(--suna-color-border-subtle);
+  }
+  :where([data-suna-component="data-table"] tr[data-selected] > [data-pinned]) {
+    background-color: light-dark(
+      var(--suna-semantic-color-light-surface-selected),
+      var(--suna-semantic-color-dark-surface-selected)
+    );
+  }
+  :where(
+    [data-suna-component="data-table"] tr:has(> :not([data-pinned]):focus-within) > [data-pinned]
+  ) {
+    position: static;
+  }
+}
+
+@layer suna.components {
+  :where([data-suna-component="data-table"] td > [data-suna-component="amount"]) {
+    white-space: nowrap;
+  }
+}

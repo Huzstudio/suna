@@ -1,4 +1,5 @@
 "use client";
+import { useSunaMessages } from "./locale.js";
 
 import { useMemo, useRef, useState, type ReactNode } from "react";
 import { Combobox, type ComboboxOption } from "./combobox.js";
@@ -44,20 +45,22 @@ function searchableText<Value extends string>(item: CommandItem<Value>): string 
 }
 
 /** A modal command palette that delegates option rendering and keyboard navigation to Combobox. */
-export function Command<Value extends string = string>({
-  items,
-  open,
-  defaultOpen = false,
-  onOpenChange,
-  onValueChange,
-  title = "Command",
-  description,
-  searchLabel = "Search commands",
-  placeholder = "Type a command or search…",
-  emptyMessage = "No commands found.",
-  closeLabel = "Close command menu",
-  dir = "ltr",
-}: CommandProps<Value>) {
+export function Command<Value extends string = string>(props: CommandProps<Value>) {
+  const { messages } = useSunaMessages();
+  const {
+    items,
+    open,
+    defaultOpen = false,
+    onOpenChange,
+    onValueChange,
+    title = messages.title,
+    description,
+    searchLabel = messages.searchLabel,
+    placeholder = messages.placeholder,
+    emptyMessage = messages.commandsEmpty,
+    closeLabel = messages.closeLabel,
+    dir = "ltr",
+  } = props;
   const searchRef = useRef<HTMLInputElement>(null);
   const openIsControlled = open !== undefined;
   const [uncontrolledOpen, setUncontrolledOpen] = useState(defaultOpen);

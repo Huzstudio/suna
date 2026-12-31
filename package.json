@@ -12,6 +12,8 @@
     "test:unit": "turbo run test:built",
     "lint": "turbo run lint",
     "spec:verify": "python3 -B tooling/development/quality/verify_specifications.py",
+    "test:visual": "pnpm --dir packages/suna-themes exec playwright test -c ../suna-ui/test/visual.config.mjs",
+    "test:forms": "node --test packages/suna-ui/test/native-forms.browser.mjs",
     "test:pack": "python3 -B -m unittest discover -s tooling/development/suna -p test_artifacts.py",
     "suna:pack": "python3 -B tooling/development/suna/pack.py",
     "test:spec": "python3 -B -m unittest discover -s tooling/development/quality/tests",

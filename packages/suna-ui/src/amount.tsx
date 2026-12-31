@@ -11,6 +11,10 @@ const currencyExponent: Readonly<Record<string, number>> = {
   KWD: 3,
 };
 
+export function getCurrencyExponent(currency: string): number | undefined {
+  return Object.hasOwn(currencyExponent, currency) ? currencyExponent[currency] : undefined;
+}
+
 export interface AmountProps extends Omit<
   ComponentPropsWithRef<"span">,
   "children" | "dangerouslySetInnerHTML"
@@ -38,7 +42,7 @@ export function formatMinorAmount(
   currencyDisplay: AmountCurrencyDisplay = "symbol",
 ): string | null {
   if (typeof amountMinor !== "string" || !/^-?\d+$/.test(amountMinor)) return null;
-  if (!Object.hasOwn(currencyExponent, currency) || currencyExponent[currency] !== exponent) {
+  if (getCurrencyExponent(currency) !== exponent || exponent === undefined) {
     return null;
   }
 
@@ -92,7 +96,14 @@ export function Amount({
       data-suna-component="amount"
       data-size={size}
       data-invalid={formatted === null ? "" : undefined}
-      aria-label={formatted === null ? "Amount unavailable" : nativeProps["aria-label"]}
+      aria-label={
+        nativeProps["aria-label"] ??
+        (formatted === null
+          ? locale?.split("-")[0] === "tr"
+            ? "Tutar kullanılamıyor"
+            : "Amount unavailable"
+          : undefined)
+      }
     >
       {formatted ?? "—"}
     </span>

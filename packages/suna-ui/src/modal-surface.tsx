@@ -1,15 +1,18 @@
 "use client";
+import { useSunaMessages } from "./locale.js";
 
 import {
+  useCallback,
   useContext,
   useId,
   useLayoutEffect,
   useRef,
   useState,
+  useSyncExternalStore,
   type ReactNode,
   type RefObject,
 } from "react";
-import { Portal, PortalContainerContext } from "./primitives/portal/index.js";
+import { createPortalScope, Portal, PortalContainerContext } from "./primitives/portal/index.js";
 import { DismissableLayer } from "./primitives/dismissable-layer/index.js";
 import { acquireScrollLock } from "./primitives/scroll-lock/index.js";
 
@@ -40,6 +43,10 @@ function outside(dialog: HTMLDialogElement, x: number, y: number) {
   return x < left || x > right || y < top || y > bottom;
 }
 
+const subscribeToHydration = () => () => {};
+const clientRender = () => false;
+const serverRender = () => true;
+
 function NativeSurface({
   variant,
   size,
@@ -48,7 +55,7 @@ function NativeSurface({
   description,
   children,
   footer,
-  closeLabel = "Close",
+  closeLabel,
   dir,
   initialFocusRef,
   onCancel,
@@ -56,7 +63,17 @@ function NativeSurface({
   close,
 }: SurfaceProps & { close: () => void }) {
   const element = useRef<HTMLDialogElement>(null);
-  const [portalContainer, setPortalContainer] = useState<HTMLDivElement | null>(null);
+  const { messages } = useSunaMessages();
+  const [portalScope] = useState(createPortalScope);
+  const setPortalTarget = useCallback(
+    (node: HTMLDivElement | null) => portalScope.setTarget(node),
+    [portalScope],
+  );
+  const heading = useRef<HTMLHeadingElement>(null);
+  const hydrating = useSyncExternalStore(subscribeToHydration, clientRender, serverRender);
+  // Preserve the server fallback for this mount, so React never removes the native
+  // open attribute after showModal() takes ownership of it.
+  const [inlineOpen] = useState(hydrating);
   const backdrop = useRef(false);
   const titleId = useId();
   const descriptionId = useId();
@@ -67,27 +84,27 @@ function NativeSurface({
     if (!dialog) return;
     // The inline server markup is visible without scripting. Upgrade this same node
     // to the top layer without reparenting its children or replacing their IDs.
-    dialog.removeAttribute("open");
+    if (dialog.open) dialog.removeAttribute("open");
     dialog.showModal();
-    const focused = dialog.ownerDocument.activeElement;
-    if (focused?.matches('[data-slot="close"]')) {
-      dialog
-        .querySelector<HTMLElement>('[data-slot="header"] > h2')
-        ?.focus({ preventScroll: true });
+    if (dialog.ownerDocument.activeElement?.matches('[data-slot="close"]')) {
+      heading.current?.focus({ preventScroll: true });
     }
     const release = acquireScrollLock(dialog.ownerDocument);
     return () => {
-      try {
-        if (dialog.open) dialog.close();
-      } finally {
-        release();
-      }
+      release();
+      if (dialog.open) dialog.close();
     };
   }, []);
   useLayoutEffect(() => {
     const dialog = element.current;
     const focusTarget = initialFocusRef?.current;
-    if (focusTarget && dialog?.contains(focusTarget)) focusTarget.focus({ preventScroll: true });
+    if (
+      focusTarget &&
+      dialog?.contains(focusTarget) &&
+      dialog.ownerDocument.activeElement !== focusTarget
+    ) {
+      focusTarget.focus({ preventScroll: true });
+    }
   }, [initialFocusRef]);
 
   function cancel() {
@@ -98,7 +115,7 @@ function NativeSurface({
     <DismissableLayer>
       <dialog
         ref={element}
-        open
+        open={inlineOpen || undefined}
         role={alert ? "alertdialog" : "dialog"}
         aria-modal="true"
         aria-labelledby={titleId}
@@ -139,18 +156,23 @@ function NativeSurface({
           if (dismiss) cancel();
         }}
       >
-        <PortalContainerContext value={portalContainer}>
+        <PortalContainerContext value={portalScope}>
           <header data-slot="header">
-            <h2 id={titleId} tabIndex={-1}>
+            <h2 ref={heading} id={titleId} tabIndex={-1}>
               {title}
             </h2>
             {!alert && (
-              <button type="button" data-slot="close" aria-label={closeLabel} onClick={cancel}>
+              <button
+                type="button"
+                data-slot="close"
+                aria-label={closeLabel ?? messages.close}
+                onClick={cancel}
+              >
                 <span aria-hidden="true">×</span>
               </button>
             )}
           </header>
-          <div data-slot="body" ref={setPortalContainer}>
+          <div data-slot="body" ref={setPortalTarget}>
             {hasDescription && (
               <div id={descriptionId} data-slot="description">
                 {description}
@@ -169,7 +191,7 @@ function NativeSurface({
 
 export function ModalSurface(props: SurfaceProps) {
   const [local, setLocal] = useState(props.defaultOpen ?? false);
-  const nested = useContext(PortalContainerContext) !== undefined;
+  const nested = useContext(PortalContainerContext) !== null;
   if (!(props.open ?? local)) return null;
   function close() {
     if (props.open === undefined) setLocal(false);

@@ -2,7 +2,8 @@
 
 import {
   useCallback,
-  useEffect,
+  useLayoutEffect,
+  useRef,
   useMemo,
   useState,
   type Ref,
@@ -48,13 +49,8 @@ export function useAnchoredPosition(
   options: Omit<UsePositionerOptions, "anchorRef">,
 ) {
   const anchorRef = useMemo(() => ({ current: anchor }), [anchor]);
-  const direction =
-    options.direction ??
-    (anchor && anchor.ownerDocument.defaultView?.getComputedStyle(anchor).direction === "rtl"
-      ? "rtl"
-      : "ltr");
-  const geometry = usePositioner({ ...options, anchorRef, direction });
-  return { geometry, direction };
+  const geometry = usePositioner({ ...options, anchorRef, inheritDirection: true });
+  return { geometry, direction: options.direction ?? geometry?.direction ?? "ltr" };
 }
 
 export interface UsePositionerOptions {
@@ -69,6 +65,7 @@ export interface UsePositionerOptions {
   collisionBoundary?: Element | readonly Element[];
   arrowRef?: RefObject<HTMLElement | null>;
   trackAnimationFrame?: boolean;
+  inheritDirection?: boolean;
 }
 
 function rectOf(element: Element): PositionerRect {
@@ -114,9 +111,12 @@ function collisionRect(view: Window, boundaries: readonly Element[]): Positioner
   return { left, top, right, bottom, width: right - left, height: bottom - top };
 }
 
-function isSameGeometry(previous: PositionerGeometry | null, next: PositionerGeometry): boolean {
+type PositionedGeometry = PositionerGeometry & { direction: PositionerDirection };
+
+function isSameGeometry(previous: PositionedGeometry | null, next: PositionedGeometry): boolean {
   return (
     previous !== null &&
+    previous.direction === next.direction &&
     previous.x === next.x &&
     previous.y === next.y &&
     previous.side === next.side &&
@@ -134,25 +134,34 @@ export function usePositioner({
   floatingRef,
   enabled = true,
   placement = "bottom",
-  direction = "ltr",
+  direction,
   offset = 0,
   alignmentOffset = 0,
   collisionPadding = 0,
   collisionBoundary,
   arrowRef,
   trackAnimationFrame = false,
-}: UsePositionerOptions): PositionerGeometry | null {
-  const [geometry, setGeometry] = useState<PositionerGeometry | null>(null);
-  if (!enabled && geometry !== null) setGeometry(null);
+  inheritDirection = false,
+}: UsePositionerOptions): PositionedGeometry | null {
+  const [geometry, setGeometry] = useState<PositionedGeometry | null>(null);
+  const measured = useRef<PositionedGeometry | null>(null);
 
-  useEffect(() => {
-    if (!enabled) return;
+  useLayoutEffect(() => {
+    const clear = () => {
+      if (measured.current === null) return;
+      measured.current = null;
+      setGeometry(null);
+    };
+    if (!enabled) {
+      clear();
+      return;
+    }
 
     const anchor = anchorRef.current;
     const floating = floatingRef.current;
     const view = floating?.ownerDocument.defaultView;
     if (!anchor || !floating || !view) {
-      setGeometry(null);
+      clear();
       return;
     }
 
@@ -164,24 +173,32 @@ export function usePositioner({
       const currentAnchor = anchorRef.current;
       const currentFloating = floatingRef.current;
       if (!currentAnchor || !currentFloating) {
-        setGeometry(null);
+        clear();
         return;
       }
 
       const arrow = arrowRef?.current;
       const arrowRect = arrow ? rectOf(arrow) : undefined;
-      const next = calculatePosition({
+      const resolvedDirection =
+        direction ??
+        (inheritDirection && view.getComputedStyle(currentAnchor).direction === "rtl"
+          ? "rtl"
+          : "ltr");
+      const position = calculatePosition({
         anchor: rectOf(currentAnchor),
         floating: rectOf(currentFloating),
         boundary: collisionRect(view, boundaries),
         placement,
-        direction,
+        direction: resolvedDirection,
         offset,
         alignmentOffset,
         collisionPadding,
         ...(arrowRect ? { arrow: { width: arrowRect.width, height: arrowRect.height } } : {}),
       });
-      setGeometry((previous) => (isSameGeometry(previous, next) ? previous : next));
+      const next = { ...position, direction: resolvedDirection };
+      if (isSameGeometry(measured.current, next)) return;
+      measured.current = next;
+      setGeometry(next);
     };
 
     const scheduleUpdate = () => {
@@ -193,7 +210,8 @@ export function usePositioner({
       });
     };
 
-    scheduleUpdate();
+    update();
+    if (trackAnimationFrame) scheduleUpdate();
     view.addEventListener("resize", scheduleUpdate);
     view.addEventListener("scroll", scheduleUpdate, true);
     viewport?.addEventListener("resize", scheduleUpdate);
@@ -227,6 +245,7 @@ export function usePositioner({
     collisionBoundary,
     arrowRef,
     trackAnimationFrame,
+    inheritDirection,
   ]);
 
   return enabled ? geometry : null;

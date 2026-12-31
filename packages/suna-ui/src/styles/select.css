@@ -18,8 +18,8 @@
     );
     border: var(--suna-primitive-border-di-er-bile-enler-select-width-px) solid
       light-dark(
-        var(--suna-semantic-color-light-border-subtle),
-        var(--suna-semantic-color-dark-border-subtle)
+        var(--suna-semantic-color-light-border-interactive),
+        var(--suna-semantic-color-dark-border-interactive)
       );
     border-radius: var(--suna-component-radius-radius-component-select-px);
   }
@@ -198,6 +198,21 @@
         background-color var(--suna-semantic-motion-hover),
         border-color var(--suna-semantic-motion-hover),
         box-shadow var(--suna-semantic-motion-hover);
+    }
+  }
+}
+
+@layer suna.components {
+  @supports (appearance: base-select) and (block-size: calc(attr(size type(<number>), 4) * 1px)) {
+    :where([data-suna-component="select"][multiple]) {
+      block-size: calc(attr(size type(<number>), 4) * var(--_suna-select-height) + 2px);
+      padding-inline: 0;
+    }
+    :where([data-suna-component="select"][multiple] > option:checked:not(:hover)) {
+      background-color: light-dark(
+        var(--suna-semantic-color-light-surface-selected),
+        var(--suna-semantic-color-dark-surface-selected)
+      );
     }
   }
 }

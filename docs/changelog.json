@@ -1,10 +1,24 @@
 {
-  "unreleased": [
-    "Added a changelog to the documentation site.",
-    "Moved the Changelog link to the main navigation.",
-    "Updated the installation guide with npm and pnpm commands, including a single command for all four packages."
-  ],
+  "unreleased": [],
   "releases": [
+    {
+      "version": "0.2.0",
+      "date": "2026-12-31",
+      "changes": [
+        "Added a changelog to the documentation site.",
+        "Moved the Changelog link to the main navigation.",
+        "Updated the installation guide with npm and pnpm commands, including a single command for all four packages.",
+        "Added MultiSelect, PhoneInput, TimePicker and FileDropzone to the existing form modules.",
+        "Added SunaLocaleProvider with Turkish and English defaults for Calendar, Combobox, Command, CopyButton, DataTable and PasswordInput, including locale-aware search.",
+        "Added server sorting mode to DataTable to preserve the order of paginated results.",
+        "Added composable column filters, server filtering, a column chooser and optional first-column pinning to DataTable.",
+        "Added exact minor-unit parsing to CurrencyInput for TRY, USD, EUR, JPY and KWD.",
+        "Localized modal close buttons and table tools. Fixed the visible height of multiple selections in supporting browsers.",
+        "Added localized financial labels, code example names, and default date picker instructions. Custom labels take precedence.",
+        "Increased the split navigation menu trigger to a minimum width of 32 CSS pixels.",
+        "Aligned Select and MultiSelect borders with the higher-contrast interactive input border in both themes."
+      ]
+    },
     {
       "version": "0.1.0",
       "date": "2026-12-24",

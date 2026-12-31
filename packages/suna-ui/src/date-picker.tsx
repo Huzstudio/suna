@@ -1,4 +1,5 @@
 "use client";
+import { useSunaMessages } from "./locale.js";
 import { useRef, useState } from "react";
 import { Action } from "./action.js";
 import {
@@ -22,27 +23,29 @@ export interface DatePickerProps extends Pick<
   | "previousMonthLabel"
   | "nextMonthLabel"
 > {
-  label: string;
-  openLabel: string;
+  label?: string;
+  openLabel?: string;
   clearLabel?: string;
-  invalidLabel: string;
+  invalidLabel?: string;
   name?: string;
   disabled?: boolean;
   onValueChange?: (date: string | null) => void;
 }
 
-export function DatePicker({
-  label,
-  openLabel,
-  clearLabel,
-  invalidLabel,
-  name,
-  disabled,
-  value,
-  defaultValue = null,
-  onValueChange,
-  ...calendar
-}: DatePickerProps) {
+export function DatePicker(props: DatePickerProps) {
+  const { messages } = useSunaMessages();
+  const {
+    label = messages.date,
+    openLabel = messages.openCalendar,
+    clearLabel,
+    invalidLabel = messages.dateInvalid,
+    name,
+    disabled,
+    value,
+    defaultValue = null,
+    onValueChange,
+    ...calendar
+  } = props;
   const [inner, setInner] = useState(defaultValue);
   const [open, setOpen] = useState(false);
   const [draft, setDraft] = useState<string | null>(null);

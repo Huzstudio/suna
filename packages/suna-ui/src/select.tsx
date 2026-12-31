@@ -67,3 +67,54 @@ export function Select<Value extends string>({
     </select>
   );
 }
+
+export type MultiSelectProps<Value extends string = string> = Omit<
+  SelectProps<Value>,
+  "placeholder" | "value" | "defaultValue" | "onValueChange"
+> & {
+  value?: readonly NoInfer<Value>[];
+  defaultValue?: readonly NoInfer<Value>[];
+  onValueChange?: (values: NoInfer<Value>[]) => void;
+  visibleRows?: number;
+};
+
+/** Use unique option values. FormData.getAll(name) returns the selected values. */
+export function MultiSelect<Value extends string>({
+  options,
+  size = "md",
+  visibleRows = 4,
+  invalid,
+  value,
+  defaultValue,
+  onChange,
+  onValueChange,
+  ...props
+}: MultiSelectProps<Value>): ReactElement {
+  function handleChange(event: ChangeEvent<HTMLSelectElement>) {
+    const selected = Array.from(
+      event.currentTarget.selectedOptions,
+      (option) => options[option.index]!.value,
+    );
+    onChange?.(event);
+    onValueChange?.(selected);
+  }
+  return (
+    <select
+      {...props}
+      multiple
+      size={visibleRows}
+      data-suna-component="select"
+      data-size={size}
+      aria-invalid={invalid || props["aria-invalid"]}
+      value={value}
+      defaultValue={value === undefined ? defaultValue : undefined}
+      onChange={onValueChange ? handleChange : onChange}
+    >
+      {options.map((option) => (
+        <option key={option.value} value={option.value} disabled={option.disabled}>
+          {option.label}
+        </option>
+      ))}
+    </select>
+  );
+}

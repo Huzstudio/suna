@@ -1,4 +1,5 @@
 "use client";
+import { useSunaMessages } from "./locale.js";
 
 import { useState, type ReactElement, type ReactNode } from "react";
 import { IconButton } from "./icon-button.js";
@@ -39,16 +40,18 @@ function PasswordVisibilityIcon({ slashed = false }: { slashed?: boolean }): Rea
   );
 }
 
-export function PasswordInput({
-  size = "md",
-  fullWidth = false,
-  showPasswordLabel = "Show password",
-  hidePasswordLabel = "Hide password",
-  dir,
-  disabled,
-  leadingIcon,
-  ...nativeProps
-}: PasswordInputProps): ReactElement {
+export function PasswordInput(props: PasswordInputProps): ReactElement {
+  const { messages } = useSunaMessages();
+  const {
+    size = "md",
+    fullWidth = false,
+    showPasswordLabel = messages.showPasswordLabel,
+    hidePasswordLabel = messages.hidePasswordLabel,
+    dir,
+    disabled,
+    leadingIcon,
+    ...nativeProps
+  } = props;
   const [visible, setVisible] = useState(false);
   const label = visible ? hidePasswordLabel : showPasswordLabel;
 

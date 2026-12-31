@@ -147,7 +147,9 @@ const borderReferences = Object.fromEntries(
 const essentialBorderReferences = Object.fromEntries(
   themes.map((theme) => {
     const path = ["semantic", "color", theme, "border", "interactive"];
-    return [theme, token(tokens, path).$extensions.payhuz.sourceValue];
+    const alias = token(tokens, path).$value;
+    const primitive = token(tokens, alias.slice(1, -1).split("."));
+    return [theme, primitive.$value.hex];
   }),
 );
 

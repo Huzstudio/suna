@@ -63,6 +63,8 @@
   }
 
   :where([data-suna-component="navigation-menu"] [data-slot="navigation-trigger"][data-split]) {
+    min-inline-size: var(--suna-primitive-sizing-size-8-px);
+    justify-content: center;
     padding-inline: var(--suna-semantic-spacing-space-xs-px);
   }
 

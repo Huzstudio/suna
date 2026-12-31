@@ -1,4 +1,5 @@
 "use client";
+import { useSunaMessages } from "./locale.js";
 
 import { useState, type ReactNode } from "react";
 import { Button, type ButtonProps } from "./button.js";
@@ -27,7 +28,7 @@ export interface CopyButtonProps extends Omit<
 > {
   /** Exact text copied after a user activates the button. */
   value: string;
-  /** Accessible name; the visible button label remains "Copy". */
+  /** Accessible name; the visible label follows SunaLocaleProvider. */
   label?: string;
   /** Announcement after the clipboard accepts the write. */
   copiedMessage?: string;
@@ -91,20 +92,22 @@ function FailureGlyph() {
 }
 
 /** Copies the exact supplied string and announces only the resulting state. */
-export function CopyButton({
-  value,
-  label = "Copy to clipboard",
-  copiedMessage = "Copied to clipboard",
-  failureMessage = "Could not copy text. Copy it manually.",
-  showStatus = false,
-  copyIcon,
-  copiedIcon,
-  failedIcon,
-  disabled,
-  variant = "secondary",
-  size = "sm",
-  ...buttonProps
-}: CopyButtonProps) {
+export function CopyButton(props: CopyButtonProps) {
+  const { messages } = useSunaMessages();
+  const {
+    value,
+    label = messages.label,
+    copiedMessage = messages.copiedMessage,
+    failureMessage = messages.failureMessage,
+    showStatus = false,
+    copyIcon,
+    copiedIcon,
+    failedIcon,
+    disabled,
+    variant = "secondary",
+    size = "sm",
+    ...buttonProps
+  } = props;
   const [snapshot, setSnapshot] = useState<CopyStateSnapshot>(() => ({ value, status: "idle" }));
   const state = snapshot.value === value ? snapshot.status : "idle";
   if (snapshot.value !== value) setSnapshot({ value, status: "idle" });
@@ -133,7 +136,7 @@ export function CopyButton({
       : state === "failed"
         ? failureMessage
         : state === "copying"
-          ? "Copying"
+          ? messages.copying
           : "";
   const icon =
     state === "copied"
@@ -156,7 +159,7 @@ export function CopyButton({
         leadingIcon={icon}
         onClick={() => void handleCopy()}
       >
-        Copy
+        {messages.copy}
       </Button>
       <span
         data-slot="status"

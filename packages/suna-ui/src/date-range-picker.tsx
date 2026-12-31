@@ -1,4 +1,5 @@
 "use client";
+import { useSunaMessages } from "./locale.js";
 import { useRef, useState, useEffect } from "react";
 import { Action } from "./action.js";
 import {
@@ -18,11 +19,11 @@ export interface DateRange {
 type Limits = Pick<CalendarProps, "minDate" | "maxDate" | "disabledDates" | "isDateDisabled">;
 export interface DateRangePickerProps
   extends Limits, Pick<CalendarProps, "locale" | "previousMonthLabel" | "nextMonthLabel"> {
-  startLabel: string;
-  endLabel: string;
-  openLabel: string;
-  incompleteLabel: string;
-  invalidLabel: string;
+  startLabel?: string;
+  endLabel?: string;
+  openLabel?: string;
+  incompleteLabel?: string;
+  invalidLabel?: string;
   clearLabel?: string;
   disabled?: boolean;
   value?: DateRange | null;
@@ -115,19 +116,21 @@ function Months({
   );
 }
 
-export function DateRangePicker({
-  value,
-  defaultValue = null,
-  onValueChange,
-  startLabel,
-  endLabel,
-  openLabel,
-  incompleteLabel,
-  invalidLabel,
-  clearLabel,
-  disabled,
-  ...calendar
-}: DateRangePickerProps) {
+export function DateRangePicker(props: DateRangePickerProps) {
+  const { messages } = useSunaMessages();
+  const {
+    value,
+    defaultValue = null,
+    onValueChange,
+    startLabel = messages.dateStart,
+    endLabel = messages.dateEnd,
+    openLabel = messages.openCalendar,
+    incompleteLabel = messages.rangeIncomplete,
+    invalidLabel = messages.rangeInvalid,
+    clearLabel,
+    disabled,
+    ...calendar
+  } = props;
   const [inner, setInner] = useState(defaultValue);
   const selection = value === undefined ? inner : value;
   const [open, setOpen] = useState(false);

@@ -1,4 +1,5 @@
 "use client";
+import { useSunaMessages } from "./locale.js";
 
 import {
   useCallback,
@@ -317,30 +318,31 @@ function CalendarDay({
   );
 }
 
-export function Calendar({
-  locale,
-  range,
-  onDayPreview,
-  value,
-  defaultValue = null,
-  onValueChange,
-  month,
-  defaultMonth,
-  onMonthChange,
-  minDate,
-  maxDate,
-  disabledDates,
-  isDateDisabled: isDateDisabledProp,
-  previousMonthLabel = "Previous month",
-  nextMonthLabel = "Next month",
-  id,
-  className,
-  dir,
-  "aria-label": ariaLabel,
-  "aria-labelledby": ariaLabelledBy,
-  ref,
-  ...rootProps
-}: CalendarProps): ReactElement {
+export function Calendar(props: CalendarProps): ReactElement {
+  const {
+    locale,
+    range,
+    onDayPreview,
+    value,
+    defaultValue = null,
+    onValueChange,
+    month,
+    defaultMonth,
+    onMonthChange,
+    minDate,
+    maxDate,
+    disabledDates,
+    isDateDisabled: isDateDisabledProp,
+    previousMonthLabel,
+    nextMonthLabel,
+    id,
+    className,
+    dir,
+    "aria-label": ariaLabel,
+    "aria-labelledby": ariaLabelledBy,
+    ref,
+    ...rootProps
+  } = props;
   if (!locale) throw new TypeError("Calendar requires an explicit locale.");
   if (value != null) getDateParts(value);
   if (defaultValue != null) getDateParts(defaultValue);
@@ -352,6 +354,7 @@ export function Calendar({
     throw new RangeError("Calendar minDate must be on or before maxDate.");
   }
 
+  const { messages } = useSunaMessages();
   const calendarId = useId();
   const today = useState(() => new Date().toISOString().slice(0, 10))[0];
   const initialSelection = value === undefined ? defaultValue : value;
@@ -604,7 +607,7 @@ export function Calendar({
         <button
           type="button"
           data-suna-part="month-previous"
-          aria-label={previousMonthLabel}
+          aria-label={previousMonthLabel ?? messages.previousMonthLabel}
           onClick={() => navigateMonth(-1)}
         >
           <span aria-hidden="true">‹</span>
@@ -613,7 +616,7 @@ export function Calendar({
         <button
           type="button"
           data-suna-part="month-next"
-          aria-label={nextMonthLabel}
+          aria-label={nextMonthLabel ?? messages.nextMonthLabel}
           onClick={() => navigateMonth(1)}
         >
           <span aria-hidden="true">›</span>

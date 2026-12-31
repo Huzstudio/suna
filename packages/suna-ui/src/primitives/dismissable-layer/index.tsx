@@ -98,13 +98,13 @@ function createManager(document: Document): LayerManager {
     nextOrder: 0,
     onPointerDown(event) {
       const layer = topLayer(manager);
-      if (layer && !isInsideLayer(layer, event)) {
-        layer.callbacks().onPointerDownOutside?.(event);
-      }
+      const callback = layer?.callbacks().onPointerDownOutside;
+      if (layer && callback && !isInsideLayer(layer, event)) callback(event);
     },
     onFocusIn(event) {
       const layer = topLayer(manager);
-      if (layer && !isInsideLayer(layer, event)) layer.callbacks().onFocusOutside?.(event);
+      const callback = layer?.callbacks().onFocusOutside;
+      if (layer && callback && !isInsideLayer(layer, event)) callback(event);
     },
     onKeyDown(event) {
       if (event.key === "Escape" && !event.defaultPrevented) {

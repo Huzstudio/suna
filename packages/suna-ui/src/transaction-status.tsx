@@ -1,8 +1,17 @@
+"use client";
+import { useFinancialText, type FinancialText } from "./locale.js";
 import type { BadgeProps } from "./badge.js";
 import { Badge } from "./badge.js";
 
 const transactionStates: Readonly<
-  Record<string, { label: string; intent: NonNullable<BadgeProps["intent"]> } | undefined>
+  Record<
+    string,
+    | {
+        label: FinancialText;
+        intent: NonNullable<BadgeProps["intent"]>;
+      }
+    | undefined
+  >
 > = {
   Pending: { label: "Pending", intent: "info" },
   Submitted: { label: "Submitted", intent: "info" },
@@ -16,7 +25,7 @@ function statusLabel(status: string): string {
     .replace(/([a-z0-9])([A-Z])/g, "$1 $2")
     .replace(/[\s_-]+/g, " ")
     .trim();
-  return label.replace(/[\u0000-\u001f\u007f]/g, " ").trim() || "Unknown status";
+  return label.replace(/[\u0000-\u001f\u007f]/g, " ").trim() || "";
 }
 
 export interface TransactionStatusProps extends Omit<BadgeProps, "children" | "intent"> {
@@ -35,13 +44,15 @@ export function TransactionStatus({
   const entry = Object.hasOwn(transactionStates, status) ? transactionStates[status] : undefined;
   const known = entry !== undefined;
 
+  const translate = useFinancialText();
   return (
     <span
       data-suna-component="transaction-status"
       data-status={known ? status.toLowerCase() : "unknown"}
     >
       <Badge {...badgeProps} intent={known ? entry.intent : "neutral"} marker={marker}>
-        {label ?? (known ? entry.label : statusLabel(status))}
+        {label ??
+          (known ? translate(entry.label) : statusLabel(status) || translate("Unknown status"))}
       </Badge>
     </span>
   );

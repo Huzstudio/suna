@@ -1,7 +1,7 @@
 import type { ComponentPropsWithRef, ReactNode } from "react";
 
 export type InputSize = "sm" | "md" | "lg" | "xl";
-export type InputType = "text" | "email" | "password" | "search" | "tel" | "url";
+export type InputType = "text" | "email" | "password" | "search" | "tel" | "url" | "time";
 
 export interface InputProps extends Omit<
   ComponentPropsWithRef<"input">,
@@ -45,4 +45,26 @@ export function Input({
       ) : null}
     </span>
   );
+}
+
+export type PhoneInputProps = Omit<InputProps, "type">;
+
+/** Preserves international prefixes, spaces and incomplete numbers while editing. */
+export function PhoneInput({ autoComplete = "tel", inputMode = "tel", ...props }: PhoneInputProps) {
+  return <Input {...props} type="tel" autoComplete={autoComplete} inputMode={inputMode} />;
+}
+
+export interface TimePickerProps extends Omit<
+  InputProps,
+  "type" | "value" | "defaultValue" | "min" | "max"
+> {
+  value?: string;
+  defaultValue?: string;
+  min?: string;
+  max?: string;
+}
+
+/** Native wall-clock time. The browser handles validation and localized display. */
+export function TimePicker(props: TimePickerProps) {
+  return <Input {...props} type="time" />;
 }

@@ -1,3 +1,5 @@
+"use client";
+import { useSunaMessages } from "./locale.js";
 import type { ComponentPropsWithRef, ReactNode } from "react";
 import { Code } from "./code.js";
 
@@ -25,7 +27,9 @@ export function CodeBlock({
   ...nativeProps
 }: CodeBlockProps) {
   const hasHeader = filename !== undefined || language !== undefined || actions != null;
-  const regionName = accessibleName ?? (filename ? `Code example: ${filename}` : "Code example");
+  const { messages } = useSunaMessages();
+  const regionName =
+    accessibleName ?? (filename ? `${messages.codeExample}: ${filename}` : messages.codeExample);
 
   return (
     <div {...nativeProps} data-suna-component="code-block">

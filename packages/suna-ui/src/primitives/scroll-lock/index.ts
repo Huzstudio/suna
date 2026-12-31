@@ -12,8 +12,9 @@ export function acquireScrollLock(owner: Document): () => void {
     const root = owner.documentElement;
     const view = owner.defaultView;
     const style = root.style;
-    const gap = view && root.clientWidth ? Math.max(0, view.innerWidth - root.clientWidth) : 0;
-    const computed = view?.getComputedStyle(root);
+    const clientWidth = root.clientWidth;
+    const gap = view && clientWidth ? Math.max(0, view.innerWidth - clientWidth) : 0;
+    const computed = gap > 0 ? view?.getComputedStyle(root) : undefined;
     const compensate = gap > 0 && !computed?.scrollbarGutter?.includes("stable");
     const keys = ["overflow-x", "overflow-y"];
     if (compensate) keys.push("padding-inline-end");

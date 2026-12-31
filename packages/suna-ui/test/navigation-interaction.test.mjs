@@ -187,3 +187,14 @@ test("Dialogs keep their modal session when an initial focus ref is replaced", a
     dialog.close = close;
   }
 });
+
+test("ArrowDown moves into a navigation panel both before and after opening", async (t) => {
+  const ui = await mount(cases["navigation-menu"]);
+  t.after(ui.unmount);
+  const trigger = ui.get("button");
+  await ui.key(trigger, "ArrowRight");
+  await ui.key(trigger, "ArrowDown");
+  assert.equal(trigger.getAttribute("aria-expanded"), "true");
+  await ui.key(trigger, "ArrowDown");
+  assert.ok(document.activeElement === ui.all("a")[1]);
+});

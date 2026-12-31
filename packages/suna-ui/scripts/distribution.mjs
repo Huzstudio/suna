@@ -36,6 +36,7 @@ export async function distribute(check) {
   const modules = new Set([
     "index",
     "action",
+    "locale",
     "internal/interaction",
     "internal/use-resettable-input",
   ]);

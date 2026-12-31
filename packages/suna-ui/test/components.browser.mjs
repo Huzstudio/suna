@@ -3,63 +3,10 @@ import { createRequire } from "node:module";
 import { readFile, writeFile } from "node:fs/promises";
 import { createElement as h } from "react";
 import { fileURLToPath } from "node:url";
+import { cases, expectedIds } from "./static-cases.mjs";
 import { interactiveCases } from "./interactive.browser.mjs";
 import { readRegistry } from "../scripts/registry.mjs";
 
-const expectedIds = [
-  "accordion",
-  "alert",
-  "aspect-ratio",
-  "avatar",
-  "badge",
-  "banner",
-  "box",
-  "button-group",
-  "caption",
-  "card",
-  "checkbox",
-  "code",
-  "container",
-  "description-list",
-  "emphasis",
-  "empty-state",
-  "error-state",
-  "fieldset",
-  "file-input",
-  "form-description",
-  "form-message",
-  "grid",
-  "heading",
-  "inline",
-  "input",
-  "input-group",
-  "label",
-  "link",
-  "list",
-  "progress",
-  "radio",
-  "result",
-  "scroll-area",
-  "select",
-  "skeleton",
-  "slider",
-  "spacer",
-  "spinner",
-  "stack",
-  "statistic",
-  "stepper",
-  "strong",
-  "switch",
-  "table",
-  "tag",
-  "textarea",
-  "toggle",
-];
-
-const load = async (id) => import(`../dist/${id}.js`);
-const modules = Object.fromEntries(
-  await Promise.all(expectedIds.map(async (id) => [id, await load(id)])),
-);
 const requireThemes = createRequire(new URL("../../suna-themes/package.json", import.meta.url));
 const playwright = requireThemes("@playwright/test");
 const axePath = requireThemes.resolve("axe-core/axe.min.js");
@@ -158,6 +105,16 @@ async function exercise(page, id) {
     !row.overflowsViewport && row.documentWidth <= 320,
     id + " overflows 320 CSS px: " + JSON.stringify(row),
   );
+  if (id === "navigation-menu") {
+    const bounds = await element
+      .locator('[data-slot="navigation-trigger"][data-split]')
+      .first()
+      .boundingBox();
+    assert(
+      bounds && bounds.width >= 24 && bounds.height >= 24,
+      "Navigation split target is too small",
+    );
+  }
   const issues = await page.evaluate(async () => {
     const audit = await window.axe.run("body", {
       runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] },
@@ -268,147 +225,6 @@ const packageCss = await Promise.all(
   ].map((url) => readFile(url, "utf8")),
 );
 const css = packageCss.join("\n");
-const icon = h("svg", { viewBox: "0 0 24 24" }, h("circle", { cx: 12, cy: 12, r: 8 }));
-const { Accordion, AccordionItem } = modules.accordion;
-const { ButtonGroup, ButtonGroupItem } = modules["button-group"];
-const { DescriptionList, DescriptionListItem } = modules["description-list"];
-const { Fieldset } = modules.fieldset;
-const { InputGroup } = modules["input-group"];
-const { List, ListItem } = modules.list;
-const { Table, TableCell, TableHeaderCell } = modules.table;
-
-const cases = [
-  [
-    "accordion",
-    h(Accordion, null, h(AccordionItem, { value: "one", label: "First step" }, "Details")),
-  ],
-  ["alert", h(modules.alert.Alert, { title: "Saved", leadingIcon: icon }, "Changes are saved")],
-  ["aspect-ratio", h(modules["aspect-ratio"].AspectRatio, { ratio: 16 / 9 }, "Preview")],
-  ["avatar", h(modules.avatar.Avatar, { alt: "Ada Lovelace", initials: "AL" })],
-  ["badge", h(modules.badge.Badge, null, "Active")],
-  ["banner", h(modules.banner.Banner, { leadingIcon: icon }, "Scheduled maintenance")],
-  ["box", h(modules.box.Box, null, "Content")],
-  [
-    "button-group",
-    h(
-      ButtonGroup,
-      { "aria-label": "Document actions" },
-      h(ButtonGroupItem, null, "Save"),
-      h(ButtonGroupItem, null, "Cancel"),
-    ),
-  ],
-  ["caption", h(modules.caption.Caption, { as: "p" }, "Supporting copy")],
-  ["card", h(modules.card.Card, { header: "Details" }, "Content")],
-  ["checkbox", h(modules.checkbox.Checkbox, { label: "Agree to the terms" })],
-  ["code", h(modules.code.Code, null, "const value = 1;")],
-  ["container", h(modules.container.Container, { maxWidth: "md" }, "Page content")],
-  [
-    "description-list",
-    h(DescriptionList, null, h(DescriptionListItem, { term: "Status" }, "Ready")),
-  ],
-  ["emphasis", h(modules.emphasis.Emphasis, null, "Important")],
-  [
-    "empty-state",
-    h(modules["empty-state"].EmptyState, {
-      title: "No records",
-      description: "Create a record to begin.",
-    }),
-  ],
-  [
-    "error-state",
-    h(modules["error-state"].ErrorState, {
-      title: "Could not load",
-      description: "Try again later.",
-      icon,
-    }),
-  ],
-  [
-    "fieldset",
-    h(Fieldset, { legend: "Contact" }, h("label", null, "Email", h("input", { type: "email" }))),
-  ],
-  ["file-input", h(modules["file-input"].FileInput, { "aria-label": "Upload document" })],
-  [
-    "form-description",
-    h(modules["form-description"].FormDescription, null, "Use the legal business name."),
-  ],
-  [
-    "form-message",
-    h(modules["form-message"].FormMessage, { id: "message" }, "The value is valid."),
-  ],
-  ["grid", h(modules.grid.Grid, { columns: 2 }, h("span", null, "A"), h("span", null, "B"))],
-  ["heading", h(modules.heading.Heading, { as: "h2" }, "Account details")],
-  [
-    "inline",
-    h(modules.inline.Inline, null, h("span", null, "Primary"), h("span", null, "Secondary")),
-  ],
-  ["input", h(modules.input.Input, { "aria-label": "Search" })],
-  [
-    "input-group",
-    h(InputGroup, { startAdornment: "$" }, h(modules.input.Input, { "aria-label": "Amount" })),
-  ],
-  [
-    "label",
-    h(modules.label.Label, { htmlFor: "named-input" }, "Name", h("input", { id: "named-input" })),
-  ],
-  ["link", h(modules.link.Link, { href: "#details" }, "View details")],
-  ["list", h(List, null, h(ListItem, null, "First item"), h(ListItem, null, "Second item"))],
-  ["progress", h(modules.progress.Progress, { label: "Uploading", value: 40 })],
-  ["radio", h(modules.radio.Radio, { label: "Monthly plan", name: "billing", value: "monthly" })],
-  [
-    "result",
-    h(modules.result.Result, { title: "Complete", summary: "The transfer is complete.", icon }),
-  ],
-  [
-    "scroll-area",
-    h(modules["scroll-area"].ScrollArea, { "aria-label": "Recent activity" }, "Recent activity"),
-  ],
-  [
-    "select",
-    h(modules.select.Select, {
-      "aria-label": "Billing cycle",
-      options: [{ value: "monthly", label: "Monthly" }],
-    }),
-  ],
-  ["skeleton", h(modules.skeleton.Skeleton, { variant: "text" })],
-  [
-    "slider",
-    h(modules.slider.Slider, { "aria-label": "Volume", min: 0, max: 10, defaultValue: 5 }),
-  ],
-  ["spacer", h(modules.spacer.Spacer, { axis: "inline" })],
-  ["spinner", h(modules.spinner.Spinner, { decorative: true })],
-  ["stack", h(modules.stack.Stack, null, h("span", null, "First"), h("span", null, "Second"))],
-  ["statistic", h(modules.statistic.Statistic, { label: "Available balance", value: "$125.00" })],
-  [
-    "stepper",
-    h(modules.stepper.Stepper, {
-      steps: [
-        { id: "review", title: "Review", completed: true },
-        { id: "confirm", title: "Confirm" },
-      ],
-      currentStepId: "confirm",
-      statusLabels: { completed: "Complete", current: "Current", upcoming: "Upcoming" },
-    }),
-  ],
-  ["strong", h(modules.strong.Strong, null, "Required")],
-  ["switch", h(modules.switch.Switch, { label: "Email notifications" })],
-  [
-    "table",
-    h(
-      Table,
-      { scrollLabel: "Recent payments" },
-      h("caption", null, "Recent payments"),
-      h(
-        "thead",
-        null,
-        h("tr", null, h(TableHeaderCell, null, "Reference"), h(TableHeaderCell, null, "Status")),
-      ),
-      h("tbody", null, h("tr", null, h(TableCell, null, "p-001"), h(TableCell, null, "Paid"))),
-    ),
-  ],
-  ["tag", h(modules.tag.Tag, null, "Subscription")],
-  ["textarea", h(modules.textarea.Textarea, { "aria-label": "Description", rows: 2 })],
-  ["toggle", h(modules.toggle.Toggle, null, "Pin")],
-];
 assert.equal(cases.length, expectedIds.length);
 
 const markup = renderToStaticMarkup(

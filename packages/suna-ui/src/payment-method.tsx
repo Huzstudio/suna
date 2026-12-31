@@ -1,3 +1,5 @@
+"use client";
+import { useFinancialText } from "./locale.js";
 import type { ComponentPropsWithRef, ReactNode } from "react";
 
 export interface PaymentMethodProps extends Omit<
@@ -36,6 +38,7 @@ export function PaymentMethod({
     ? `${String(expiryMonth).padStart(2, "0")}/${expiryYear}`
     : undefined;
 
+  const translate = useFinancialText();
   return (
     <span {...nativeProps} data-suna-component="payment-method">
       {icon != null && (
@@ -45,7 +48,11 @@ export function PaymentMethod({
       )}
       <span data-slot="brand">{brand}</span>
       {safeLastFour && <span data-slot="masked-number">•••• {safeLastFour}</span>}
-      {safeExpiry && <span data-slot="expiry">Expires {safeExpiry}</span>}
+      {safeExpiry && (
+        <span data-slot="expiry">
+          {translate("Expires")} {safeExpiry}
+        </span>
+      )}
     </span>
   );
 }

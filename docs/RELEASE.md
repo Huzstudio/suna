@@ -21,3 +21,14 @@ Add a short entry to `unreleased` in [the changelog](./changelog.json) for each 
 Set up npm Trusted Publishing once for each of the four public packages. Use GitHub organization `Huzstudio`, repository `suna`, and workflow filename `release.yml`. In the trusted publisher's allowed actions, enable both `npm publish` and `npm dist-tag`. [npm Trusted Publishing](https://docs.npmjs.com/trusted-publishers/).
 
 If a release is interrupted, rerun the release workflow for the same tag. It reuses an existing package version only when its registry integrity matches the CI archive. Keep the CI artifact available until publishing succeeds.
+
+## Form and table checks
+
+After building the packages, install the pinned Playwright browsers with `pnpm --dir packages/suna-themes exec playwright install chromium firefox webkit`. Run `pnpm test:forms` for native form submission, validation, keyboard entry, column pinning, reflow and axe checks in both themes. Run `pnpm test:visual` on macOS for the Chromium screenshot comparisons at 320 and 900 CSS pixels. The reference images live in `packages/suna-ui/test/visual/darwin`. Review the Playwright diff before accepting a change. Regenerate only intentional changes with `pnpm test:visual --update-snapshots=changed` and inspect the updated images.
+
+The screenshot suite covers the form and table fixtures. The packed Next.js and Vite comparison and the broader component audit remain separate. On macOS, use an isolated Firefox home for the audit.
+
+```sh
+mkdir -p artifacts/browser-evidence
+CFFIXED_USER_HOME="$(mktemp -d)" node packages/suna-ui/test/components.browser.mjs chromium firefox webkit artifacts/browser-evidence/components.json
+```

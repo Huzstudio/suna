@@ -180,6 +180,17 @@ function registerScope(record: ScopeRecord): () => void {
   scopes.push(record);
   record.parent?.children.add(record);
 
+  return () => {
+    const current = scopesByDocument.get(document);
+    if (!current) return;
+    const index = current.indexOf(record);
+    if (index !== -1) current.splice(index, 1);
+    record.parent?.children.delete(record);
+    if (current.length === 0) scopesByDocument.delete(document);
+  };
+}
+
+function listenForTrappedFocus(record: ScopeRecord, document: Document): () => void {
   const onFocusIn = (event: FocusEvent) => {
     const view = document.defaultView;
     if (
@@ -233,12 +244,6 @@ function registerScope(record: ScopeRecord): () => void {
   return () => {
     document.removeEventListener("focusin", onFocusIn, true);
     document.removeEventListener("keydown", onKeyDown, true);
-    const current = scopesByDocument.get(document);
-    if (!current) return;
-    const index = current.indexOf(record);
-    if (index !== -1) current.splice(index, 1);
-    record.parent?.children.delete(record);
-    if (current.length === 0) scopesByDocument.delete(document);
   };
 }
 
@@ -277,6 +282,11 @@ export function FocusScope({
     lastFocused: null,
     addedTabIndex: false,
   });
+
+  useEffect(() => {
+    if (enabled && trapped && root)
+      return listenForTrappedFocus(recordRef.current, root.ownerDocument);
+  }, [enabled, trapped, root]);
 
   useEffect(() => {
     const record = recordRef.current;

@@ -1,8 +1,10 @@
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
-import { writeFile } from "node:fs/promises";
+import { mkdtemp, rm, writeFile } from "node:fs/promises";
 import { createRequire } from "node:module";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { test } from "node:test";
 import { referenceContract, verifyComponentReferences } from "./component-reference.browser.mjs";
 
@@ -21,8 +23,22 @@ if (!next || !vite) {
 }
 
 for (const [name, browserType] of Object.entries({ chromium, firefox, webkit })) {
-  test(`${name}: packed router and Vite behavior, scopes, a11y, and rendered parity`, async () => {
-    const browser = await browserType.launch();
+  test(`${name}: packed router and Vite behavior, scopes, a11y, and rendered parity`, async (context) => {
+    const launchOptions = {};
+    if (name === "firefox" && process.platform === "darwin") {
+      // Keep the bundled Firefox's application data separate from the user's Firefox.
+      const home = await mkdtemp(join(tmpdir(), "suna-firefox-"));
+      context.after(async () => {
+        try {
+          await rm(home, { recursive: true, force: true, maxRetries: 5 });
+        } catch (error) {
+          if (error.code !== "EACCES" && error.code !== "EPERM") throw error;
+          context.diagnostic(`macOS blocked removal of the temporary Firefox home: ${home}`);
+        }
+      });
+      launchOptions.env = { ...process.env, CFFIXED_USER_HOME: home };
+    }
+    const browser = await browserType.launch(launchOptions);
     try {
       const page = await browser.newPage({
         viewport: { width: 900, height: 600 },

@@ -1,4 +1,5 @@
 "use client";
+import { useSunaMessages } from "./locale.js";
 
 import {
   useEffect,
@@ -145,41 +146,43 @@ function RegisteredOption<Value extends string>({
   );
 }
 
-function ComboboxContent<Value extends string>({
-  options,
-  inlineResults = false,
-  size = "md",
-  value,
-  defaultValue,
-  onValueChange,
-  inputValue,
-  defaultInputValue,
-  onInputValueChange,
-  open,
-  defaultOpen = false,
-  onOpenChange,
-  name,
-  invalid,
-  clearable = false,
-  clearLabel = "Clear selection",
-  emptyMessage = "No results found.",
-  loading = false,
-  loadingMessage = "Loading options.",
-  resultsMessage = (count) => `${count} results available.`,
-  dir = "ltr",
-  id,
-  disabled,
-  className,
-  autoComplete,
-  onChange,
-  onFocus,
-  onBlur,
-  onKeyDown,
-  onCompositionStart,
-  onCompositionEnd,
-  ref: forwardedRef,
-  ...inputProps
-}: ComboboxProps<Value>): ReactElement {
+function ComboboxContent<Value extends string>(props: ComboboxProps<Value>): ReactElement {
+  const { messages, language } = useSunaMessages();
+  const {
+    options,
+    inlineResults = false,
+    size = "md",
+    value,
+    defaultValue,
+    onValueChange,
+    inputValue,
+    defaultInputValue,
+    onInputValueChange,
+    open,
+    defaultOpen = false,
+    onOpenChange,
+    name,
+    invalid,
+    clearable = false,
+    clearLabel = messages.clearLabel,
+    emptyMessage = messages.emptyMessage,
+    loading = false,
+    loadingMessage = messages.loadingMessage,
+    resultsMessage = messages.resultsMessage,
+    dir = "ltr",
+    id,
+    disabled,
+    className,
+    autoComplete,
+    onChange,
+    onFocus,
+    onBlur,
+    onKeyDown,
+    onCompositionStart,
+    onCompositionEnd,
+    ref: forwardedRef,
+    ...inputProps
+  } = props;
   const generatedId = useId();
   const inputId = id ?? `suna-combobox-${generatedId}`;
   const listboxId = `${inputId}-listbox`;
@@ -218,22 +221,26 @@ function ComboboxContent<Value extends string>({
   const popupOpen = requestedOpen && portalReady && !disabled;
 
   const collectionItems = useCollectionItems();
-  const [filteredOptions, optionOrders] = (() => {
-    const normalizedQuery =
-      isEditing && !isComposing ? displayedInputValue.trim().toLocaleLowerCase() : "";
+  const normalizedQuery =
+    isEditing && !isComposing ? displayedInputValue.trim().toLocaleLowerCase(language) : "";
+  const [filteredOptions, optionOrders] = useMemo(() => {
     const matching = options
       .map((option, order) => ({ option, order }))
       .filter(({ option }) => {
         if (loading) return false;
         if (!normalizedQuery) return true;
-        const text = (option.textValue ?? option.label).toLocaleLowerCase();
+        const text = (option.textValue ?? option.label).toLocaleLowerCase(language);
         return text.includes(normalizedQuery);
       });
     return [matching.map(({ option }) => option), matching.map(({ order }) => order)] as const;
-  })();
+  }, [options, loading, normalizedQuery, language]);
 
-  const optionIds = new Map(
-    filteredOptions.map((option) => [option.value, optionId(listboxId, option.value)] as const),
+  const optionIds = useMemo(
+    () =>
+      new Map(
+        filteredOptions.map((option) => [option.value, optionId(listboxId, option.value)] as const),
+      ),
+    [filteredOptions, listboxId],
   );
   const activeOption =
     filteredOptions.find((option) => option.value === activeValue && !option.disabled) ??
@@ -265,7 +272,7 @@ function ComboboxContent<Value extends string>({
 
   useEffect(() => {
     const input = inputRef.current;
-    if (!input) return;
+    if (inlineResults || !popupOpen || !input) return;
 
     const updateWidth = () => setAnchorWidth(input.getBoundingClientRect().width);
     updateWidth();
@@ -273,7 +280,7 @@ function ComboboxContent<Value extends string>({
     const observer = new ResizeObserver(updateWidth);
     observer.observe(input);
     return () => observer.disconnect();
-  }, []);
+  }, [inlineResults, popupOpen]);
 
   function changeOpen(nextOpen: boolean): void {
     if (!openIsControlled) setUncontrolledOpen(nextOpen);

@@ -202,11 +202,11 @@
       --_drawer-entry-offset: 1rem;
     }
 
-    :where(dialog[data-suna-component="drawer"][open]) {
+    :where(dialog[data-suna-component="drawer"]:modal) {
       animation: suna-drawer-enter var(--suna-semantic-motion-enter);
     }
 
-    :where(dialog[data-suna-component="drawer"][open])::backdrop {
+    :where(dialog[data-suna-component="drawer"]:modal)::backdrop {
       animation: suna-drawer-backdrop-enter var(--suna-semantic-motion-standard);
     }
 

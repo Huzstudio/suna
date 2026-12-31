@@ -28,3 +28,15 @@ export function FileInput({ invalid, ...nativeProps }: FileInputProps): ReactEle
     />
   );
 }
+
+export type FileDropzoneProps = FileInputProps & { label: string };
+
+/** The entire target is a native file picker, including keyboard and drag/drop handling. */
+export function FileDropzone({ label, ...props }: FileDropzoneProps): ReactElement {
+  return (
+    <label data-suna-component="file-dropzone">
+      <span>{label}</span>
+      <FileInput {...props} />
+    </label>
+  );
+}

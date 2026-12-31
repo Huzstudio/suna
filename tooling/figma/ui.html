@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <style>
+    body { margin: 0; color: var(--figma-color-text); font: 12px/1.5 Inter, sans-serif; }
+    fig-content, fig-footer { display: block; padding: 12px; }
+    fig-footer { border-top: 1px solid var(--figma-color-border); }
+    #status { margin: 8px 0 0; overflow-wrap: anywhere; }
+    p { margin: 0; }
+    progress { width: 100%; margin-top: 8px; }
+    button { font: inherit; }
+  </style>
+</head>
+<body>
+  <fig-content>
+    <p><strong>Suna UI</strong></p>
+    <p>%%SUMMARY%%</p>
+    <p>Açık ve koyu temaları, düzenlenebilir katmanları ve renk değişkenlerini geçerli sayfaya ekler.</p>
+  </fig-content>
+  <fig-footer>
+    <fig-button id="run" type="submit">Kütüphaneyi oluştur</fig-button>
+    <progress id="progress" hidden></progress>
+    <p id="status" role="status" aria-live="polite"></p>
+  </fig-footer>
+  <script id="catalog" type="application/octet-stream">%%PAYLOAD%%</script>
+  <script>
+    const parentPost = (message) => parent.postMessage({ pluginMessage: message }, "*");
+    const button = document.querySelector("#run");
+    const progress = document.querySelector("#progress");
+    const status = document.querySelector("#status");
+    let busy = false;
+    button.addEventListener("click", async () => {
+      if (busy) return;
+      busy = true;
+      button.setAttribute("disabled", "");
+      status.textContent = "Katalog hazırlanıyor…";
+      try {
+        const bytes = Uint8Array.from(atob(document.querySelector("#catalog").textContent), (char) => char.charCodeAt(0));
+        const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"));
+        const data = await new Response(stream).json();
+        parentPost({ type: "create", data });
+      } catch (error) {
+        busy = false;
+        button.removeAttribute("disabled");
+        status.textContent = "Katalog açılamadı. " + error.message;
+      }
+    });
+    window.addEventListener("message", ({ data }) => {
+      const message = data.pluginMessage;
+      if (!message || message.type !== "status") return;
+      status.textContent = message.text;
+      progress.hidden = !message.total;
+      if (message.total) {
+        progress.max = message.total;
+        progress.value = message.done;
+      }
+      if (message.finished) {
+        busy = false;
+        button.removeAttribute("disabled");
+      }
+    });
+  </script>
+</body>
+</html>

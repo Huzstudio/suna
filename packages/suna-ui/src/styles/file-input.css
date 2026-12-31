@@ -74,3 +74,23 @@
     }
   }
 }
+
+@layer suna.components {
+  :where([data-suna-component="file-dropzone"]) {
+    display: grid;
+    min-inline-size: 0;
+    color: var(--suna-color-foreground-primary);
+    font: var(--suna-semantic-typography-label-md);
+  }
+  :where([data-suna-component="file-dropzone"]) > span {
+    padding-block-end: var(--suna-semantic-spacing-space-2xs-px);
+    overflow-wrap: anywhere;
+  }
+  :where([data-suna-component="file-dropzone"]) > :where(input) {
+    border-style: dashed;
+    padding: var(--suna-semantic-spacing-space-sm-px);
+  }
+  :where([data-suna-component="file-dropzone"]) > :where(input:enabled) {
+    cursor: pointer;
+  }
+}

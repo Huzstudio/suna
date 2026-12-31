@@ -264,7 +264,7 @@ test("Combobox announces loading and prevents a disabled control from opening", 
   );
 });
 
-test("Combobox observes input width and disconnects the observer on unmount", async () => {
+test("Combobox observes input width only while the popup is open", async () => {
   const previousObserver = globalThis.ResizeObserver;
   const observed = [];
   const disconnected = [];
@@ -287,10 +287,16 @@ test("Combobox observes input width and disconnects the observer on unmount", as
         "aria-label": "Observed picker",
       }),
     );
-    assert.equal(observed.length, 1);
-    assert.equal(observed[0], ui.get('[role="combobox"]'));
-    await ui.unmount();
-    assert.deepEqual(disconnected, [true]);
+    const input = ui.get('[role="combobox"]');
+    try {
+      assert.equal(observed.length, 0);
+      await ui.key(input, "ArrowDown");
+      assert.ok(observed.includes(input));
+      await ui.key(input, "Escape");
+      assert.equal(disconnected.length, 1);
+    } finally {
+      await ui.unmount();
+    }
   } finally {
     if (previousObserver === undefined) delete globalThis.ResizeObserver;
     else globalThis.ResizeObserver = previousObserver;
