@@ -2,6 +2,13 @@
   "unreleased": [],
   "releases": [
     {
+      "version": "0.2.2",
+      "date": "2026-12-31",
+      "changes": [
+        "Added a 2 px gap between MultiSelect rows so adjacent selections stay distinct without reducing the visible row count."
+      ]
+    },
+    {
       "version": "0.2.1",
       "date": "2026-12-31",
       "changes": [

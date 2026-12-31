@@ -218,6 +218,11 @@
 @layer suna.components {
   :where([data-suna-component="select"][data-multiple]) {
     display: block;
+    --_suna-row-gap: var(--suna-semantic-spacing-space-3xs-px);
+    --_suna-list-height: calc(
+      var(--_suna-rows) * var(--_suna-select-height) + (var(--_suna-rows) - 1) *
+        var(--_suna-row-gap)
+    );
     position: relative;
     padding: var(--suna-semantic-spacing-space-2xs-px);
     cursor: default;
@@ -226,7 +231,7 @@
     display: contents;
   }
   :where([data-suna-component="select"][multiple]) {
-    block-size: calc(var(--_suna-rows) * var(--_suna-select-height) + 2px);
+    block-size: calc(var(--_suna-list-height) + 2px);
     padding-inline: 0;
   }
   :where([data-suna-component="select"][multiple]:has(+ .suna-select__rows)) {
@@ -237,8 +242,11 @@
     pointer-events: none;
   }
   :where(.suna-select__rows) {
-    display: block;
-    max-block-size: calc(var(--_suna-rows) * var(--_suna-select-height));
+    display: grid;
+    grid-auto-rows: max-content;
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: var(--_suna-row-gap);
+    max-block-size: var(--_suna-list-height);
     overflow-y: auto;
     user-select: none;
   }

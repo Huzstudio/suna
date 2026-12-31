@@ -57,6 +57,14 @@ for (const engine of [chromium, firefox, webkit]) {
       assert.deepEqual(state, [true, "+90 555", "09:15", ["34", "32"], "test.txt", ["32"], false]);
       await mountCities(page);
       const cities = page.getByLabel("Şehirler");
+      const layout = await page.locator(".suna-select__rows").evaluate((list) => {
+        const rows = Array.from(list.children, (row) => row.getBoundingClientRect());
+        return {
+          gaps: rows.slice(1).map((row, index) => row.top - rows[index].bottom),
+          overflow: list.scrollHeight - list.clientHeight,
+        };
+      });
+      assert.deepEqual(layout, { gaps: [2, 2, 2], overflow: 0 });
       const chosen = page.locator(".suna-select__row[data-selected]");
       await page.locator(".suna-select__row").last().click();
       assert.deepEqual(await chosen.allTextContents(), ["Isparta", "İzmir"]);
