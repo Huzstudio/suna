@@ -7,7 +7,7 @@ import subprocess
 from graphlib import TopologicalSorter
 from pathlib import Path
 
-from artifacts import PACKAGES, ROOT
+from artifacts import PACKAGES, ROOT, package_name
 
 
 def architecture(built=PACKAGES):
@@ -21,7 +21,7 @@ def architecture(built=PACKAGES):
             manifest.get("private") is not False
             or manifest["type"] != "module"
             or manifest.get("license") != "Apache-2.0"
-            or manifest["name"] != "@huzstudio/suna-" + name
+            or manifest["name"] != package_name(name)
         ):
             raise ValueError(f"Unexpected package identity: {name}")
         for field, expected in approved[name].items():

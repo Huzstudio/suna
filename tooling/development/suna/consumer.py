@@ -13,7 +13,7 @@ import urllib.request
 from contextlib import ExitStack, contextmanager
 from pathlib import Path
 
-from artifacts import PACKAGES, ROOT, digest, pack
+from artifacts import PACKAGES, ROOT, archive_name, digest, pack
 
 
 @contextmanager
@@ -65,7 +65,7 @@ def verify(evidence_dir=None, archive_dir=None):
             hashes = {}
             for name in PACKAGES:
                 manifest = json.loads((ROOT / "packages" / f"suna-{name}" / "package.json").read_text())
-                source = archive_dir / f"huzstudio-suna-{name}-{manifest['version']}.tgz"
+                source = archive_dir / archive_name(name, manifest["version"])
                 staged = shutil.copyfile(source, Path(tmp) / source.name)
                 hashes[name] = digest(staged.read_bytes())
         archives = {}
@@ -92,6 +92,7 @@ def verify(evidence_dir=None, archive_dir=None):
             cwd=client,
             check=True,
         )
+        subprocess.run(["pnpm", "exec", "suna", "list"], cwd=client, check=True)
         # Probe isolated entries before supplying either framework peer.
         probe = ["node", "--input-type=module", "-e"]
         subprocess.run(
@@ -123,10 +124,14 @@ def verify(evidence_dir=None, archive_dir=None):
           import { createRequire } from "node:module";
           const host=createRequire(import.meta.url);
           const names=fs.readdirSync("node_modules/@huzstudio");
-          assert.deepEqual(names.sort(),["suna-charts","suna-icons","suna-themes","suna-tokens","suna-ui"]);
+          assert.deepEqual(names.sort(),["suna","suna-charts","suna-icons","suna-themes","suna-tokens","suna-ui"]);
           for(const name of names){
             const pkg="@huzstudio/"+name;
             const manifest=JSON.parse(fs.readFileSync("node_modules/"+pkg+"/package.json"));
+            if(name==="suna"){
+              assert.equal(manifest.bin.suna.replace("./",""),"src/cli.mjs");
+              continue;
+            }
             const local=createRequire(import.meta.resolve(pkg));
             for(const peer of Object.keys(manifest.peerDependencies??{})){
               assert.equal(local.resolve(peer),host.resolve(peer));

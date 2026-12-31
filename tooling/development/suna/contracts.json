@@ -648,5 +648,23 @@
       "README.md",
       "LICENSE"
     ]
+  },
+  "cli": {
+    "exports": {
+      "./package.json": "./package.json"
+    },
+    "files": [
+      "src",
+      "dist",
+      "LICENSE"
+    ],
+    "bin": {
+      "suna": "./src/cli.mjs"
+    },
+    "engines": {
+      "node": ">=22.13"
+    },
+    "dependencies": null,
+    "peerDependencies": null
   }
 }

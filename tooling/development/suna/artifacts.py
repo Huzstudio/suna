@@ -9,8 +9,16 @@ import tarfile
 import tempfile
 from pathlib import Path
 
-PACKAGES = ("tokens", "themes", "charts", "icons", "ui")
+PACKAGES = ("tokens", "themes", "charts", "icons", "ui", "cli")
 ROOT = Path(__file__).resolve().parents[3]
+
+
+def package_name(key):
+    return "@huzstudio/suna" if key == "cli" else f"@huzstudio/suna-{key}"
+
+
+def archive_name(key, version):
+    return f"{package_name(key)[1:].replace('/', '-')}-{version}.tgz"
 
 
 def digest(data):
@@ -49,7 +57,7 @@ def canonical(raw, files, manifest):
                 body = normalize(body, manifest)
             elif body != files[name]:
                 raise ValueError(f"Unexpected contents: {name}")
-            mode = 0o755 if name == "package/scripts/compile-theme.mjs" else 0o644
+            mode = 0o755 if name in ("package/scripts/compile-theme.mjs", "package/src/cli.mjs") else 0o644
             if entry.mode != mode:
                 raise ValueError(f"Unexpected file mode: {name}")
             members[name] = (body, mode)

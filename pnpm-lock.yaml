@@ -131,6 +131,24 @@ importers:
         specifier: 7.1.2
         version: 7.1.2
 
+  packages/suna-cli:
+    devDependencies:
+      '@huzstudio/eslint-config':
+        specifier: workspace:*
+        version: link:../eslint-config
+      '@huzstudio/suna-blocks':
+        specifier: workspace:*
+        version: link:../suna-blocks
+      '@huzstudio/suna-ui':
+        specifier: workspace:*
+        version: link:../suna-ui
+      esbuild:
+        specifier: 0.28.2
+        version: 0.28.2
+      eslint:
+        specifier: 10.17.0
+        version: 10.17.0
+
   packages/suna-icons:
     devDependencies:
       '@huzstudio/eslint-config':

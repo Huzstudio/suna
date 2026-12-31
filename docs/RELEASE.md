@@ -14,13 +14,13 @@ Add a short entry to `unreleased` in [the changelog](./changelog.json) for each 
 
 ## Approve and publish a release
 
-1. Set all five public Suna package manifests to the same new stable SemVer version. Move the changes that ship into a new first entry under `releases` in the changelog. Use the package version and a date in `YYYY-MM-DD` format.
+1. Set all six public Suna package manifests to the same new stable SemVer version. Move the changes that ship into a new first entry under `releases` in the changelog. Use the package version and a date in `YYYY-MM-DD` format.
 2. Merge the candidate to main and wait for Suna CI to pass. CI retains the canonical tarballs as the `suna-npm-packages` artifact. Download that artifact for review and run `pnpm suna:compatibility --archives <artifact-directory> --evidence artifacts/browser-evidence` against the exact candidate.
 3. After the checks above and owner approval, push a `v<version>` tag at that main commit. The tag starts `Publish Suna release`. It publishes those CI archives in dependency order, updates npm's `latest` tags, and creates the GitHub Release from the changelog.
 
-Set up npm Trusted Publishing once for each of the five public packages. Use GitHub organization `Huzstudio`, repository `suna`, and workflow filename `release.yml`. In the trusted publisher's allowed actions, enable both `npm publish` and `npm dist-tag`. [npm Trusted Publishing](https://docs.npmjs.com/trusted-publishers/).
+Set up npm Trusted Publishing once for each of the six public packages. Use GitHub organization `Huzstudio`, repository `suna`, and workflow filename `release.yml`. In the trusted publisher's allowed actions, enable both `npm publish` and `npm dist-tag`. [npm Trusted Publishing](https://docs.npmjs.com/trusted-publishers/).
 
-Before the first Charts release, verify publishing access for `@huzstudio/suna-charts` separately. Its registry record and latest tag may be absent. The release script checks existing integrity on retries.
+Before the first CLI release, verify publishing access for `@huzstudio/suna` separately. Its registry record and latest tag may be absent. The release script checks existing integrity on retries.
 
 If a release is interrupted, rerun the release workflow for the same tag. It reuses an existing package version only when its registry integrity matches the CI archive. Keep the CI artifact available until publishing succeeds.
 
@@ -41,6 +41,12 @@ Run `pnpm --dir packages/suna-charts test:browser` after the workspace build. In
 
 ## Blocks checks
 
-Build the workspace and run `pnpm --dir packages/suna-blocks test:browser` with Chromium, Firefox and WebKit installed. The gallery is a private workspace. The release still contains five npm packages.
+Build the workspace and run `pnpm --dir packages/suna-blocks test:browser` with Chromium, Firefox and WebKit installed. The gallery is a private workspace. Blocks ships as source in the CLI catalog.
 
 Build the documentation export from the matching Suna checkout, then run its tests. Check that every block has a live preview, matching source files and setup instructions. Verify that expanding a preview and pressing Escape preserves form values. In the invoice print preview, check that only the invoice appears. Promote the Suna sources before deploying the corresponding documentation.
+
+## CLI checks
+
+Build all workspaces before packing. The CLI catalog embeds the version of Suna UI used at build time. Confirm that all six public versions match the release tag and the operating system can execute the packaged `suna` binary. The CLI tarball is named `huzstudio-suna-<version>.tgz`.
+
+Run `node packages/suna-cli/test/packed.mjs artifacts/ci-pack/huzstudio-suna-[0-9]*.tgz` to exercise both JavaScript and TypeScript output against the exact archive. Check the install guide, UI imports and Blocks setup commands in the matching documentation revision before publishing.

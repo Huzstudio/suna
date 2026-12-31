@@ -2,6 +2,15 @@
   "unreleased": [],
   "releases": [
     {
+      "version": "0.5.0",
+      "date": "2026-12-31",
+      "changes": [
+        "Added @huzstudio/suna, a CLI for configuring React, Vite and Next.js projects with init, list and add.",
+        "Add local exports for 90 UI components and editable source for 24 blocks in JavaScript or TypeScript.",
+        "Choose a theme and brand color, preview changes with --dry-run and protect existing files from accidental overwrites."
+      ]
+    },
+    {
       "version": "0.4.0",
       "date": "2026-12-31",
       "changes": [

@@ -79,12 +79,14 @@ class ReleaseTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             for package in release.PACKAGES:
-                (root / f"huzstudio-suna-{package}-{version}.tgz").write_bytes(b"sample")
+                (root / release.archive_name(package, version)).write_bytes(b"sample")
             with patch.object(release, "registry_metadata", return_value=fresh), patch.object(
                 release, "npm"
             ) as npm:
                 release.publish(version, root)
                 calls = [c.args for c in npm.call_args_list]
-                self.assertEqual([c[0] for c in calls], ["publish"] * 5 + ["dist-tag"] * 5)
-                self.assertIn("@huzstudio/suna-charts@0.3.0", calls[7])
-                self.assertIn("@huzstudio/suna-ui@0.3.0", calls[-1])
+                self.assertEqual([c[0] for c in calls], ["publish"] * 6 + ["dist-tag"] * 6)
+                self.assertIn("@huzstudio/suna-charts@0.3.0", calls[8])
+                self.assertIn("@huzstudio/suna-ui@0.3.0", calls[-2])
+                self.assertIn("@huzstudio/suna@0.3.0", calls[-1])
+                self.assertTrue(calls[5][1].endswith("huzstudio-suna-0.3.0.tgz"))

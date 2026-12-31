@@ -11,7 +11,7 @@ from urllib.error import HTTPError
 from urllib.parse import quote
 from urllib.request import Request, urlopen
 
-from artifacts import PACKAGES, ROOT
+from artifacts import PACKAGES, ROOT, archive_name, package_name
 
 REGISTRY = "https://registry.npmjs.org"
 STABLE_VERSION = r"(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)"
@@ -44,7 +44,7 @@ def registry_metadata(name):
         with urlopen(request, timeout=30) as response:
             return json.load(response)
     except HTTPError as error:
-        if error.code == 404 and name == "@huzstudio/suna-charts":
+        if error.code == 404 and name in {"@huzstudio/suna-charts", "@huzstudio/suna"}:
             return {"versions": {}, "dist-tags": {}}
         raise
 
@@ -54,11 +54,11 @@ def npm(*args):
 
 
 def publish(version, directory):
-    # PACKAGES lists dependencies first and UI last.
+    # PACKAGES lists dependencies first and the CLI last.
     archives = {}
     for package in PACKAGES:
-        name = f"@huzstudio/suna-{package}"
-        archive = directory / f"huzstudio-suna-{package}-{version}.tgz"
+        name = package_name(package)
+        archive = directory / archive_name(package, version)
         integrity = "sha512-" + base64.b64encode(hashlib.sha512(archive.read_bytes()).digest()).decode()
         metadata = registry_metadata(name)
         latest = metadata["dist-tags"].get("latest")

@@ -38,6 +38,10 @@ Suna is a modular design system for React 19 applications. Its 90 components cov
 - **Component-level imports.** Load the complete stylesheet or import CSS for individual components.
 - **Keyboard and screen-reader behavior.** Components use native controls where applicable. Automated checks cover keyboard interactions, semantic markup, and browser behavior.
 
+## Suna CLI
+
+[Use the Suna CLI](./packages/suna-cli) to configure a React app, add UI exports and copy blocks. Preview changes with `--dry-run`.
+
 ## Suna Blocks
 
 [Explore the 24 React examples](./packages/suna-blocks) and copy a layout into your project.
