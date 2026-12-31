@@ -1,0 +1,35 @@
+{
+  "name": "@huzstudio/suna-blocks",
+  "version": "0.4.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc && node gallery/build.mjs",
+    "preview": "pnpm build && node gallery/preview.mjs",
+    "typecheck": "tsc",
+    "lint": "eslint .",
+    "test:built": "node --test test/*.test.mjs",
+    "test:browser": "pnpm preview && node --test test/browser.mjs"
+  },
+  "dependencies": {
+    "@huzstudio/suna-tokens": "workspace:*",
+    "@huzstudio/suna-themes": "workspace:*",
+    "@huzstudio/suna-ui": "workspace:*",
+    "@huzstudio/suna-icons": "workspace:*",
+    "@huzstudio/suna-charts": "workspace:*"
+  },
+  "devDependencies": {
+    "@huzstudio/typescript-config": "workspace:*",
+    "@huzstudio/eslint-config": "workspace:*",
+    "eslint": "10.17.0",
+    "typescript": "7.1.2",
+    "@types/react": "19.3.4",
+    "react": "19.3.1",
+    "esbuild": "0.28.2",
+    "@playwright/test": "1.66.1",
+    "axe-core": "4.14.1",
+    "react-dom": "19.3.1",
+    "@types/react-dom": "19.3.0"
+  },
+  "license": "Apache-2.0"
+}

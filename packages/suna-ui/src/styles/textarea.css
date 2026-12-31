@@ -13,7 +13,7 @@
     padding-block: var(--suna-primitive-sizing-textarea-padding-y-value);
     padding-inline: var(--suna-primitive-sizing-textarea-padding-x-value);
     border: var(--suna-primitive-border-di-er-bile-enler-textarea-width-px) solid
-      var(--suna-color-border-interactive);
+      var(--suna-field-border-color, var(--suna-color-border-interactive));
     border-radius: var(--suna-component-radius-radius-component-textarea-px);
     background-color: var(--suna-color-surface-default);
     color: var(--suna-color-foreground-primary);
@@ -58,6 +58,7 @@
   @media (hover: hover) {
     :where([data-suna-component="textarea"]:not(:disabled, [readonly]):hover) {
       --_textarea-placeholder: var(--suna-color-foreground-secondary);
+      border-color: var(--suna-color-border-interactive);
       background-color: var(--suna-color-surface-hover);
     }
   }

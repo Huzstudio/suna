@@ -14,10 +14,7 @@
     min-block-size: var(--suna-input-group-height);
     padding-inline: var(--suna-input-group-padding);
     border: var(--suna-component-border-input-border-default-width-px) solid
-      light-dark(
-        var(--suna-semantic-color-light-border-interactive),
-        var(--suna-semantic-color-dark-border-interactive)
-      );
+      var(--suna-field-border-color, var(--suna-color-border-interactive));
     border-radius: var(--suna-input-group-radius);
     background-color: light-dark(
       var(--suna-semantic-color-light-surface-default),

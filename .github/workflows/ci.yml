@@ -26,6 +26,10 @@ jobs:
       - run: pnpm exec turbo run build lint test:built --continue=dependencies-successful
       - run: pnpm --filter @huzstudio/suna-tokens --filter @huzstudio/suna-icons run typecheck:built
       - run: pnpm --filter @huzstudio/suna-themes --filter @huzstudio/suna-ui --filter @huzstudio/suna-charts run typecheck
+      - name: Install browsers for Suna Blocks
+        run: pnpm --dir packages/suna-blocks exec playwright install --with-deps chromium firefox webkit
+      - name: Check Suna Blocks in all three browsers
+        run: pnpm --dir packages/suna-blocks test:browser
       - run: pnpm suna:architecture
       - run: pnpm --filter @huzstudio/suna-themes fonts:verify
       - run: pnpm test:pack

@@ -17,10 +17,7 @@
       var(--suna-semantic-color-dark-surface-default)
     );
     border: var(--suna-primitive-border-di-er-bile-enler-select-width-px) solid
-      light-dark(
-        var(--suna-semantic-color-light-border-interactive),
-        var(--suna-semantic-color-dark-border-interactive)
-      );
+      var(--suna-field-border-color, var(--suna-color-border-interactive));
     border-radius: var(--suna-component-radius-radius-component-select-px);
   }
 
@@ -48,6 +45,7 @@
   }
 
   :where([data-suna-component="select"]:hover:not(:disabled, [data-multiple])) {
+    border-color: var(--suna-color-border-interactive);
     background-color: light-dark(
       var(--suna-semantic-color-light-surface-hover),
       var(--suna-semantic-color-dark-surface-hover)

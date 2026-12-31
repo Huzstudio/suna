@@ -2,6 +2,17 @@
   "unreleased": [],
   "releases": [
     {
+      "version": "0.4.0",
+      "date": "2026-12-31",
+      "changes": [
+        "Softened default form field borders in light and dark themes while keeping focus, validation and disabled states distinct.",
+        "Added 24 copyable React blocks for dashboards, accounts, billing, team management, application layouts, marketing and error pages. Examples use English labels and USD sample amounts.",
+        "Added mobile and full-screen previews, React and CSS tabs, and installation instructions for each block.",
+        "Added a printable invoice that excludes documentation controls and source code.",
+        "Included the Charts stylesheet in the installation guide."
+      ]
+    },
+    {
       "version": "0.3.0",
       "date": "2026-12-31",
       "changes": [

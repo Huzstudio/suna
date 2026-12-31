@@ -145,6 +145,7 @@ const themeCss = `${layerOrder}
   :where(:root, [data-suna-theme-scope]) {
 ${sharedDeclarations}
 ${customizationDeclarations}
+    --suna-field-border-color: light-dark(#949494, #656565);
   }
   ${lightSelectors} {
 ${declarations("light")}

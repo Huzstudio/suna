@@ -38,3 +38,9 @@ CFFIXED_USER_HOME="$(mktemp -d)" node packages/suna-ui/test/components.browser.m
 ## Chart checks
 
 Run `pnpm --dir packages/suna-charts test:browser` after the workspace build. Inspect the generated gallery in `artifacts/preview-0.3.0/index.html` and the light and dark screenshots for 320 and 1280 CSS pixels. Verify that grouped and stacked bars show the same original values, that the keyboard can reach each point, and that data tables work at both widths. The packed consumer matrix also exercises Charts in Next.js and Vite. Before promoting the documentation site, build its Charts page against the matching Suna revision.
+
+## Blocks checks
+
+Build the workspace and run `pnpm --dir packages/suna-blocks test:browser` with Chromium, Firefox and WebKit installed. The gallery is a private workspace. The release still contains five npm packages.
+
+Build the documentation export from the matching Suna checkout, then run its tests. Check that every block has a live preview, matching source files and setup instructions. Verify that expanding a preview and pressing Escape preserves form values. In the invoice print preview, check that only the invoice appears. Promote the Suna sources before deploying the corresponding documentation.

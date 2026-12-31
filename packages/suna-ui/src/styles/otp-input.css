@@ -56,7 +56,7 @@
     inline-size: var(--_otp-cell-size);
     block-size: var(--_otp-cell-size);
     border: var(--suna-component-border-input-border-default-width-px) solid
-      var(--suna-color-border-interactive);
+      var(--suna-field-border-color, var(--suna-color-border-interactive));
     border-radius: var(--_otp-cell-radius);
     background-color: var(--suna-color-surface-default);
     color: var(--suna-color-foreground-primary);

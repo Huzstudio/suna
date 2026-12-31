@@ -63,7 +63,8 @@
     min-block-size: max(var(--_input-height), calc(1lh + 2 * var(--_input-border-width)));
     padding-block: 0;
     padding-inline: var(--_input-padding);
-    border: var(--_input-border-width) solid var(--suna-color-border-interactive);
+    border: var(--_input-border-width) solid
+      var(--suna-field-border-color, var(--suna-color-border-interactive));
     border-radius: var(--_input-radius);
     background-color: var(--suna-color-surface-default);
     color: var(--suna-color-foreground-primary);
@@ -88,6 +89,7 @@
     :where([data-suna-component="input"] > [data-slot="control"]:not(:disabled, [readonly]):hover) {
       --_input-border-width: var(--suna-component-border-input-border-hover-width-px);
       --_input-placeholder: var(--suna-color-foreground-secondary);
+      border-color: var(--suna-color-border-interactive);
       background-color: var(--suna-color-surface-hover);
     }
   }

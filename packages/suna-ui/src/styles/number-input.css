@@ -15,7 +15,7 @@
     padding-block: 0;
     padding-inline: var(--_number-input-padding);
     border: var(--suna-component-border-input-border-default-width-px) solid
-      var(--suna-color-border-interactive);
+      var(--suna-field-border-color, var(--suna-color-border-interactive));
     border-radius: var(--_number-input-radius);
     background-color: var(--suna-color-surface-default);
     color: var(--suna-color-foreground-primary);
@@ -57,7 +57,7 @@
 
   @media (hover: hover) {
     :where([data-suna-component="number-input"]:not(:disabled, [readonly]):hover) {
-      border-color: var(--suna-color-border-hover);
+      border-color: var(--suna-color-border-interactive);
       background-color: var(--suna-color-surface-hover);
     }
   }
