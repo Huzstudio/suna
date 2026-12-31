@@ -2,6 +2,13 @@
   "unreleased": [],
   "releases": [
     {
+      "version": "0.2.1",
+      "date": "2026-12-31",
+      "changes": [
+        "MultiSelect now matches the Select menu, with left-aligned labels and a checkmark on the right of each selected row. Click or tap to toggle an option without clearing the other selections."
+      ]
+    },
+    {
       "version": "0.2.0",
       "date": "2026-12-31",
       "changes": [

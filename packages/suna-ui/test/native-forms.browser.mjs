@@ -4,7 +4,7 @@ import { join } from "node:path";
 import assert from "node:assert/strict";
 import { mkdtemp, rm } from "node:fs/promises";
 import { createRequire } from "node:module";
-import { form, table, styles } from "./forms-fixture.mjs";
+import { form, table, styles, mountCities } from "./forms-fixture.mjs";
 const requireThemes = createRequire(new URL("../../suna-themes/package.json", import.meta.url));
 const { chromium, firefox, webkit } = requireThemes("@playwright/test");
 for (const engine of [chromium, firefox, webkit]) {
@@ -55,6 +55,22 @@ for (const engine of [chromium, firefox, webkit]) {
         ];
       });
       assert.deepEqual(state, [true, "+90 555", "09:15", ["34", "32"], "test.txt", ["32"], false]);
+      await mountCities(page);
+      const cities = page.getByLabel("Şehirler");
+      const chosen = page.locator(".suna-select__row[data-selected]");
+      await page.locator(".suna-select__row").last().click();
+      assert.deepEqual(await chosen.allTextContents(), ["Isparta", "İzmir"]);
+      assert.equal(await page.locator("[data-values]").getAttribute("data-values"), "32,35");
+      assert.deepEqual(
+        await cities.evaluate((el) => new globalThis.FormData(el.form).getAll("cities")),
+        ["32", "35"],
+      );
+      await page.locator(".suna-select__row").nth(1).click();
+      assert.deepEqual(await chosen.allTextContents(), ["İzmir"]);
+      await cities.evaluate((el) => el.form.reset());
+      await page.waitForFunction(
+        () => document.querySelector(".suna-select__row[data-selected]")?.textContent === "Isparta",
+      );
       await page.locator("summary").click();
       for (const theme of ["light", "dark"]) {
         await page.locator("html").evaluate((el, value) => (el.dataset.theme = value), theme);

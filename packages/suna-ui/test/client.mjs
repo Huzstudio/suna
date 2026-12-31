@@ -157,7 +157,20 @@ class Host extends Target {
   set type(v) {
     this.setAttribute("type", v);
   }
+  get options() {
+    return this.localName === "select" ? this.querySelectorAll("option") : undefined;
+  }
+  get selectedOptions() {
+    return this.options?.filter((option) => option.selected);
+  }
+  get index() {
+    return this.closest("select")?.options.indexOf(this);
+  }
+  dispatchEvent(event) {
+    return !this.emit(event.type).defaultPrevented;
+  }
   get value() {
+    if (this.localName === "option") return this.getAttribute("value") ?? this.textContent;
     return this._value ?? "";
   }
   set value(v) {

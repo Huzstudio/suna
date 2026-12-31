@@ -82,3 +82,35 @@ export const styles = await Promise.all(
     ),
   ),
 );
+
+// Exercise the interactive rows as well as the static, no-JS fallback.
+export async function mountCities(page) {
+  const { build } = createRequire(new URL("../../suna-tokens/package.json", import.meta.url))(
+    "esbuild",
+  );
+  const result = await build({
+    stdin: {
+      resolveDir: import.meta.dirname,
+      contents: `
+        import { createRoot } from "react-dom/client";
+        import { createElement } from "react";
+        import { MultiSelect } from "@huzstudio/suna-ui/select";
+        const field = document.querySelector('select[name="cities"]');
+        const host = document.createElement("div");
+        field.parentElement.replaceWith(host);
+        const props = {
+          name: field.name,
+          "aria-label": field.getAttribute("aria-label"),
+          defaultValue: Array.from(field.selectedOptions, o => o.value),
+          options: Array.from(field.options, o => ({value:o.value, label:o.label, disabled:o.disabled})),
+          onValueChange: values => host.dataset.values = values.join(",")
+        };
+        createRoot(host).render(createElement(MultiSelect, props));
+      `,
+    },
+    bundle: true,
+    write: false,
+  });
+  await page.addScriptTag({ content: result.outputFiles[0].text });
+  await page.locator(".suna-select__rows").waitFor();
+}

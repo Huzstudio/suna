@@ -1,3 +1,4 @@
+import { MultiSelectControl } from "./internal/multi-select-control.js";
 import type { ChangeEvent, ComponentPropsWithRef, ReactElement } from "react";
 
 export type SelectSize = "sm" | "md" | "lg" | "xl";
@@ -99,22 +100,15 @@ export function MultiSelect<Value extends string>({
     onValueChange?.(selected);
   }
   return (
-    <select
+    <MultiSelectControl
       {...props}
-      multiple
-      size={visibleRows}
-      data-suna-component="select"
-      data-size={size}
-      aria-invalid={invalid || props["aria-invalid"]}
+      size={size}
+      visibleRows={visibleRows}
+      options={options}
+      invalid={invalid}
       value={value}
-      defaultValue={value === undefined ? defaultValue : undefined}
+      defaultValue={defaultValue}
       onChange={onValueChange ? handleChange : onChange}
-    >
-      {options.map((option) => (
-        <option key={option.value} value={option.value} disabled={option.disabled}>
-          {option.label}
-        </option>
-      ))}
-    </select>
+    />
   );
 }

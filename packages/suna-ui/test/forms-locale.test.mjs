@@ -297,3 +297,33 @@ test("date controls and code examples use Turkish defaults and preserve supplied
   ])
     assert.ok(output.includes(text), text);
 });
+
+test("MultiSelect rows preserve other choices, skip disabled options and follow form resets", async (t) => {
+  const changes = [];
+  const ui = await mount(
+    h(
+      "form",
+      null,
+      h(MultiSelect, {
+        options: [...options, { value: "06", label: "Ankara", disabled: true }],
+        defaultValue: ["32"],
+        onValueChange: (values) => changes.push(values),
+      }),
+    ),
+  );
+  t.after(ui.unmount);
+  const field = ui.get("select");
+  field.form = ui.get("form");
+  const [first, second, disabled] = ui.all(".suna-select__row");
+  const marked = () => ui.all(".suna-select__row[data-selected]").map((row) => row.textContent);
+  assert.deepEqual(marked(), ["Isparta"]);
+  await ui.click(first);
+  assert.deepEqual(marked(), ["İstanbul", "Isparta"]);
+  await ui.click(second);
+  await ui.click(disabled);
+  assert.deepEqual(changes, [["34", "32"], ["34"]]);
+  assert.deepEqual(marked(), ["İstanbul"]);
+  for (const option of field.options) option.selected = option.defaultSelected;
+  await ui.fire(field.form, "reset");
+  assert.deepEqual(marked(), ["Isparta"]);
+});

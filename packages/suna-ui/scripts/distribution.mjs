@@ -39,6 +39,7 @@ export async function distribute(check) {
     "locale",
     "internal/interaction",
     "internal/use-resettable-input",
+    "internal/multi-select-control",
   ]);
   for (const item of [
     ...supported,

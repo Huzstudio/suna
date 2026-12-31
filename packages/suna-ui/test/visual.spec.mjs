@@ -1,6 +1,6 @@
 import { createRequire } from "node:module";
 import { readFile } from "node:fs/promises";
-import { form, table, styles } from "./forms-fixture.mjs";
+import { form, table, styles, mountCities } from "./forms-fixture.mjs";
 const { test, expect } = createRequire(new URL("../../suna-themes/package.json", import.meta.url))(
   "@playwright/test",
 );
@@ -23,6 +23,7 @@ for (const theme of ["light", "dark"]) {
         body{margin:0;color:var(--suna-color-foreground-primary);background:var(--suna-color-surface-default)}
         main{padding:12px;display:grid;gap:18px}form{display:grid;align-items:start;min-width:0;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
         </style><main>${form}${table}</main></html>`);
+      await mountCities(page);
       await page.locator("summary").click();
       await page.locator("summary").blur();
       await page.mouse.move(1, 1);
